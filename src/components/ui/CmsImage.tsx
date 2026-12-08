@@ -49,7 +49,7 @@ export function CmsImage({
   }
 
   return (
-    // eslint-disable-next-line @next/next/next/no-img-element
+    // eslint-disable-next-line @next/next/no-img-element
     <img src={resolvedSrc} alt={alt} className={className} {...rest} />
   );
 }
