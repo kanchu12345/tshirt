@@ -1,0 +1,16 @@
+# Thread & Stitch — Protect runtime PII data files on Apache/cPanel hosting
+# Ignored by GitHub Pages.
+
+Options -Indexes
+
+# Block direct HTTP reads of customer inquiries/orders (phone, email, address PII)
+# as well as lock/temp files. Public data/cms.json remains readable for static fallback.
+<FilesMatch "^(inquiries\.json|\.htaccess|.*\.(lock|tmp.*|log))$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>

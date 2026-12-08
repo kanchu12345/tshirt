@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { getCmsSnapshot } from "@/lib/cms";
 import { getSiteUrl } from "@/lib/seo";
 
-export const dynamic = "force-dynamic";
+export const dynamic = "force-static";
 
 function parseSafeDate(value?: string | null, fallback: Date = new Date()): Date {
   if (!value) return fallback;

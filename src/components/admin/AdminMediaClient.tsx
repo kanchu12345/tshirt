@@ -5,6 +5,7 @@ import { AlertTriangle, Copy, Link as LinkIcon, Search, Trash2, Upload } from "l
 import type { CmsMediaAsset } from "@/lib/cms-types";
 import { useStore } from "@/context/StoreContext";
 import { CmsImage } from "@/components/ui/CmsImage";
+import { uploadImageToCloudinary } from "@/lib/cloudinary";
 
 interface AdminMediaClientProps {
   initialAssets: CmsMediaAsset[];
@@ -27,19 +28,41 @@ export function AdminMediaClient({ initialAssets }: AdminMediaClientProps) {
     setErrorMsg("");
     setUploading(true);
     try {
-      const fd = new FormData();
-      fd.append("file", file);
-      fd.append("alt", file.name.replace(/\.[^.]+$/, "").replace(/[-_]/g, " "));
-      const res = await fetch("/api/cms/media", { method: "POST", body: fd });
-      const json = await res.json();
-      if (!res.ok || !json.ok) {
-        setErrorMsg(json?.error?.message || "Upload failed.");
-      } else {
-        setAssets((prev) => [json.data, ...prev]);
-        showToast(`Uploaded ${json.data.filename}`);
+      const uploaded = await uploadImageToCloudinary(file, "ceylon-tee-co");
+      const alt = file.name.replace(/\.[^.]+$/, "").replace(/[-_]/g, " ");
+
+      // Register the Cloudinary URL in the CMS media library when API is available
+      try {
+        const res = await fetch("/api/cms/media", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ url: uploaded.url, alt }),
+        });
+        const json = await res.json();
+        if (res.ok && json.ok) {
+          setAssets((prev) => [json.data, ...prev]);
+          showToast(`Uploaded ${uploaded.filename} to Cloudinary`);
+          return;
+        }
+      } catch {
+        // Static hosting fallback (e.g. GitHub Pages): keep asset in local state
       }
-    } catch {
-      setErrorMsg("Network error uploading file.");
+
+      const fallbackAsset: CmsMediaAsset = {
+        id: `cld-${Date.now()}`,
+        filename: uploaded.filename,
+        url: uploaded.url,
+        alt,
+        mimeType: uploaded.mimeType,
+        sourceType: "upload",
+        createdAt: new Date().toISOString(),
+      };
+      setAssets((prev) => [fallbackAsset, ...prev]);
+      showToast(`Uploaded ${uploaded.filename} to Cloudinary`);
+    } catch (err) {
+      setErrorMsg(
+        err instanceof Error ? err.message : "Failed to upload file to Cloudinary."
+      );
     } finally {
       setUploading(false);
     }

@@ -1,0 +1,40 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified != false
+        && request.auth.token.email in [
+          "admin@threadandstitch.lk"
+          // Add additional authorized admin emails below (must match assets/js/firebase-config.js)
+        ];
+    }
+
+    // Public storefront CMS content (site, home, catalog, content, pages, meta)
+    match /cms/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Public storefront media library (seed paths, external URLs, Spark Data-URLs, Storage URLs)
+    match /media/{assetId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Storefront bulk quotes, contact inquiries, and checkout orders
+    match /inquiries/{inquiryId} {
+      allow create: if request.resource.data.keys().hasAll(["type", "status", "name", "phone", "createdAt"])
+        && request.resource.data.type in ["quote", "contact", "order"]
+        && request.resource.data.status == "NEW"
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 120
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() >= 9
+        && request.resource.data.phone.size() <= 20;
+
+      allow read, update, delete: if isAdmin();
+    }
+  }
+}

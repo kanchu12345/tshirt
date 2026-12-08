@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 76" width="260" height="76" role="img" aria-label="CEYLON CREST PHARMACEUTICALS">
+  <rect x="1" y="1" width="258" height="74" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="14" y="16" width="44" height="44" rx="12" fill="#06142B"/>
+               <rect x="32.5" y="24" width="7" height="28" rx="2" fill="#56B4F9"/>
+               <rect x="22" y="34.5" width="28" height="7" rx="2" fill="#FFFFFF"/>
+  <text x="72" y="36" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14.5" font-weight="800" letter-spacing="0.4" fill="#06142B">CEYLON CREST</text>
+  <text x="72" y="53" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" letter-spacing="1.6" fill="#004A99">PHARMACEUTICALS</text>
+</svg>
