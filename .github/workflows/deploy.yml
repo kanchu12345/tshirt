@@ -39,7 +39,9 @@ jobs:
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME: ${{ vars.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME || 'qmukrbh6' }}
           NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET: ${{ vars.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET || 'tshirts' }}
-        run: npm run build
+        run: |
+          rm -rf src/app/api
+          npm run build
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
