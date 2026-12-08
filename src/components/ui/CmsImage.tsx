@@ -1,6 +1,22 @@
 import React from "react";
 import { ImageOff } from "lucide-react";
 
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
+export function resolveCmsImageSrc(src?: string | null): string {
+  const cleanSrc = typeof src === "string" ? src.trim() : "";
+  if (!cleanSrc) return "";
+  if (
+    cleanSrc.startsWith("/") &&
+    BASE_PATH &&
+    !cleanSrc.startsWith(`${BASE_PATH}/`) &&
+    cleanSrc !== BASE_PATH
+  ) {
+    return `${BASE_PATH}${cleanSrc}`;
+  }
+  return cleanSrc;
+}
+
 interface CmsImageProps extends Omit<React.ImgHTMLAttributes<HTMLImageElement>, "src"> {
   src?: string | null;
   alt: string;
@@ -14,8 +30,8 @@ export function CmsImage({
   fallbackLabel,
   ...rest
 }: CmsImageProps) {
-  const cleanSrc = typeof src === "string" ? src.trim() : "";
-  if (!cleanSrc) {
+  const resolvedSrc = resolveCmsImageSrc(src);
+  if (!resolvedSrc) {
     return (
       <div
         className={`flex h-full w-full flex-col items-center justify-center bg-ice text-text-muted ${className}`}
@@ -33,7 +49,7 @@ export function CmsImage({
   }
 
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img src={cleanSrc} alt={alt} className={className} {...rest} />
+    // eslint-disable-next-line @next/next/next/no-img-element
+    <img src={resolvedSrc} alt={alt} className={className} {...rest} />
   );
 }

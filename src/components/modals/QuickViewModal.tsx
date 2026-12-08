@@ -49,7 +49,7 @@ export function QuickViewModal({ siteSettings }: QuickViewModalProps) {
       size: selectedSize,
       priceLkr: product.startingPriceLkr,
       quantity: 1,
-      imageUrl: product.imageUrl,
+      imageUrl: activeColor?.imageUrl || product.imageUrl,
       imageAlt: product.imageAlt,
     });
     closeQuickView();
@@ -109,8 +109,12 @@ export function QuickViewModal({ siteSettings }: QuickViewModalProps) {
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-[260px_1fr] sm:gap-6">
             <div className="mx-auto aspect-[4/5] w-48 overflow-hidden rounded-md border border-border-subtle bg-ice sm:w-full">
               <CmsImage
-                src={product.imageUrl}
-                alt={product.imageAlt || product.title}
+                src={activeColor?.imageUrl || product.imageUrl}
+                alt={
+                  activeColor
+                    ? `${product.title} - ${activeColor.name}`
+                    : product.imageAlt || product.title
+                }
                 className="h-full w-full object-cover"
               />
             </div>

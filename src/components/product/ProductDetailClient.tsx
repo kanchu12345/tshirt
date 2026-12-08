@@ -17,9 +17,14 @@ interface ProductDetailClientProps {
 export function ProductDetailClient({ product, siteSettings }: ProductDetailClientProps) {
   const { addToCart, openCart, openSizeGuide } = useStore();
   const galleryList = useMemo(() => {
-    const imgs = [product.imageUrl, ...(product.galleryImages || [])].filter(Boolean);
+    const colorImgs = (product.colors || [])
+      .map((c) => c.imageUrl)
+      .filter((u): u is string => Boolean(u));
+    const imgs = [product.imageUrl, ...colorImgs, ...(product.galleryImages || [])].filter(
+      Boolean
+    );
     return Array.from(new Set(imgs));
-  }, [product.imageUrl, product.galleryImages]);
+  }, [product.imageUrl, product.colors, product.galleryImages]);
 
   const [activeImageIdx, setActiveImageIdx] = useState(0);
   const [selectedColorIdx, setSelectedColorIdx] = useState(0);
@@ -48,7 +53,18 @@ export function ProductDetailClient({ product, siteSettings }: ProductDetailClie
   }, []);
 
   const activeColor = product.colors?.[selectedColorIdx] ?? product.colors?.[0];
-  const activeImage = galleryList[activeImageIdx] || product.imageUrl;
+  const activeImage = galleryList[activeImageIdx] || activeColor?.imageUrl || product.imageUrl;
+
+  const handleSelectColor = (idx: number) => {
+    setSelectedColorIdx(idx);
+    const colorImg = product.colors?.[idx]?.imageUrl;
+    if (colorImg) {
+      const gIdx = galleryList.indexOf(colorImg);
+      if (gIdx !== -1) {
+        setActiveImageIdx(gIdx);
+      }
+    }
+  };
 
   const handleAddToBag = () => {
     if (!selectedSize) {
@@ -66,7 +82,7 @@ export function ProductDetailClient({ product, siteSettings }: ProductDetailClie
       size: selectedSize,
       priceLkr: product.startingPriceLkr,
       quantity,
-      imageUrl: product.imageUrl,
+      imageUrl: activeColor?.imageUrl || product.imageUrl,
       imageAlt: product.imageAlt,
     });
     openCart();
@@ -223,7 +239,7 @@ export function ProductDetailClient({ product, siteSettings }: ProductDetailClie
                     <button
                       key={color.name}
                       type="button"
-                      onClick={() => setSelectedColorIdx(idx)}
+                      onClick={() => handleSelectColor(idx)}
                       aria-label={`Select colour ${color.name}`}
                       aria-pressed={active}
                       className="inline-flex h-11 w-11 items-center justify-center rounded-full"

@@ -17,8 +17,10 @@ export function ProductCard({ product, currencySymbol = "Rs." }: ProductCardProp
   const { openQuickView } = useStore();
   const [selectedColorIdx, setSelectedColorIdx] = useState(0);
 
-  const visibleColors = (product.colors || []).slice(0, 4);
-  const extraCount = Math.max(0, (product.colors || []).length - 4);
+  const visibleColors = (product.colors || []).slice(0, 6);
+  const extraCount = Math.max(0, (product.colors || []).length - 6);
+  const activeColor = product.colors?.[selectedColorIdx];
+  const displayImageUrl = activeColor?.imageUrl || product.imageUrl;
 
   return (
     <article className="group flex min-w-0 flex-col rounded-md border border-border-subtle bg-white p-3 transition-all duration-200 hover:border-cobalt/50 hover:shadow-card-hover">
@@ -30,8 +32,12 @@ export function ProductCard({ product, currencySymbol = "Rs." }: ProductCardProp
           aria-label={`View ${product.title}`}
         >
           <CmsImage
-            src={product.imageUrl}
-            alt={product.imageAlt || product.title}
+            src={displayImageUrl}
+            alt={
+              activeColor
+                ? `${product.title} - ${activeColor.name}`
+                : product.imageAlt || product.title
+            }
             fallbackLabel={product.title}
             className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
           />

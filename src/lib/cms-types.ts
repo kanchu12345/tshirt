@@ -219,6 +219,7 @@ export interface CmsCategory {
 export interface CmsProductColor {
   name: string;
   hex: string;
+  imageUrl?: string;
   stockBySize?: Record<string, number>;
 }
 

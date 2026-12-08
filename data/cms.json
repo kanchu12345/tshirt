@@ -317,7 +317,7 @@
       "ctaHref": "/shop/t-shirts",
       "secondaryCtaLabel": "Request a Quote",
       "secondaryCtaHref": "/custom-orders",
-      "imageUrl": "/images/hero/hero-promotional-tshirts.jpg",
+      "imageUrl": "/images/tshirt-lk/hero-banner-1.webp",
       "imageAlt": "Folded navy and white custom printed T-shirts at Thread & Stitch Homagama"
     },
     {
@@ -329,7 +329,7 @@
       "ctaHref": "/shop/polo-shirts",
       "secondaryCtaLabel": "Bulk Uniform Quote",
       "secondaryCtaHref": "/custom-orders",
-      "imageUrl": "/images/hero/hero-corporate-polos.jpg",
+      "imageUrl": "/images/tshirt-lk/hero-banner-2.webp",
       "imageAlt": "Corporate navy polo shirts with embroidered chest logo"
     },
     {
@@ -341,7 +341,7 @@
       "ctaHref": "/shop/sportswear",
       "secondaryCtaLabel": "Order Team Kits",
       "secondaryCtaHref": "/custom-orders",
-      "imageUrl": "/images/hero/hero-sportswear-jerseys.jpg",
+      "imageUrl": "/images/tshirt-lk/cat-jersey.jpg",
       "imageAlt": "Custom sublimated athletic jerseys arranged on a rack"
     },
     {
@@ -353,7 +353,7 @@
       "ctaHref": "/shop/gift-items",
       "secondaryCtaLabel": "Get a Quote",
       "secondaryCtaHref": "/custom-orders",
-      "imageUrl": "/images/hero/hero-hoodies-caps-gifts.jpg",
+      "imageUrl": "/images/tshirt-lk/cat-caps.jpg",
       "imageAlt": "Custom fleece hoodies, branded caps, and corporate gift kits"
     }
   ],
@@ -397,7 +397,8 @@
       "primaryImageUrl": "/images/sections/welcome-workshop-sewing.jpg",
       "primaryImageAlt": "Tailoring and garment assembly line at Thread & Stitch Homagama",
       "secondaryImageUrl": "/images/sections/welcome-print-inspection.jpg",
-      "secondaryImageAlt": "Screen print and embroidery quality check table"
+      "secondaryImageAlt": "Screen print and embroidery quality check table",
+      "imageUrl": "/images/tshirt-lk/welcome.jpg"
     },
     "categoriesHeading": {
       "eyebrow": "Product Catalog",
@@ -474,7 +475,7 @@
       "slug": "t-shirts",
       "name": "T-Shirts",
       "description": "Single jersey crew necks, heavyweight oversized fits, wetlook athletic tees, and baby pique shirts available blank or custom printed.",
-      "imageUrl": "/images/categories/t-shirts.jpg",
+      "imageUrl": "/images/tshirt-lk/cat-tshirts.jpg",
       "imageAlt": "Custom single jersey and oversized cotton T-shirts",
       "subcategories": [
         "Single Jersey",
@@ -491,7 +492,7 @@
       "slug": "polo-shirts",
       "name": "Polo Shirts",
       "description": "Structured 220 to 230 GSM 65/35 cotton-poly pique and 100% cotton polo shirts with knitted collars for corporate uniforms and events.",
-      "imageUrl": "/images/categories/polo-shirts.jpg",
+      "imageUrl": "/images/tshirt-lk/cat-polo.jpg",
       "imageAlt": "Collared corporate polo shirts with chest embroidery",
       "subcategories": [
         "65/35 Pique Polo",
@@ -523,7 +524,7 @@
       "slug": "caps",
       "name": "Caps",
       "description": "Heavy brushed cotton twill caps, 5-panel promotional caps, mesh truckers, and kitchen chef caps with front or side embroidery.",
-      "imageUrl": "/images/categories/caps.jpg",
+      "imageUrl": "/images/tshirt-lk/cat-caps.jpg",
       "imageAlt": "Embroidered 6-panel twill caps in navy and black",
       "subcategories": [
         "6-Panel Twill Caps",
@@ -539,7 +540,7 @@
       "slug": "corporate-uniforms",
       "name": "Corporate Uniforms",
       "description": "Tailored Oxford and 65/35 work shirts, hospitality aprons, medical lab coats, chef coats, and factory overalls built for shift durability.",
-      "imageUrl": "/images/categories/corporate-uniforms.jpg",
+      "imageUrl": "/images/tshirt-lk/cat-uniform.jpg",
       "imageAlt": "Tailored office shirts, hospitality aprons, and staff uniforms",
       "subcategories": [
         "Oxford Shirts",
@@ -557,7 +558,7 @@
       "slug": "sportswear",
       "name": "Sportswear",
       "description": "Quick-dry micromesh jerseys, full-sublimation athletic tops, dry-fit polos, and tricot track pants for schools and sports clubs.",
-      "imageUrl": "/images/categories/sportswear.jpg",
+      "imageUrl": "/images/tshirt-lk/cat-sportswear.jpg",
       "imageAlt": "Sublimated team jerseys and tricot sportswear",
       "subcategories": [
         "Sublimation Jerseys",
@@ -606,24 +607,29 @@
       ],
       "colors": [
         {
-          "name": "Midnight Navy",
-          "hex": "#06142B"
+          "name": "Navy Blue",
+          "hex": "#112240",
+          "imageUrl": "/images/tshirt-lk/sj-navy-blue.jpg"
         },
         {
-          "name": "Pure White",
-          "hex": "#FFFFFF"
+          "name": "Royal Blue",
+          "hex": "#1B469B",
+          "imageUrl": "/images/tshirt-lk/sj-royal-blue.jpg"
         },
         {
-          "name": "Charcoal Black",
-          "hex": "#1E293B"
+          "name": "White",
+          "hex": "#FFFFFF",
+          "imageUrl": "/images/tshirt-lk/sj-white.jpg"
         },
         {
-          "name": "Royal Cobalt",
-          "hex": "#004A99"
+          "name": "Jet Black",
+          "hex": "#14161A",
+          "imageUrl": "/images/tshirt-lk/sj-jet-black.jpg"
         },
         {
-          "name": "Crimson Red",
-          "hex": "#B91C1C"
+          "name": "Blood Red",
+          "hex": "#9E1B1B",
+          "imageUrl": "/images/tshirt-lk/sj-blood-red.jpg"
         }
       ],
       "sizes": [
@@ -634,19 +640,21 @@
         "XL",
         "XXL"
       ],
-      "imageUrl": "/images/products/classic-180gsm-crew-navy.jpg",
+      "imageUrl": "/images/tshirt-lk/sj-navy-blue.jpg",
       "imageAlt": "Classic 180 GSM single jersey crew neck T-shirt in Midnight Navy",
       "galleryImages": [
-        "/images/products/classic-180gsm-crew-navy.jpg",
-        "/images/products/classic-180gsm-crew-white.jpg",
-        "/images/products/classic-180gsm-crew-detail.jpg"
+        "/images/tshirt-lk/sj-navy-blue.jpg",
+        "/images/tshirt-lk/sj-royal-blue.jpg",
+        "/images/tshirt-lk/sj-white.jpg",
+        "/images/tshirt-lk/sj-jet-black.jpg",
+        "/images/tshirt-lk/sj-blood-red.jpg"
       ],
       "featured": true
     },
     {
       "id": "prod-02",
       "slug": "heavyweight-240gsm-oversized-drop-shoulder-tee",
-      "title": "Heavyweight 240 GSM Oversized Drop-Shoulder T-Shirt",
+      "title": "Baby Pique & Wetlook Crew Neck T-Shirt",
       "categorySlug": "t-shirts",
       "shortDescription": "Boxy streetwear silhouette with a thick 2.5 cm ribbed collar designed for clothing brands and bold back prints.",
       "description": "Built for independent Sri Lankan apparel labels and college merchandise drops, our 240 GSM Heavyweight Oversized Tee holds a clean boxy drape without feeling stiff. The dense knit surface delivers sharp detail on large-format DTF transfers and high-opacity plastisol screen prints.",
@@ -662,20 +670,29 @@
       ],
       "colors": [
         {
-          "name": "Jet Black",
-          "hex": "#0F172A"
+          "name": "Baby Pique Charcoal",
+          "hex": "#374151",
+          "imageUrl": "/images/tshirt-lk/baby-pique-1.jpg"
         },
         {
-          "name": "Off-White Ecru",
-          "hex": "#F8FAFC"
+          "name": "Baby Pique Navy",
+          "hex": "#112240",
+          "imageUrl": "/images/tshirt-lk/baby-pique-2.jpg"
         },
         {
-          "name": "Brand Navy",
-          "hex": "#002048"
+          "name": "Wetlook Classic",
+          "hex": "#1E3A8A",
+          "imageUrl": "/images/tshirt-lk/wetlook-1.jpg"
         },
         {
-          "name": "Slate Grey",
-          "hex": "#64748B"
+          "name": "Wetlook Cobalt",
+          "hex": "#2563EB",
+          "imageUrl": "/images/tshirt-lk/wetlook-2.jpg"
+        },
+        {
+          "name": "Wetlook Dark",
+          "hex": "#111827",
+          "imageUrl": "/images/tshirt-lk/wetlook-3.jpg"
         }
       ],
       "sizes": [
@@ -686,19 +703,21 @@
         "XL",
         "XXL"
       ],
-      "imageUrl": "/images/products/oversized-240gsm-black.jpg",
+      "imageUrl": "/images/tshirt-lk/baby-pique-1.jpg",
       "imageAlt": "Heavyweight 240 GSM oversized T-shirt in Jet Black",
       "galleryImages": [
-        "/images/products/oversized-240gsm-black.jpg",
-        "/images/products/oversized-240gsm-ecru.jpg",
-        "/images/products/oversized-240gsm-collar.jpg"
+        "/images/tshirt-lk/baby-pique-1.jpg",
+        "/images/tshirt-lk/baby-pique-2.jpg",
+        "/images/tshirt-lk/wetlook-1.jpg",
+        "/images/tshirt-lk/wetlook-2.jpg",
+        "/images/tshirt-lk/wetlook-3.jpg"
       ],
       "featured": true
     },
     {
       "id": "prod-03",
       "slug": "corporate-220gsm-cotton-pique-polo-shirt",
-      "title": "Corporate 220 GSM 65/35 Pique Polo Shirt",
+      "title": "Corporate 220 GSM 65/35 Pique Polo T-Shirt (19 Colours)",
       "categorySlug": "polo-shirts",
       "shortDescription": "Crisp knit collar polo with side vents and reinforced two-button placket, engineered for left-chest embroidery.",
       "description": "Our signature Corporate Pique Polo blends 65% cotton with 35% polyester for breathability, low shrinkage, and easy ironing. Ideal for sales teams, logistics staff, and office uniforms, it accepts high-density chest embroidery and clean sleeve logos.",
@@ -714,24 +733,99 @@
       ],
       "colors": [
         {
-          "name": "Brand Navy",
-          "hex": "#002048"
+          "name": "Midnight Navy",
+          "hex": "#0F1D3A",
+          "imageUrl": "/images/tshirt-lk/polo-midnight-navy.jpg"
         },
         {
-          "name": "Royal Cobalt",
-          "hex": "#004A99"
+          "name": "Royal Blue",
+          "hex": "#1B469B",
+          "imageUrl": "/images/tshirt-lk/polo-royal-blue.jpg"
         },
         {
-          "name": "White",
-          "hex": "#FFFFFF"
+          "name": "Sky Blue",
+          "hex": "#62A9DC",
+          "imageUrl": "/images/tshirt-lk/polo-sky-blue.jpg"
         },
         {
-          "name": "Forest Green",
-          "hex": "#166534"
+          "name": "Peacock Blue",
+          "hex": "#0E6F8E",
+          "imageUrl": "/images/tshirt-lk/polo-peacock-blue.jpg"
         },
         {
-          "name": "Graphite",
-          "hex": "#334155"
+          "name": "Pure White",
+          "hex": "#FFFFFF",
+          "imageUrl": "/images/tshirt-lk/polo-pure-white.jpg"
+        },
+        {
+          "name": "Jet Black",
+          "hex": "#14161A",
+          "imageUrl": "/images/tshirt-lk/polo-jet-black.jpg"
+        },
+        {
+          "name": "Black Melange",
+          "hex": "#2E323B",
+          "imageUrl": "/images/tshirt-lk/polo-black-melange.jpg"
+        },
+        {
+          "name": "Gray Melange",
+          "hex": "#9CA3AF",
+          "imageUrl": "/images/tshirt-lk/polo-gray-melange.jpg"
+        },
+        {
+          "name": "Steel Gray",
+          "hex": "#5A6270",
+          "imageUrl": "/images/tshirt-lk/polo-steel-gray.jpg"
+        },
+        {
+          "name": "Army Green",
+          "hex": "#4B5D3E",
+          "imageUrl": "/images/tshirt-lk/polo-army-green.jpg"
+        },
+        {
+          "name": "Teal Green",
+          "hex": "#0D7377",
+          "imageUrl": "/images/tshirt-lk/polo-teal-green.jpg"
+        },
+        {
+          "name": "Chilly Red",
+          "hex": "#D62828",
+          "imageUrl": "/images/tshirt-lk/polo-chilly-red.jpg"
+        },
+        {
+          "name": "Blood Red",
+          "hex": "#9E1B1B",
+          "imageUrl": "/images/tshirt-lk/polo-blood-red.jpg"
+        },
+        {
+          "name": "Brick Red",
+          "hex": "#A8382B",
+          "imageUrl": "/images/tshirt-lk/polo-brick-red.jpg"
+        },
+        {
+          "name": "Maroon",
+          "hex": "#6E1627",
+          "imageUrl": "/images/tshirt-lk/polo-maroon.jpg"
+        },
+        {
+          "name": "Orange",
+          "hex": "#F97316",
+          "imageUrl": "/images/tshirt-lk/polo-orange.jpg"
+        },
+        {
+          "name": "Golden Yellow",
+          "hex": "#F59E0B",
+          "imageUrl": "/images/tshirt-lk/polo-golden-yellow.jpg"
+        },
+        {
+          "name": "Mustard Yellow",
+          "hex": "#D97706",
+          "imageUrl": "/images/tshirt-lk/polo-mustard-yellow.jpg"
+        },
+        {
+          "name": "Dark Purple",
+          "hex": "#4C1D95",
+          "imageUrl": "/images/tshirt-lk/polo-dark-purple.jpg"
         }
       ],
       "sizes": [
@@ -742,12 +836,28 @@
         "XL",
         "XXL"
       ],
-      "imageUrl": "/images/products/corporate-pique-polo-navy.jpg",
+      "imageUrl": "/images/tshirt-lk/polo-midnight-navy.jpg",
       "imageAlt": "Corporate 220 GSM pique polo shirt in Brand Navy",
       "galleryImages": [
-        "/images/products/corporate-pique-polo-navy.jpg",
-        "/images/products/corporate-pique-polo-cobalt.jpg",
-        "/images/products/corporate-pique-polo-embroidery.jpg"
+        "/images/tshirt-lk/polo-midnight-navy.jpg",
+        "/images/tshirt-lk/polo-royal-blue.jpg",
+        "/images/tshirt-lk/polo-sky-blue.jpg",
+        "/images/tshirt-lk/polo-peacock-blue.jpg",
+        "/images/tshirt-lk/polo-pure-white.jpg",
+        "/images/tshirt-lk/polo-jet-black.jpg",
+        "/images/tshirt-lk/polo-black-melange.jpg",
+        "/images/tshirt-lk/polo-gray-melange.jpg",
+        "/images/tshirt-lk/polo-steel-gray.jpg",
+        "/images/tshirt-lk/polo-army-green.jpg",
+        "/images/tshirt-lk/polo-teal-green.jpg",
+        "/images/tshirt-lk/polo-chilly-red.jpg",
+        "/images/tshirt-lk/polo-blood-red.jpg",
+        "/images/tshirt-lk/polo-brick-red.jpg",
+        "/images/tshirt-lk/polo-maroon.jpg",
+        "/images/tshirt-lk/polo-orange.jpg",
+        "/images/tshirt-lk/polo-golden-yellow.jpg",
+        "/images/tshirt-lk/polo-mustard-yellow.jpg",
+        "/images/tshirt-lk/polo-dark-purple.jpg"
       ],
       "featured": true
     },
@@ -769,16 +879,24 @@
       ],
       "colors": [
         {
-          "name": "Navy with Sky Trim",
-          "hex": "#002048"
+          "name": "Wetlook Coloured Style 1",
+          "hex": "#1B469B",
+          "imageUrl": "/images/tshirt-lk/wetlook-col-1.jpg"
         },
         {
-          "name": "White with Cobalt Trim",
-          "hex": "#FFFFFF"
+          "name": "Wetlook Coloured Style 2",
+          "hex": "#DC2626",
+          "imageUrl": "/images/tshirt-lk/wetlook-col-2.jpg"
         },
         {
-          "name": "Black with Silver Trim",
-          "hex": "#111827"
+          "name": "Teal Green",
+          "hex": "#0D7377",
+          "imageUrl": "/images/tshirt-lk/polo-teal-green.jpg"
+        },
+        {
+          "name": "Chilly Red",
+          "hex": "#D62828",
+          "imageUrl": "/images/tshirt-lk/polo-chilly-red.jpg"
         }
       ],
       "sizes": [
@@ -789,11 +907,13 @@
         "XL",
         "XXL"
       ],
-      "imageUrl": "/images/products/contrast-tipping-polo.jpg",
+      "imageUrl": "/images/tshirt-lk/wetlook-col-1.jpg",
       "imageAlt": "Contrast tipping polo shirt in navy with sky blue collar stripes",
       "galleryImages": [
-        "/images/products/contrast-tipping-polo.jpg",
-        "/images/products/contrast-tipping-polo-white.jpg"
+        "/images/tshirt-lk/wetlook-col-1.jpg",
+        "/images/tshirt-lk/wetlook-col-2.jpg",
+        "/images/tshirt-lk/polo-teal-green.jpg",
+        "/images/tshirt-lk/polo-chilly-red.jpg"
       ],
       "featured": false
     },
@@ -866,30 +986,36 @@
       ],
       "colors": [
         {
-          "name": "Midnight Navy",
-          "hex": "#06142B"
+          "name": "Navy Promotional",
+          "hex": "#0F1D3A",
+          "imageUrl": "/images/tshirt-lk/cap-1.jpg"
         },
         {
-          "name": "Royal Cobalt",
-          "hex": "#004A99"
+          "name": "Royal Blue Promotional",
+          "hex": "#1B469B",
+          "imageUrl": "/images/tshirt-lk/cap-2.jpg"
         },
         {
-          "name": "Jet Black",
-          "hex": "#0F172A"
+          "name": "Classic Black",
+          "hex": "#14161A",
+          "imageUrl": "/images/tshirt-lk/cap-3.jpg"
         },
         {
-          "name": "Khaki",
-          "hex": "#A89F91"
+          "name": "Red / Two-Tone",
+          "hex": "#B91C1C",
+          "imageUrl": "/images/tshirt-lk/cap-4.jpg"
         }
       ],
       "sizes": [
         "Free Size (Adjustable)"
       ],
-      "imageUrl": "/images/products/six-panel-twill-cap-navy.jpg",
+      "imageUrl": "/images/tshirt-lk/cap-1.jpg",
       "imageAlt": "Structured 6-panel cotton twill cap in Midnight Navy",
       "galleryImages": [
-        "/images/products/six-panel-twill-cap-navy.jpg",
-        "/images/products/six-panel-twill-cap-black.jpg"
+        "/images/tshirt-lk/cap-1.jpg",
+        "/images/tshirt-lk/cap-2.jpg",
+        "/images/tshirt-lk/cap-3.jpg",
+        "/images/tshirt-lk/cap-4.jpg"
       ],
       "featured": true
     },
@@ -1024,11 +1150,11 @@
         "XL",
         "XXL"
       ],
-      "imageUrl": "/images/products/sublimation-sports-jersey.jpg",
+      "imageUrl": "/images/tshirt-lk/cat-jersey.jpg",
       "imageAlt": "Custom sublimated micromesh sports jersey in navy and sky blue",
       "galleryImages": [
-        "/images/products/sublimation-sports-jersey.jpg",
-        "/images/products/sublimation-sports-jersey-back.jpg"
+        "/images/tshirt-lk/cat-jersey.jpg",
+        "/images/tshirt-lk/cat-sportswear.jpg"
       ],
       "featured": true
     },
