@@ -1,0 +1,859 @@
+{
+  "meta": {
+    "brandName": "Ceylon Tee Co.",
+    "brandStatus": "Working placeholder brand — confirm final brand name, logo, and social handles before launch",
+    "locale": "en-LK",
+    "currency": "LKR",
+    "currencySymbol": "Rs.",
+    "whatsapp": {
+      "display": "074 113 4881",
+      "raw": "0741134881",
+      "international": "94741134881",
+      "status": "Placeholder/default contact number — confirm with owner before production"
+    },
+    "designCredit": {
+      "label": "Designed & Built by Infinite Design",
+      "brand": "Infinite Design",
+      "url": "https://infiniteweb.dev/"
+    }
+  },
+  "announcementBar": {
+    "primary": "Islandwide Delivery · Cash on Delivery & WhatsApp Orders Available",
+    "secondary": "Free Islandwide Delivery on Orders Over Rs. 7,500 · 7-Day Size Exchange",
+    "mobileCompact": "Islandwide COD · Free Delivery Rs. 7,500+"
+  },
+  "header": {
+    "brandWordmark": "Ceylon Tee Co.",
+    "navLinks": [
+      { "id": "shop", "label": "Shop All", "href": "/shop" },
+      { "id": "oversized", "label": "Oversized", "href": "/shop?fit=oversized" },
+      { "id": "graphic", "label": "Graphic Tees", "href": "/shop?category=graphic" },
+      { "id": "essentials", "label": "Essentials", "href": "/shop?category=essentials" },
+      { "id": "custom", "label": "Custom & Bulk", "href": "/custom-orders" },
+      { "id": "size-guide", "label": "Size Guide", "href": "/size-guide" },
+      { "id": "about", "label": "Quality", "href": "/about" },
+      { "id": "faq", "label": "FAQ", "href": "/faq" }
+    ],
+    "searchPlaceholder": "Search tees, GSM weight, or fits...",
+    "cartTriggerLabel": "Bag",
+    "mobileMenuCta": {
+      "label": "Quick Order on WhatsApp",
+      "href": "https://wa.me/94741134881"
+    }
+  },
+  "hero": {
+    "eyebrow": "180–240 GSM Combed Cotton · Made for Sri Lankan Weather",
+    "headline": "Heavyweight Comfort. Built for the Island.",
+    "headlineAlternate": "Your Daily Tee, Done Properly.",
+    "subheadline": "Breathable combed cotton essentials, boxy oversized drops, and custom bulk printing for Sri Lankan teams and brands. Pay on delivery or order straight on WhatsApp.",
+    "priceCue": "Retail tees from Rs. 1,950 · Custom bulk from 10+ pcs",
+    "primaryCta": {
+      "label": "Shop Collection",
+      "href": "/shop"
+    },
+    "secondaryCta": {
+      "label": "Custom & Bulk Orders",
+      "href": "/custom-orders"
+    },
+    "trustMicroBar": [
+      "Colombo 1–2 Days",
+      "Islandwide 2–4 Days",
+      "Cash on Delivery & Bank Transfer",
+      "7-Day Size Exchange"
+    ]
+  },
+  "categoryCards": [
+    {
+      "id": "oversized",
+      "title": "Oversized Tees",
+      "badge": "220–240 GSM",
+      "shortDescription": "Boxy drop-shoulder silhouettes with thick ribbed collars that hold their shape in humid weather.",
+      "priceFrom": "From Rs. 3,450",
+      "ctaLabel": "Shop Oversized",
+      "href": "/shop?fit=oversized"
+    },
+    {
+      "id": "graphic",
+      "title": "Graphic Tees",
+      "badge": "Island Drops",
+      "shortDescription": "Original Sri Lanka-inspired prints using crack-resistant DTF and soft-hand inks that survive weekly washes.",
+      "priceFrom": "From Rs. 3,150",
+      "ctaLabel": "Explore Prints",
+      "href": "/shop?category=graphic"
+    },
+    {
+      "id": "essentials",
+      "title": "Everyday Essentials",
+      "badge": "180–190 GSM",
+      "shortDescription": "Pre-shrunk, bio-washed combed cotton crew necks and 3-packs built for daily Colombo commutes.",
+      "priceFrom": "From Rs. 1,950",
+      "ctaLabel": "Shop Essentials",
+      "href": "/shop?category=essentials"
+    },
+    {
+      "id": "custom-bulk",
+      "title": "Custom & Bulk",
+      "badge": "Teams & Events",
+      "shortDescription": "DTF, Screen Print, and Embroidery for startups, uni batches, and events. Instant LKR estimates and WhatsApp proofs.",
+      "priceFrom": "From Rs. 1,190 / tee",
+      "ctaLabel": "Get Bulk Quote",
+      "href": "/custom-orders"
+    }
+  ],
+  "catalogSection": {
+    "homeBestsellersHeading": "Island Bestsellers",
+    "homeBestsellersSubheading": "Tested for Sri Lankan heat, washed for zero surprises. Sizes XS to XXL available across every drop.",
+    "homeViewAllLabel": "View All Tees",
+    "shopPageHeading": "Shop All Tees",
+    "shopPageSubheading": "Filter by fit, fabric weight, size, or colour. Every product lists real flat-lay garment measurements in cm and inches.",
+    "filters": {
+      "categoryLabel": "Category",
+      "fitLabel": "Fit",
+      "sizeLabel": "Size",
+      "colorLabel": "Colour",
+      "priceLabel": "Price (LKR)",
+      "sortLabel": "Sort by",
+      "sortOptions": [
+        { "value": "featured", "label": "Featured" },
+        { "value": "price-asc", "label": "Price: Low to High" },
+        { "value": "price-desc", "label": "Price: High to Low" },
+        { "value": "newest", "label": "Newest Drops" }
+      ],
+      "appliedFiltersLabel": "Active filters",
+      "clearAllLabel": "Clear all",
+      "mobileFilterButtonLabel": "Filter & Sort"
+    },
+    "cardActions": {
+      "quickViewLabel": "Select Size",
+      "addToCartLabel": "Add to Bag",
+      "soldOutLabel": "Out of Stock",
+      "sizeSelectorHint": "Pick your size (XS–XXL)"
+    },
+    "emptyState": {
+      "title": "No tees match those filters",
+      "description": "Try clearing a size or fit filter to see all available Ceylon Tee Co. drops.",
+      "resetCta": "Reset Filters"
+    }
+  },
+  "products": [
+    {
+      "id": "prod-ovs-001",
+      "sku": "CTC-OVS-001",
+      "slug": "colombo-heavyweight-oversized-tee",
+      "name": "Colombo Heavyweight Oversized Tee",
+      "category": "Oversized Tees",
+      "fit": "Oversized",
+      "gsm": 240,
+      "gsmLabel": "240 GSM Heavyweight",
+      "fabricComposition": "100% Combed Ring-Spun Cotton · Bio-Washed",
+      "priceLkr": 3450,
+      "compareAtPriceLkr": null,
+      "badge": "Bestseller",
+      "shortCardCopy": "Structured 240 GSM boxy drape with a thick 1-inch ribbed collar.",
+      "description": "Cut for structure without feeling stiff. Our flagship 240 GSM combed cotton oversized tee gives you a clean boxy silhouette, dropped shoulders, and a high-density collar that never sags after washing. Breathable enough for an afternoon in Colombo, substantial enough to wear solo anywhere.",
+      "fitNotes": "Boxy Oversized Fit. Designed with extra chest room and dropped shoulders. Stick to your true size for the intended relaxed drape, or size down one step for a neater streetwear cut.",
+      "careInstructions": "Machine wash cold inside out with similar colours. Line dry in shade. Do not bleach or tumble dry on high heat.",
+      "modelWearNote": "Model is 5'10\" (178 cm), 73 kg and wears size L.",
+      "highlights": [
+        "240 GSM 100% combed cotton jersey",
+        "Pre-shrunk & enzyme bio-washed for zero post-wash surprise",
+        "Thick 2.5 cm double-needle ribbed neckline",
+        "Reinforced shoulder-to-shoulder taping"
+      ],
+      "colors": [
+        { "name": "Jet Black", "hex": "#161618" },
+        { "name": "Bone Cream", "hex": "#EAE4D7" },
+        { "name": "Washed Slate", "hex": "#4E555E" },
+        { "name": "Olive Moss", "hex": "#4A5643" }
+      ],
+      "sizes": ["XS", "S", "M", "L", "XL", "XXL"]
+    },
+    {
+      "id": "prod-ovs-002",
+      "sku": "CTC-OVS-002",
+      "slug": "galle-fort-mineral-wash-oversized-tee",
+      "name": "Galle Fort Mineral-Wash Oversized Tee",
+      "category": "Oversized Tees",
+      "fit": "Oversized",
+      "gsm": 220,
+      "gsmLabel": "220 GSM Vintage Wash",
+      "fabricComposition": "100% Combed Cotton · Enzyme Mineral Wash",
+      "priceLkr": 3650,
+      "compareAtPriceLkr": null,
+      "badge": "New Drop",
+      "shortCardCopy": "Sun-faded mineral wash with a lived-in coastal softness from day one.",
+      "description": "Inspired by weathered coastal stone and late-afternoon walks along the ramparts. Each tee goes through an enzyme mineral wash for a subtle vintage patina and ultra-soft handfeel, paired with a slightly lighter 220 GSM knit that breathes effortlessly in coastal humidity.",
+      "fitNotes": "Relaxed Oversized Fit. Slightly longer sleeve length hitting near the elbow. True to size for an easy oversized look.",
+      "careInstructions": "Cold gentle wash separately for the first wash. Dry in shade to preserve the vintage wash tone.",
+      "modelWearNote": "Model is 5'8\" (173 cm), 66 kg and wears size M.",
+      "highlights": [
+        "220 GSM breathable combed cotton",
+        "Unique mineral-washed tonal finish",
+        "Soft-touch pre-washed jersey — zero break-in period",
+        "Twin-needle hem and cuffs"
+      ],
+      "colors": [
+        { "name": "Charcoal Ash", "hex": "#36383B" },
+        { "name": "Terracotta Clay", "hex": "#9E5642" },
+        { "name": "Espresso", "hex": "#3D2B24" }
+      ],
+      "sizes": ["XS", "S", "M", "L", "XL", "XXL"]
+    },
+    {
+      "id": "prod-grp-001",
+      "sku": "CTC-GRP-001",
+      "slug": "island-rhythm-back-print-graphic-tee",
+      "name": "Island Rhythm Back-Print Graphic Tee",
+      "category": "Graphic Tees",
+      "fit": "Boxy",
+      "gsm": 220,
+      "gsmLabel": "220 GSM Combed",
+      "fabricComposition": "100% Combed Cotton · High-Density DTF Back Print",
+      "priceLkr": 3850,
+      "compareAtPriceLkr": null,
+      "badge": "Limited Run",
+      "shortCardCopy": "Minimal chest mark up front, bold tropical sound-system art on the back.",
+      "description": "Clean up front, statement on the back. Printed on our 220 GSM boxy silhouette using stretch-resistant, breathable DTF ink that stays sharp without feeling like a heavy plastic sheet against your back.",
+      "fitNotes": "Boxy Streetwear Fit. Wider across the chest with a slightly cropped modern length that pairs cleanly with cargos or relaxed denim.",
+      "careInstructions": "Wash cold inside out. Never iron directly over the graphic print.",
+      "modelWearNote": "Model is 5'11\" (180 cm), 75 kg and wears size L.",
+      "highlights": [
+        "220 GSM mid-heavyweight combed cotton",
+        "Crack-tested, wash-durable graphic print",
+        "Minimal front crest + full-back statement artwork",
+        "Breathable under tropical sun"
+      ],
+      "colors": [
+        { "name": "Chalk Off-White", "hex": "#F4F1EA" },
+        { "name": "Midnight Navy", "hex": "#1B263B" }
+      ],
+      "sizes": ["XS", "S", "M", "L", "XL", "XXL"]
+    },
+    {
+      "id": "prod-grp-002",
+      "sku": "CTC-GRP-002",
+      "slug": "kandy-mist-minimalist-crest-tee",
+      "name": "Kandy Mist Minimalist Crest Tee",
+      "category": "Graphic Tees",
+      "fit": "Regular",
+      "gsm": 200,
+      "gsmLabel": "200 GSM Midweight",
+      "fabricComposition": "100% Combed Cotton · Soft-Hand Screen Print",
+      "priceLkr": 3150,
+      "compareAtPriceLkr": null,
+      "badge": "Everyday Art",
+      "shortCardCopy": "Understated hill-country motif screen printed on crisp 200 GSM cotton.",
+      "description": "For days when you want a graphic tee that isn't loud. Features a subtle hill-country crest on the left chest and tonal coordinates across the upper back, screen printed with water-based soft-hand ink that sinks straight into the cotton fibres.",
+      "fitNotes": "Relaxed Regular Fit. Not baggy, not tight — clean shoulder seam and comfortable room through the torso.",
+      "careInstructions": "Machine wash cold, inside out. Iron on reverse if needed.",
+      "modelWearNote": "Model is 5'9\" (175 cm), 68 kg and wears size M.",
+      "highlights": [
+        "200 GSM balanced all-season cotton",
+        "Zero-crack water-based screen print",
+        "Easy smart-casual layering under overshirts",
+        "Tagless printed neck label for itch-free comfort"
+      ],
+      "colors": [
+        { "name": "Forest Green", "hex": "#254033" },
+        { "name": "Warm Sand", "hex": "#D8C9B4" },
+        { "name": "Jet Black", "hex": "#161618" }
+      ],
+      "sizes": ["XS", "S", "M", "L", "XL", "XXL"]
+    },
+    {
+      "id": "prod-grp-003",
+      "sku": "CTC-GRP-003",
+      "slug": "pettah-street-type-graphic-tee",
+      "name": "Pettah Street Type Graphic Tee",
+      "category": "Graphic Tees",
+      "fit": "Oversized",
+      "gsm": 220,
+      "gsmLabel": "220 GSM Streetwear",
+      "fabricComposition": "100% Combed Cotton · Two-Tone Screen Print",
+      "priceLkr": 3750,
+      "compareAtPriceLkr": null,
+      "badge": "Trending",
+      "shortCardCopy": "Bold multilingual street typography celebrating Colombo's busiest crossroads.",
+      "description": "A tribute to Colombo 11's iconic energy, typography, and hand-painted market signage. Built on our 220 GSM dropped-shoulder block with crisp two-tone screen printing that feels virtually weightless.",
+      "fitNotes": "Oversized Fit. Generous chest and sleeve volume. Choose one size down if you prefer a standard fit.",
+      "careInstructions": "Machine wash cold inside out. Hang dry out of direct midday sun.",
+      "modelWearNote": "Model is 5'7\" (170 cm), 60 kg and wears size M for an oversized fit.",
+      "highlights": [
+        "220 GSM heavyweight combed cotton",
+        "Original Sri Lankan street-signage graphic",
+        "Breathable soft-hand screen ink",
+        "Pre-shrunk with reinforced collar"
+      ],
+      "colors": [
+        { "name": "Obsidian Black", "hex": "#141416" },
+        { "name": "Chalk White", "hex": "#F8F7F4" }
+      ],
+      "sizes": ["XS", "S", "M", "L", "XL", "XXL"]
+    },
+    {
+      "id": "prod-ess-001",
+      "sku": "CTC-ESS-001",
+      "slug": "everyday-combed-crew-neck-tee",
+      "name": "Everyday Combed Crew Neck Tee",
+      "category": "Everyday Essentials",
+      "fit": "Regular",
+      "gsm": 180,
+      "gsmLabel": "180 GSM Breathable",
+      "fabricComposition": "100% Combed Cotton · Bio-Polished Jersey",
+      "priceLkr": 1950,
+      "compareAtPriceLkr": null,
+      "badge": "Value Pick",
+      "shortCardCopy": "Cool, lightweight 180 GSM daily essential made for Sri Lanka's climate.",
+      "description": "The clean, dependable basic you reach for every morning. Spun at 180 GSM from long-staple combed cotton so it stays airy on hot afternoons without turning see-through. Bio-polished to resist pilling even after dozens of washes.",
+      "fitNotes": "Tailored Regular Fit. Neat across the shoulders with comfortable space around the waist. Take your usual size.",
+      "careInstructions": "Machine wash cold or warm (30°C). Line dry in shade.",
+      "modelWearNote": "Model is 5'10\" (178 cm), 71 kg and wears size M.",
+      "highlights": [
+        "180 GSM airy combed cotton — ideal for daily wear",
+        "Non-sheer weave even in Pure White",
+        "Shape-retention collar that resists stretching",
+        "Colourfast dyes tested against fading"
+      ],
+      "colors": [
+        { "name": "Pure White", "hex": "#FFFFFF" },
+        { "name": "Jet Black", "hex": "#161618" },
+        { "name": "Heather Grey", "hex": "#A9ACB0" },
+        { "name": "Navy Blue", "hex": "#1D2D44" },
+        { "name": "Olive", "hex": "#55604A" }
+      ],
+      "sizes": ["XS", "S", "M", "L", "XL", "XXL"]
+    },
+    {
+      "id": "prod-ess-002",
+      "sku": "CTC-ESS-002",
+      "slug": "tropical-breathable-pocket-tee",
+      "name": "Tropical Breathable Pocket Tee",
+      "category": "Everyday Essentials",
+      "fit": "Regular",
+      "gsm": 190,
+      "gsmLabel": "190 GSM Slub Cotton",
+      "fabricComposition": "100% Combed Slub Cotton · Reinforced Chest Pocket",
+      "priceLkr": 2350,
+      "compareAtPriceLkr": null,
+      "badge": null,
+      "shortCardCopy": "Subtle textured slub weave with a reinforced chest pocket for weekend ease.",
+      "description": "A step up from a plain basic. Our 190 GSM slub cotton has a fine natural texture that lifts fabric slightly off the skin for better airflow, finished with a bar-tacked chest pocket built for sunglasses or earbuds.",
+      "fitNotes": "Classic Regular Fit. Relaxed enough for weekend travel, sharp enough for casual Fridays at the office.",
+      "careInstructions": "Machine wash cold. Reshape while damp and dry flat or on a hanger.",
+      "modelWearNote": "Model is 5'11\" (180 cm), 76 kg and wears size L.",
+      "highlights": [
+        "190 GSM breathable slub-knit cotton",
+        "Bar-tacked chest pocket that stays flat",
+        "Pre-shrunk and bio-washed",
+        "Soft tagless inner neck print"
+      ],
+      "colors": [
+        { "name": "Sand Beige", "hex": "#D5C3AA" },
+        { "name": "Charcoal", "hex": "#33363A" },
+        { "name": "Ocean Teal", "hex": "#215E63" }
+      ],
+      "sizes": ["XS", "S", "M", "L", "XL", "XXL"]
+    },
+    {
+      "id": "prod-bnd-001",
+      "sku": "CTC-BND-001",
+      "slug": "everyday-essentials-3-pack-bundle",
+      "name": "Everyday Essentials 3-Pack Bundle",
+      "category": "Everyday Essentials",
+      "fit": "Regular",
+      "gsm": 180,
+      "gsmLabel": "180 GSM · 3 Tees",
+      "fabricComposition": "100% Combed Cotton · Bio-Polished Jersey (3-Piece Set)",
+      "priceLkr": 5250,
+      "compareAtPriceLkr": 5850,
+      "badge": "Save Rs. 600",
+      "shortCardCopy": "Three 180 GSM Everyday Crew Neck Tees for Rs. 1,750 each — instant wardrobe refresh.",
+      "description": "Stock up on your weekly rotation and save Rs. 600. Includes three of our 180 GSM Everyday Combed Crew Neck Tees in our signature neutral combo (Jet Black, Pure White, Heather Grey) or all-black workwear set. Same pre-shrunk fit, zero collar sag.",
+      "fitNotes": "Tailored Regular Fit across all 3 tees. Pick one size for the pack or note mixed sizes in your WhatsApp order.",
+      "careInstructions": "Machine wash cold with similar colours. Line dry in shade.",
+      "modelWearNote": "Model is 5'10\" (178 cm), 71 kg and wears size M.",
+      "highlights": [
+        "Rs. 1,750 per tee (save Rs. 600 vs. buying singles)",
+        "180 GSM breathable combed cotton",
+        "Available in Core Trio (Black / White / Grey) or Triple Black",
+        "Qualifies toward our Rs. 7,500 free islandwide delivery tier"
+      ],
+      "colors": [
+        { "name": "Core Trio (Black / White / Grey)", "hex": "#2B2D30" },
+        { "name": "Triple Jet Black", "hex": "#161618" },
+        { "name": "Earth Trio (Black / Olive / Navy)", "hex": "#3D473B" }
+      ],
+      "sizes": ["XS", "S", "M", "L", "XL", "XXL"]
+    }
+  ],
+  "sizeGuide": {
+    "modalTitle": "Size & Fit Guide",
+    "unitLabels": {
+      "cm": "Centimetres (cm)",
+      "in": "Inches (in)"
+    },
+    "flatLayTip": "Flat-Lay Tip: Lay a T-shirt you already love flat on a table. Measure straight across the chest 2.5 cm (1 inch) below the armhole, then compare with the garment measurements below.",
+    "garmentVsBodyNote": "All numbers below are finished garment measurements (tolerance ±1.2 cm / ±0.5 in), not body measurements.",
+    "exchangeReassurance": "Between sizes? Order with confidence — every retail tee is covered by our 7-day easy size exchange.",
+    "tables": {
+      "oversized": {
+        "title": "Oversized & Boxy Fit (220–240 GSM)",
+        "note": "Dropped shoulders and wider chest. Size down once if you prefer a closer fit.",
+        "columns": ["Size", "Chest Width (Pit-to-Pit)", "Body Length", "Shoulder Width"],
+        "cm": [
+          { "size": "XS", "chest": "53", "length": "68", "shoulder": "50" },
+          { "size": "S", "chest": "56", "length": "70", "shoulder": "53" },
+          { "size": "M", "chest": "59", "length": "72", "shoulder": "56" },
+          { "size": "L", "chest": "62", "length": "74", "shoulder": "59" },
+          { "size": "XL", "chest": "65", "length": "76", "shoulder": "62" },
+          { "size": "XXL", "chest": "68", "length": "78", "shoulder": "65" }
+        ],
+        "in": [
+          { "size": "XS", "chest": "20.9", "length": "26.8", "shoulder": "19.7" },
+          { "size": "S", "chest": "22.0", "length": "27.6", "shoulder": "20.9" },
+          { "size": "M", "chest": "23.2", "length": "28.3", "shoulder": "22.0" },
+          { "size": "L", "chest": "24.4", "length": "29.1", "shoulder": "23.2" },
+          { "size": "XL", "chest": "25.6", "length": "29.9", "shoulder": "24.4" },
+          { "size": "XXL", "chest": "26.8", "length": "30.7", "shoulder": "25.6" }
+        ]
+      },
+      "regular": {
+        "title": "Regular Everyday Fit (180–200 GSM)",
+        "note": "Classic Sri Lankan everyday cut. True to standard local sizing.",
+        "columns": ["Size", "Chest Width (Pit-to-Pit)", "Body Length", "Shoulder Width"],
+        "cm": [
+          { "size": "XS", "chest": "47", "length": "65", "shoulder": "42" },
+          { "size": "S", "chest": "50", "length": "68", "shoulder": "44" },
+          { "size": "M", "chest": "53", "length": "70", "shoulder": "46" },
+          { "size": "L", "chest": "56", "length": "73", "shoulder": "48" },
+          { "size": "XL", "chest": "59", "length": "75", "shoulder": "50" },
+          { "size": "XXL", "chest": "62", "length": "77", "shoulder": "52" }
+        ],
+        "in": [
+          { "size": "XS", "chest": "18.5", "length": "25.6", "shoulder": "16.5" },
+          { "size": "S", "chest": "19.7", "length": "26.8", "shoulder": "17.3" },
+          { "size": "M", "chest": "20.9", "length": "27.6", "shoulder": "18.1" },
+          { "size": "L", "chest": "22.0", "length": "28.7", "shoulder": "18.9" },
+          { "size": "XL", "chest": "23.2", "length": "29.5", "shoulder": "19.7" },
+          { "size": "XXL", "chest": "24.4", "length": "30.3", "shoulder": "20.5" }
+        ]
+      }
+    }
+  },
+  "cartAndCheckout": {
+    "cartDrawer": {
+      "title": "Your Bag",
+      "emptyTitle": "Your bag is empty",
+      "emptySubtitle": "Pick a heavyweight oversized tee, an everyday 3-pack, or request custom team printing.",
+      "emptyCta": "Browse Tees",
+      "freeShippingThresholdLkr": 7500,
+      "freeShippingProgressTemplate": "Add {remainingLkr} more for FREE islandwide delivery",
+      "freeShippingUnlocked": "Free islandwide delivery unlocked!",
+      "subtotalLabel": "Subtotal",
+      "deliveryEstimateLabel": "Islandwide Delivery",
+      "deliveryPendingNote": "Calculated at checkout (Rs. 350 Colombo · Rs. 450 Outstation · Free over Rs. 7,500)",
+      "proceedToCheckoutLabel": "Proceed to Checkout",
+      "whatsappQuickOrderLabel": "Quick Order on WhatsApp",
+      "bnplBadgeNote": "Pay via Cash on Delivery, Bank Transfer, or PayHere-ready checkout."
+    },
+    "checkout": {
+      "pageTitle": "Checkout",
+      "pageSubtitle": "Complete your order below for fast islandwide dispatch, or tap Quick Order on WhatsApp to confirm in chat.",
+      "contactHeading": "Contact Details",
+      "fullNameLabel": "Full Name",
+      "fullNamePlaceholder": "e.g. Kavinda Perera",
+      "mobileLabel": "Sri Lanka Mobile Number (WhatsApp / SMS)",
+      "mobilePlaceholder": "07X XXX XXXX",
+      "mobileHelper": "Required for courier delivery & quick WhatsApp order confirmation before dispatch.",
+      "emailLabel": "Email Address (Optional)",
+      "emailPlaceholder": "you@example.com",
+      "deliveryHeading": "Delivery Address",
+      "addressLabel": "Street Address / House No.",
+      "addressPlaceholder": "No. 24, Temple Road",
+      "cityLabel": "City / Town",
+      "cityPlaceholder": "e.g. Nugegoda, Kandy, Galle",
+      "districtLabel": "District",
+      "notesLabel": "Delivery Instructions (Optional)",
+      "notesPlaceholder": "Landmark, gate colour, or preferred call time",
+      "paymentHeading": "Payment Method",
+      "paymentMethods": [
+        {
+          "id": "cod",
+          "title": "Cash on Delivery (COD)",
+          "badge": "Most Popular",
+          "description": "Pay the courier in cash when your parcel arrives at your doorstep anywhere in Sri Lanka.",
+          "helperNote": "We will send a quick WhatsApp/SMS confirmation to your 07X number before dispatching your parcel."
+        },
+        {
+          "id": "bank_transfer",
+          "title": "Direct Bank Transfer",
+          "badge": "Zero Fee",
+          "description": "Transfer via online banking or ATM and share your slip on WhatsApp (074 113 4881) with your Order ID.",
+          "placeholderBankDetails": {
+            "note": "Placeholder bank details — update before production launch",
+            "accountName": "Ceylon Tee Co. (Pvt) Ltd [Placeholder]",
+            "bank": "Commercial Bank / Sampath Bank [Placeholder]",
+            "branch": "Colombo 03 [Placeholder]",
+            "accountNumber": "0000-0000-0000 [Placeholder]"
+          },
+          "slipActionLabel": "Send Transfer Slip on WhatsApp"
+        },
+        {
+          "id": "payhere",
+          "title": "Card / LankaQR / Mobile Wallet (PayHere)",
+          "badge": "PayHere-Ready",
+          "description": "Pay securely with Visa, Mastercard, AMEX, Genie, FriMi, or eZ Cash via PayHere.",
+          "helperNote": "Instant payment architecture ready — activates once merchant PayHere credentials are connected."
+        }
+      ],
+      "placeOrderCta": "Place Order",
+      "whatsappCheckoutCta": "Send Order via WhatsApp Instead",
+      "confirmation": {
+        "title": "Order Received — Thank You!",
+        "subtitle": "Your order reference is #{orderId}. We have logged your items for dispatch.",
+        "codNextStep": "Keep your phone handy — we'll drop a quick WhatsApp/SMS confirmation on {phone} before handing your parcel to the courier.",
+        "bankNextStep": "Please send your bank transfer slip to WhatsApp 074 113 4881 quoting #{orderId} so we can pack and dispatch right away.",
+        "payhereNextStep": "Once PayHere checkout is live, online card payments verify automatically."
+      }
+    },
+    "whatsappTemplates": {
+      "retailOrder": "Hi Ceylon Tee Co.! I'd like to place an order:%0A%0A*Items:*%0A{items}%0A%0A*Subtotal:* Rs. {subtotal}%0A*Delivery ({area}):* {deliveryFee}%0A*Total:* Rs. {total}%0A%0A*Delivery Details:*%0AName: {customerName}%0APhone: {phone}%0AAddress: {address}, {city} ({district})%0APayment: {paymentMethod}",
+      "singleProductInquiry": "Hi Ceylon Tee Co.! I'm interested in the *{productName}* (SKU: {sku}) in Size *{size}*, Colour *{color}* (Rs. {price}). Is it available for delivery to {city}?"
+    }
+  },
+  "customAndBulk": {
+    "hero": {
+      "eyebrow": "Sri Lanka Custom Apparel & Merch Printing",
+      "headline": "Custom Tees for Your Team, Brand, or Event.",
+      "subheadline": "From 10-piece startup kits to 500-tee university and corporate runs. Get instant LKR tier estimates, transparent print advice, and digital proofs on WhatsApp before we print.",
+      "primaryCta": "Estimate Your Batch",
+      "secondaryCta": "WhatsApp Us: 074 113 4881"
+    },
+    "useCases": [
+      {
+        "title": "Corporate & Startup Teams",
+        "description": "Clean left-chest embroidery or crisp screen-printed onboarding packs that employees actually wear outside the office."
+      },
+      {
+        "title": "University Clubs & Batches",
+        "description": "Heavyweight 220 GSM oversized batch tees and society drops priced for student budgets with fast islandwide delivery."
+      },
+      {
+        "title": "Events, Marathons & Staff",
+        "description": "Breathable 180 GSM event tees delivered on deadline across Colombo, Kandy, Galle, and beyond."
+      },
+      {
+        "title": "Independent Streetwear Drops",
+        "description": "Low-MOQ DTF or bulk screen printing on retail-grade blanks with custom neck labels available on request."
+      }
+    ],
+    "printMethodsSection": {
+      "heading": "Which Print Method Fits Your Batch?",
+      "subheading": "We recommend the right technique for your artwork, fabric colour, and quantity — so you never overpay for setup or sacrifice wash durability.",
+      "methods": [
+        {
+          "id": "dtf",
+          "name": "DTF (Direct-to-Film)",
+          "badge": "Best for Small Batches & Full Colour",
+          "moq": "From 10 pcs (1+ sample option)",
+          "bestFor": "Multi-colour illustrations, gradients, photo prints, and small-to-medium runs (10–30 tees) on dark or light cotton.",
+          "whyChoose": "Zero screen setup fees, razor-sharp fine detail, and flexible ink that resists cracking.",
+          "turnaround": "4–6 working days"
+        },
+        {
+          "id": "screen-print",
+          "name": "Screen Printing",
+          "badge": "Lowest Cost for Bulk (20+ pcs)",
+          "moq": "Minimum 20 pcs per design",
+          "bestFor": "1–4 solid colour logos, university batch tees, corporate events, and large runs (20–500+ pcs).",
+          "whyChoose": "Lowest unit cost at scale, ultra-breathable soft-hand finish, and unmatched durability over years of washing.",
+          "turnaround": "5–8 working days"
+        },
+        {
+          "id": "embroidery",
+          "name": "Machine Embroidery",
+          "badge": "Premium Stitched Finish",
+          "moq": "Minimum 6 pcs",
+          "bestFor": "Corporate uniforms, left-chest brand marks, polos, and heavyweight 220–240 GSM tees.",
+          "whyChoose": "Raised, executive stitched texture that never fades or peels — ideal for daily staff wear.",
+          "turnaround": "6–9 working days"
+        }
+      ]
+    },
+    "quantityTiersSection": {
+      "heading": "Transparent LKR Bulk Tier Guide",
+      "subheading": "Indicative price per tee including a 180 GSM combed cotton blank and 1-location front print. Oversized 220–240 GSM blanks and multi-location prints are quoted accurately on request.",
+      "tiers": [
+        {
+          "range": "10 – 24 Tees",
+          "recommendedMethod": "DTF or Embroidery",
+          "estimatedUnitPriceLkr": "Rs. 2,150 – 2,650 / tee",
+          "turnaround": "4–6 working days",
+          "note": "Ideal for small teams, pop-up booths, and sample drops."
+        },
+        {
+          "range": "25 – 49 Tees",
+          "recommendedMethod": "DTF or Screen Print",
+          "estimatedUnitPriceLkr": "Rs. 1,750 – 2,200 / tee",
+          "turnaround": "5–7 working days",
+          "note": "Popular sweet spot for clubs, hackathons, and startup merch."
+        },
+        {
+          "range": "50 – 99 Tees",
+          "recommendedMethod": "Screen Print",
+          "estimatedUnitPriceLkr": "Rs. 1,450 – 1,850 / tee",
+          "turnaround": "7–9 working days",
+          "note": "Significant per-tee savings with single- or two-colour screens."
+        },
+        {
+          "range": "100+ Tees",
+          "recommendedMethod": "Screen Print / Embroidery",
+          "estimatedUnitPriceLkr": "Rs. 1,190 – 1,550 / tee",
+          "turnaround": "Custom schedule (express options available)",
+          "note": "Best factory-direct rates for conferences, schools, and islandwide promos."
+        }
+      ]
+    },
+    "estimatorAndForm": {
+      "heading": "Build Your Custom Quote",
+      "subheading": "Select your garment, print method, and quantity below for an instant ballpark estimate — then upload your artwork or send the summary straight to our WhatsApp print desk.",
+      "fields": {
+        "garmentStyleLabel": "Garment Style & Fabric Weight",
+        "garmentOptions": [
+          "Everyday Crew Neck (180 GSM Combed Cotton)",
+          "Midweight Relaxed Tee (200 GSM Combed Cotton)",
+          "Boxy Oversized Tee (220 GSM Combed Cotton)",
+          "Heavyweight Streetwear Tee (240 GSM Combed Cotton)"
+        ],
+        "printMethodLabel": "Print / Branding Method",
+        "quantityLabel": "Estimated Quantity",
+        "placementsLabel": "Print Placement(s)",
+        "placementOptions": ["Left Chest", "Full Front", "Full Back", "Right/Left Sleeve"],
+        "targetDateLabel": "Target Delivery Date",
+        "deliveryCityLabel": "Delivery City / District",
+        "contactNameLabel": "Your Name / Organisation",
+        "contactPhoneLabel": "WhatsApp / Mobile Number (07X)",
+        "notesLabel": "Design Notes or Size Breakdown (Optional)",
+        "notesPlaceholder": "e.g. 15× M, 20× L, 10× XL in Jet Black. Need front logo + back event date."
+      },
+      "artworkUpload": {
+        "label": "Upload Artwork or Logo Reference",
+        "dropzonePrompt": "Drag & drop your artwork here, or tap to choose a file",
+        "formatHint": "Accepted: PNG (300 DPI transparent), SVG, AI, PDF, or EPS · Max 15 MB",
+        "designHelpLabel": "Don't have print-ready files yet? Tick here and our team will help format your logo or sketch.",
+        "proofPromise": "You'll always receive a digital mockup proof on WhatsApp for sign-off before production begins."
+      },
+      "estimateDisclaimer": "Indicative LKR estimate only. Final unit pricing depends on exact print dimensions, colour count, and stock selection.",
+      "submitFormCta": "Request Official Quote",
+      "sendWhatsappCta": "Send Quote Summary on WhatsApp",
+      "formSuccessTitle": "Quote Request Logged (#{quoteId})",
+      "formSuccessMessage": "Thank you! Our print coordinator will review your specs and reach out on {phone} within 2 business hours with an exact LKR quote and mockup timeline."
+    },
+    "whatsappQuoteTemplate": "Hi Ceylon Tee Co. Custom Print Team! I'd like a quote:%0A%0A*Garment:* {garmentStyle}%0A*Method:* {printMethod}%0A*Quantity:* {quantity} pcs%0A*Placement:* {placements}%0A*Target Date:* {targetDate}%0A*Location:* {city}%0A*Artwork Ready:* {artworkStatus}%0A*Notes:* {notes}%0A%0AContact: {contactName} ({phone})"
+  },
+  "trustDeliveryReturns": {
+    "trustPillars": [
+      {
+        "title": "180–240 GSM Combed Cotton",
+        "description": "Breathable long-staple cotton pre-shrunk for Sri Lankan humidity."
+      },
+      {
+        "title": "Colombo 1–2 Days · Islandwide 2–4 Days",
+        "description": "Tracked doorstep courier delivery to all 25 districts."
+      },
+      {
+        "title": "COD, Bank Transfer & PayHere-Ready",
+        "description": "Pay on delivery, transfer directly, or confirm via WhatsApp."
+      },
+      {
+        "title": "7-Day Easy Size Exchange",
+        "description": "Wrong fit? Swap sizes smoothly within 7 days of receiving your parcel."
+      }
+    ],
+    "delivery": {
+      "heading": "Islandwide Delivery & Rates",
+      "colombo": {
+        "zone": "Colombo & Suburbs (Colombo 1–15, Dehiwala, Nugegoda, Maharagama, Kotte, Wattala)",
+        "timeline": "1–2 working days",
+        "feeLkr": 350,
+        "feeDisplay": "Rs. 350 flat fee"
+      },
+      "outstation": {
+        "zone": "Outstation Islandwide (Kandy, Galle, Kurunegala, Jaffna, Negombo & all 25 districts)",
+        "timeline": "2–4 working days",
+        "feeLkr": 450,
+        "feeDisplay": "Rs. 450 flat fee"
+      },
+      "freeThreshold": {
+        "amountLkr": 7500,
+        "summary": "FREE islandwide delivery on all retail orders over Rs. 7,500."
+      },
+      "dispatchCutOff": "Orders confirmed before 2:00 PM (Mon–Sat) are packed and handed to our courier partner the same day."
+    },
+    "returns": {
+      "heading": "7-Day Size Exchange & Defect Guarantee",
+      "summary": "We want your tee to fit right. If the size isn't quite what you expected, you have 7 calendar days from delivery to request a size exchange.",
+      "conditions": [
+        "Tees must be unworn, unwashed, free of perfume/deodorant marks, and returned with original tags intact.",
+        "Custom-printed bulk orders are produced to your approved digital proof and are only returnable for printing or garment defects.",
+        "For size exchanges, customers cover the standard courier exchange fee; for any fabric flaw or wrong item sent, Ceylon Tee Co. covers 100% of return and replacement shipping."
+      ],
+      "courierOpenBoxNote": "Important Sri Lanka Courier Note: Local courier partners do not permit opening or trying on sealed parcels at the doorstep before payment. Check your measurements with our flat-lay Size Guide first — and if a fit still feels off once opened, message us on WhatsApp (074 113 4881) within 7 days and we'll sort out a smooth swap."
+    }
+  },
+  "aboutAndFabric": {
+    "heading": "Crafted for Island Heat. Built to Outlast Fast Fashion.",
+    "subheading": "No thin transparent blanks, no shrinking two sizes after the first wash, and no collars that lose their shape in a week.",
+    "storyParagraphs": [
+      "Ceylon Tee Co. started with a simple frustration every Sri Lankan shopper knows: either you pay luxury prices for imported streetwear, or you settle for flimsy basics that twist at the seams after three washes.",
+      "We build every tee around verified GSM fabric weights — from airy 180 GSM combed cotton made for crowded morning commutes to structured 240 GSM boxy jersey that drapes cleanly without trapping heat.",
+      "Whether you're picking up a single Everyday Crew Neck or ordering 150 screen-printed tees for a company retreat, you get the exact same fabric consistency, honest LKR pricing, and responsive WhatsApp support."
+    ],
+    "fabricBreakdown": [
+      {
+        "gsm": "180 GSM",
+        "title": "Daily Breathable Knit",
+        "description": "Lightweight, cool, and opaque. Engineered for high humidity and everyday layering."
+      },
+      {
+        "gsm": "200–220 GSM",
+        "title": "Balanced Streetweight",
+        "description": "Substantial drape with soft enzyme bio-washing — holds graphic prints cleanly without sagging."
+      },
+      {
+        "gsm": "240 GSM",
+        "title": "Heavyweight Boxy Jersey",
+        "description": "Architectural drop-shoulder structure with a thick 2.5 cm ribbed collar built to last years."
+      }
+    ],
+    "testimonialsHeading": "Trusted Across Sri Lanka",
+    "testimonialsNote": "Sample placeholder customer reviews — replace with verified customer feedback at launch",
+    "testimonials": [
+      {
+        "quote": "Finally an oversized tee in Sri Lanka that actually keeps its collar tight after washing. Got the 240 GSM Bone Cream delivered to Nugegoda the next afternoon.",
+        "author": "Dineth R.",
+        "location": "Nugegoda, Colombo",
+        "context": "Colombo Heavyweight Oversized Tee"
+      },
+      {
+        "quote": "Ordered 65 screen-printed tees for our university tech fest. They shared a digital proof on WhatsApp the same evening and delivered to Peradeniya right on schedule.",
+        "author": "Achini S.",
+        "location": "Kandy",
+        "context": "Custom Bulk Order (65 pcs)"
+      },
+      {
+        "quote": "The flat-lay cm size chart saved me from ordering too big. Grabbed the Everyday 3-Pack on Cash on Delivery — super soft and doesn't stick in the afternoon heat.",
+        "author": "Tharindu M.",
+        "location": "Galle",
+        "context": "Everyday Essentials 3-Pack"
+      }
+    ]
+  },
+  "faqs": [
+    {
+      "question": "How long does delivery take across Sri Lanka?",
+      "answer": "Colombo & suburbs arrive within 1–2 working days (Rs. 350). Outstation orders across all 25 districts arrive within 2–4 working days (Rs. 450). Retail orders over Rs. 7,500 qualify for FREE islandwide delivery."
+    },
+    {
+      "question": "Can I pay Cash on Delivery (COD) or via WhatsApp?",
+      "answer": "Yes! Cash on Delivery is available islandwide. Simply complete checkout or tap 'Quick Order on WhatsApp' to send your bag to 074 113 4881. Before dispatching COD parcels, we send a quick WhatsApp/SMS confirmation to prevent missed deliveries."
+    },
+    {
+      "question": "Can I open the parcel and try the T-shirt before paying the courier?",
+      "answer": "Local courier partners in Sri Lanka do not allow open-box try-ons at the doorstep before payment. That's why we publish exact flat-lay garment measurements (cm & inches) on every product and back every order with a 7-day size exchange."
+    },
+    {
+      "question": "What if my T-shirt doesn't fit? How do exchanges work?",
+      "answer": "Message us on WhatsApp (074 113 4881) within 7 days of delivery with your Order ID. As long as the tee is unworn, unwashed, and has tags attached, we'll arrange a reverse-pickup size swap."
+    },
+    {
+      "question": "Will the cotton shrink or fade after washing?",
+      "answer": "No — all Ceylon Tee Co. fabrics are pre-shrunk, enzyme bio-washed, and colourfast-tested. Wash cold inside out and line dry in the shade to keep the fit and colour crisp."
+    },
+    {
+      "question": "What is the difference between 180 GSM and 240 GSM?",
+      "answer": "GSM stands for Grams per Square Metre (fabric density). 180 GSM is lighter and super airy for hot daily wear. 220–240 GSM is thicker and gives oversized tees their structured, boxy drape."
+    },
+    {
+      "question": "What is the minimum quantity for custom or bulk T-shirt printing?",
+      "answer": "Our standard DTF bulk tier starts at 10 pieces (1+ sample possible on request), Embroidery starts at 6 pieces, and Screen Printing starts at 20 pieces per design for the best per-tee rate."
+    },
+    {
+      "question": "Should I pick DTF, Screen Printing, or Embroidery for my bulk order?",
+      "answer": "Pick DTF for multi-colour artwork, gradients, or smaller batches (10–25 pcs). Pick Screen Printing for 20+ tees with 1–4 solid brand colours at the lowest unit price. Pick Embroidery for corporate polos or heavyweight tees needing a stitched logo."
+    },
+    {
+      "question": "Do you support card payments or Koko/Mintpay?",
+      "answer": "Direct Bank Transfer and Cash on Delivery are active immediately, and our checkout is built PayHere-ready for Visa, Mastercard, AMEX, Genie, FriMi, and eZ Cash once live merchant keys are connected."
+    }
+  ],
+  "contactAndFooter": {
+    "contactPage": {
+      "heading": "Talk to Us",
+      "subheadline": "Need help picking a size, checking stock, or planning a custom bulk print run? Reach us directly on WhatsApp or drop a message below.",
+      "whatsappCtaLabel": "Message on WhatsApp (074 113 4881)",
+      "supportHours": "Monday – Saturday · 9:00 AM – 7:00 PM (Sri Lanka Time)",
+      "locationNote": "Colombo Studio · Islandwide Courier Dispatch to All 25 Districts",
+      "form": {
+        "nameLabel": "Your Name",
+        "phoneLabel": "Mobile / WhatsApp Number",
+        "topicLabel": "How can we help?",
+        "topicOptions": [
+          "Order Status / Delivery",
+          "Size Exchange Request",
+          "Custom / Bulk Print Inquiry",
+          "General Question"
+        ],
+        "messageLabel": "Message",
+        "submitCta": "Send Message",
+        "successMessage": "Thanks for reaching out! We'll get back to you on WhatsApp or phone within a few working hours."
+      }
+    },
+    "footer": {
+      "brandBlurb": "Sri Lanka's modern T-shirt storefront for breathable 180–240 GSM combed cotton essentials, boxy streetwear drops, and fast custom bulk printing.",
+      "columns": [
+        {
+          "title": "Shop",
+          "links": [
+            { "label": "All Tees", "href": "/shop" },
+            { "label": "Oversized Tees", "href": "/shop?fit=oversized" },
+            { "label": "Graphic Tees", "href": "/shop?category=graphic" },
+            { "label": "Everyday Essentials", "href": "/shop?category=essentials" },
+            { "label": "3-Pack Bundles", "href": "/shop?category=bundles" }
+          ]
+        },
+        {
+          "title": "Custom & Sizing",
+          "links": [
+            { "label": "Custom & Bulk Orders", "href": "/custom-orders" },
+            { "label": "DTF vs. Screen Print", "href": "/custom-orders#print-methods" },
+            { "label": "Size & Fit Guide (cm / in)", "href": "/size-guide" },
+            { "label": "Fabric Quality (GSM)", "href": "/about" }
+          ]
+        },
+        {
+          "title": "Support",
+          "links": [
+            { "label": "Delivery & COD Info", "href": "/faq#delivery" },
+            { "label": "7-Day Size Exchange", "href": "/faq#returns" },
+            { "label": "FAQ", "href": "/faq" },
+            { "label": "Contact & WhatsApp", "href": "/contact" }
+          ]
+        }
+      ],
+      "contactPhoneDisplay": "WhatsApp / Call: 074 113 4881",
+      "paymentBadges": [
+        "Cash on Delivery",
+        "Bank Transfer",
+        "PayHere-Ready",
+        "WhatsApp Quick Order"
+      ],
+      "copyright": "© 2026 Ceylon Tee Co. All rights reserved.",
+      "designCredit": {
+        "prefix": "Designed & Built by",
+        "brand": "Infinite Design",
+        "url": "https://infiniteweb.dev/"
+      }
+    }
+  }
+}

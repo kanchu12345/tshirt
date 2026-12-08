@@ -1,0 +1,919 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-07T20:35:00+05:30",
+  "storeConfig": {
+    "brandName": "Ceylon Tee Co.",
+    "brandStatus": "Working placeholder brand — confirm final brand name, logo, and social handles before launch",
+    "locale": "en-LK",
+    "currency": "LKR",
+    "currencySymbol": "Rs.",
+    "whatsapp": {
+      "display": "074 113 4881",
+      "raw": "0741134881",
+      "international": "94741134881",
+      "status": "Placeholder/default contact number — confirm with owner before production"
+    },
+    "shipping": {
+      "freeThresholdLkr": 7500,
+      "colomboFeeLkr": 350,
+      "outstationFeeLkr": 550,
+      "colomboDistricts": ["Colombo"],
+      "colomboTimeline": "1–2 working days",
+      "outstationTimeline": "2–4 working days",
+      "dispatchCutoff": "Orders confirmed before 2:00 PM (Mon–Sat) are packed and handed to our courier partner the same day."
+    },
+    "bankTransfer": {
+      "accountName": "Ceylon Tee Co. (Pvt) Ltd [Placeholder]",
+      "bank": "Commercial Bank / Sampath Bank [Placeholder]",
+      "branch": "Colombo 03 [Placeholder]",
+      "accountNumber": "0000-0000-0000 [Placeholder]",
+      "note": "Placeholder bank details — update before production launch"
+    },
+    "designCredit": {
+      "label": "Designed & Built by Infinite Design",
+      "brand": "Infinite Design",
+      "url": "https://infiniteweb.dev/"
+    },
+    "districts": [
+      "Colombo",
+      "Gampaha",
+      "Kalutara",
+      "Kandy",
+      "Matale",
+      "Nuwara Eliya",
+      "Galle",
+      "Matara",
+      "Hambantota",
+      "Jaffna",
+      "Kilinochchi",
+      "Mannar",
+      "Vavuniya",
+      "Mullaitivu",
+      "Batticaloa",
+      "Ampara",
+      "Trincomalee",
+      "Kurunegala",
+      "Puttalam",
+      "Anuradhapura",
+      "Polonnaruwa",
+      "Badulla",
+      "Moneragala",
+      "Ratnapura",
+      "Kegalle"
+    ]
+  },
+  "categories": [
+    {
+      "id": "oversized",
+      "slug": "oversized",
+      "name": "Oversized Tees",
+      "badge": "220–240 GSM",
+      "shortDescription": "Boxy drop-shoulder silhouettes with thick ribbed collars that hold their shape in humid weather.",
+      "gsmRange": "220–240",
+      "minPriceLkr": 3450,
+      "ctaLabel": "Shop Oversized",
+      "href": "/shop/oversized"
+    },
+    {
+      "id": "graphic",
+      "slug": "graphic",
+      "name": "Graphic Tees",
+      "badge": "Island Drops",
+      "shortDescription": "Original Sri Lanka-inspired prints using crack-resistant DTF and soft-hand inks that survive weekly washes.",
+      "gsmRange": "200–220",
+      "minPriceLkr": 3150,
+      "ctaLabel": "Explore Prints",
+      "href": "/shop/graphic"
+    },
+    {
+      "id": "essentials",
+      "slug": "essentials",
+      "name": "Everyday Essentials",
+      "badge": "180–190 GSM",
+      "shortDescription": "Pre-shrunk, bio-washed combed cotton crew necks built for daily Colombo commutes.",
+      "gsmRange": "180–190",
+      "minPriceLkr": 1950,
+      "ctaLabel": "Shop Essentials",
+      "href": "/shop/essentials"
+    },
+    {
+      "id": "bundles",
+      "slug": "bundles",
+      "name": "3-Pack Bundles",
+      "badge": "Save Rs. 600",
+      "shortDescription": "Value packs of 180 GSM combed cotton crew necks for weekly rotation at Rs. 1,750 per tee.",
+      "gsmRange": "180",
+      "minPriceLkr": 5250,
+      "ctaLabel": "Shop Bundles",
+      "href": "/shop/bundles"
+    }
+  ],
+  "products": [
+    {
+      "id": "prod-ovs-001",
+      "sku": "CTC-OVS-001",
+      "slug": "colombo-heavyweight-oversized-tee",
+      "name": "Colombo Heavyweight Oversized Tee",
+      "category": "Oversized Tees",
+      "categorySlug": "oversized",
+      "fit": "Oversized",
+      "gsm": 240,
+      "gsmLabel": "240 GSM Heavyweight",
+      "fabricComposition": "100% Combed Ring-Spun Cotton · Bio-Washed",
+      "priceLkr": 3450,
+      "compareAtPriceLkr": null,
+      "badge": "Bestseller",
+      "shortCardCopy": "Structured 240 GSM boxy drape with a thick 1-inch ribbed collar.",
+      "description": "Cut for structure without feeling stiff. Our flagship 240 GSM combed cotton oversized tee gives you a clean boxy silhouette, dropped shoulders, and a high-density collar that never sags after washing. Breathable enough for an afternoon in Colombo, substantial enough to wear solo anywhere.",
+      "fitNotes": "Boxy Oversized Fit. Designed with extra chest room and dropped shoulders. Stick to your true size for the intended relaxed drape, or size down one step for a neater streetwear cut.",
+      "careInstructions": "Machine wash cold inside out with similar colours. Line dry in shade. Do not bleach or tumble dry on high heat.",
+      "modelWearNote": "Model is 5'10\" (178 cm), 73 kg and wears size L.",
+      "highlights": [
+        "240 GSM 100% combed cotton jersey",
+        "Pre-shrunk & enzyme bio-washed for zero post-wash surprise",
+        "Thick 2.5 cm double-needle ribbed neckline",
+        "Reinforced shoulder-to-shoulder taping"
+      ],
+      "colors": [
+        {
+          "id": "jet-black",
+          "name": "Jet Black",
+          "hex": "#161618",
+          "primaryImage": "/images/products/colombo-heavyweight-oversized-tee/jet-black-front.webp",
+          "images": [
+            "/images/products/colombo-heavyweight-oversized-tee/jet-black-front.webp",
+            "/images/products/colombo-heavyweight-oversized-tee/jet-black-back.webp"
+          ],
+          "sizeStock": { "XS": 8, "S": 14, "M": 22, "L": 18, "XL": 11, "XXL": 4 },
+          "isDefault": true
+        },
+        {
+          "id": "bone-cream",
+          "name": "Bone Cream",
+          "hex": "#EAE4D7",
+          "primaryImage": "/images/products/colombo-heavyweight-oversized-tee/bone-cream-front.webp",
+          "images": [
+            "/images/products/colombo-heavyweight-oversized-tee/bone-cream-front.webp",
+            "/images/products/colombo-heavyweight-oversized-tee/bone-cream-back.webp"
+          ],
+          "sizeStock": { "XS": 5, "S": 12, "M": 16, "L": 15, "XL": 7, "XXL": 0 }
+        },
+        {
+          "id": "washed-slate",
+          "name": "Washed Slate",
+          "hex": "#4E555E",
+          "primaryImage": "/images/products/colombo-heavyweight-oversized-tee/washed-slate-front.webp",
+          "images": [
+            "/images/products/colombo-heavyweight-oversized-tee/washed-slate-front.webp",
+            "/images/products/colombo-heavyweight-oversized-tee/washed-slate-back.webp"
+          ],
+          "sizeStock": { "XS": 4, "S": 9, "M": 14, "L": 10, "XL": 6, "XXL": 3 }
+        },
+        {
+          "id": "olive-moss",
+          "name": "Olive Moss",
+          "hex": "#4A5643",
+          "primaryImage": "/images/products/colombo-heavyweight-oversized-tee/olive-moss-front.webp",
+          "images": [
+            "/images/products/colombo-heavyweight-oversized-tee/olive-moss-front.webp",
+            "/images/products/colombo-heavyweight-oversized-tee/olive-moss-back.webp"
+          ],
+          "sizeStock": { "XS": 6, "S": 10, "M": 15, "L": 12, "XL": 5, "XXL": 2 }
+        }
+      ],
+      "sizes": ["XS", "S", "M", "L", "XL", "XXL"],
+      "isBestseller": true,
+      "isFeatured": true,
+      "isBundle": false,
+      "createdAt": "2026-11-15T09:00:00+05:30",
+      "updatedAt": "2026-12-07T18:00:00+05:30"
+    },
+    {
+      "id": "prod-ovs-002",
+      "sku": "CTC-OVS-002",
+      "slug": "galle-fort-mineral-wash-oversized-tee",
+      "name": "Galle Fort Mineral-Wash Oversized Tee",
+      "category": "Oversized Tees",
+      "categorySlug": "oversized",
+      "fit": "Oversized",
+      "gsm": 220,
+      "gsmLabel": "220 GSM Vintage Wash",
+      "fabricComposition": "100% Combed Cotton · Enzyme Mineral Wash",
+      "priceLkr": 3650,
+      "compareAtPriceLkr": null,
+      "badge": "New Drop",
+      "shortCardCopy": "Sun-faded mineral wash with a lived-in coastal softness from day one.",
+      "description": "Inspired by weathered coastal stone and late-afternoon walks along the ramparts. Each tee goes through an enzyme mineral wash for a subtle vintage patina and ultra-soft handfeel, paired with a slightly lighter 220 GSM knit that breathes effortlessly in coastal humidity.",
+      "fitNotes": "Relaxed Oversized Fit. Slightly longer sleeve length hitting near the elbow. True to size for an easy oversized look.",
+      "careInstructions": "Cold gentle wash separately for the first wash. Dry in shade to preserve the vintage wash tone.",
+      "modelWearNote": "Model is 5'8\" (173 cm), 66 kg and wears size M.",
+      "highlights": [
+        "220 GSM breathable combed cotton",
+        "Unique mineral-washed tonal finish",
+        "Soft-touch pre-washed jersey — zero break-in period",
+        "Twin-needle hem and cuffs"
+      ],
+      "colors": [
+        {
+          "id": "charcoal-ash",
+          "name": "Charcoal Ash",
+          "hex": "#36383B",
+          "primaryImage": "/images/products/galle-fort-mineral-wash-oversized-tee/charcoal-ash-front.webp",
+          "images": [
+            "/images/products/galle-fort-mineral-wash-oversized-tee/charcoal-ash-front.webp",
+            "/images/products/galle-fort-mineral-wash-oversized-tee/charcoal-ash-back.webp"
+          ],
+          "sizeStock": { "XS": 5, "S": 11, "M": 18, "L": 14, "XL": 9, "XXL": 4 },
+          "isDefault": true
+        },
+        {
+          "id": "terracotta-clay",
+          "name": "Terracotta Clay",
+          "hex": "#9E5642",
+          "primaryImage": "/images/products/galle-fort-mineral-wash-oversized-tee/terracotta-clay-front.webp",
+          "images": [
+            "/images/products/galle-fort-mineral-wash-oversized-tee/terracotta-clay-front.webp",
+            "/images/products/galle-fort-mineral-wash-oversized-tee/terracotta-clay-back.webp"
+          ],
+          "sizeStock": { "XS": 3, "S": 8, "M": 13, "L": 11, "XL": 6, "XXL": 2 }
+        },
+        {
+          "id": "espresso",
+          "name": "Espresso",
+          "hex": "#3D2B24",
+          "primaryImage": "/images/products/galle-fort-mineral-wash-oversized-tee/espresso-front.webp",
+          "images": [
+            "/images/products/galle-fort-mineral-wash-oversized-tee/espresso-front.webp",
+            "/images/products/galle-fort-mineral-wash-oversized-tee/espresso-back.webp"
+          ],
+          "sizeStock": { "XS": 4, "S": 9, "M": 12, "L": 10, "XL": 5, "XXL": 3 }
+        }
+      ],
+      "sizes": ["XS", "S", "M", "L", "XL", "XXL"],
+      "isBestseller": true,
+      "isFeatured": true,
+      "isBundle": false,
+      "createdAt": "2026-12-03T10:00:00+05:30",
+      "updatedAt": "2026-12-07T18:00:00+05:30"
+    },
+    {
+      "id": "prod-grp-001",
+      "sku": "CTC-GRP-001",
+      "slug": "island-rhythm-back-print-graphic-tee",
+      "name": "Island Rhythm Back-Print Graphic Tee",
+      "category": "Graphic Tees",
+      "categorySlug": "graphic",
+      "fit": "Boxy",
+      "gsm": 220,
+      "gsmLabel": "220 GSM Combed",
+      "fabricComposition": "100% Combed Cotton · High-Density DTF Back Print",
+      "priceLkr": 3850,
+      "compareAtPriceLkr": null,
+      "badge": "Limited Run",
+      "shortCardCopy": "Minimal chest mark up front, bold tropical sound-system art on the back.",
+      "description": "Clean up front, statement on the back. Printed on our 220 GSM boxy silhouette using stretch-resistant, breathable DTF ink that stays sharp without feeling like a heavy plastic sheet against your back.",
+      "fitNotes": "Boxy Streetwear Fit. Wider across the chest with a slightly cropped modern length that pairs cleanly with cargos or relaxed denim.",
+      "careInstructions": "Wash cold inside out. Never iron directly over the graphic print.",
+      "modelWearNote": "Model is 5'11\" (180 cm), 75 kg and wears size L.",
+      "highlights": [
+        "220 GSM mid-heavyweight combed cotton",
+        "Crack-tested, wash-durable graphic print",
+        "Minimal front crest + full-back statement artwork",
+        "Breathable under tropical sun"
+      ],
+      "colors": [
+        {
+          "id": "chalk-off-white",
+          "name": "Chalk Off-White",
+          "hex": "#F4F1EA",
+          "primaryImage": "/images/products/island-rhythm-back-print-graphic-tee/chalk-off-white-front.webp",
+          "images": [
+            "/images/products/island-rhythm-back-print-graphic-tee/chalk-off-white-front.webp",
+            "/images/products/island-rhythm-back-print-graphic-tee/chalk-off-white-back.webp"
+          ],
+          "sizeStock": { "XS": 4, "S": 10, "M": 15, "L": 12, "XL": 6, "XXL": 2 },
+          "isDefault": true
+        },
+        {
+          "id": "midnight-navy",
+          "name": "Midnight Navy",
+          "hex": "#1B263B",
+          "primaryImage": "/images/products/island-rhythm-back-print-graphic-tee/midnight-navy-front.webp",
+          "images": [
+            "/images/products/island-rhythm-back-print-graphic-tee/midnight-navy-front.webp",
+            "/images/products/island-rhythm-back-print-graphic-tee/midnight-navy-back.webp"
+          ],
+          "sizeStock": { "XS": 3, "S": 8, "M": 11, "L": 9, "XL": 4, "XXL": 0 }
+        }
+      ],
+      "sizes": ["XS", "S", "M", "L", "XL", "XXL"],
+      "isBestseller": true,
+      "isFeatured": true,
+      "isBundle": false,
+      "createdAt": "2026-12-01T11:30:00+05:30",
+      "updatedAt": "2026-12-07T18:00:00+05:30"
+    },
+    {
+      "id": "prod-grp-002",
+      "sku": "CTC-GRP-002",
+      "slug": "kandy-mist-minimalist-crest-tee",
+      "name": "Kandy Mist Minimalist Crest Tee",
+      "category": "Graphic Tees",
+      "categorySlug": "graphic",
+      "fit": "Regular",
+      "gsm": 200,
+      "gsmLabel": "200 GSM Midweight",
+      "fabricComposition": "100% Combed Cotton · Soft-Hand Screen Print",
+      "priceLkr": 3150,
+      "compareAtPriceLkr": null,
+      "badge": "Everyday Art",
+      "shortCardCopy": "Understated hill-country motif screen printed on crisp 200 GSM cotton.",
+      "description": "For days when you want a graphic tee that isn't loud. Features a subtle hill-country crest on the left chest and tonal coordinates across the upper back, screen printed with water-based soft-hand ink that sinks straight into the cotton fibres.",
+      "fitNotes": "Relaxed Regular Fit. Not baggy, not tight — clean shoulder seam and comfortable room through the torso.",
+      "careInstructions": "Machine wash cold, inside out. Iron on reverse if needed.",
+      "modelWearNote": "Model is 5'9\" (175 cm), 68 kg and wears size M.",
+      "highlights": [
+        "200 GSM balanced all-season cotton",
+        "Zero-crack water-based screen print",
+        "Easy smart-casual layering under overshirts",
+        "Tagless printed neck label for itch-free comfort"
+      ],
+      "colors": [
+        {
+          "id": "forest-green",
+          "name": "Forest Green",
+          "hex": "#254033",
+          "primaryImage": "/images/products/kandy-mist-minimalist-crest-tee/forest-green-front.webp",
+          "images": [
+            "/images/products/kandy-mist-minimalist-crest-tee/forest-green-front.webp",
+            "/images/products/kandy-mist-minimalist-crest-tee/forest-green-back.webp"
+          ],
+          "sizeStock": { "XS": 6, "S": 12, "M": 16, "L": 14, "XL": 8, "XXL": 4 },
+          "isDefault": true
+        },
+        {
+          "id": "warm-sand",
+          "name": "Warm Sand",
+          "hex": "#D8C9B4",
+          "primaryImage": "/images/products/kandy-mist-minimalist-crest-tee/warm-sand-front.webp",
+          "images": [
+            "/images/products/kandy-mist-minimalist-crest-tee/warm-sand-front.webp",
+            "/images/products/kandy-mist-minimalist-crest-tee/warm-sand-back.webp"
+          ],
+          "sizeStock": { "XS": 5, "S": 9, "M": 14, "L": 11, "XL": 7, "XXL": 3 }
+        },
+        {
+          "id": "jet-black",
+          "name": "Jet Black",
+          "hex": "#161618",
+          "primaryImage": "/images/products/kandy-mist-minimalist-crest-tee/jet-black-front.webp",
+          "images": [
+            "/images/products/kandy-mist-minimalist-crest-tee/jet-black-front.webp",
+            "/images/products/kandy-mist-minimalist-crest-tee/jet-black-back.webp"
+          ],
+          "sizeStock": { "XS": 7, "S": 15, "M": 20, "L": 16, "XL": 10, "XXL": 5 }
+        }
+      ],
+      "sizes": ["XS", "S", "M", "L", "XL", "XXL"],
+      "isBestseller": false,
+      "isFeatured": true,
+      "isBundle": false,
+      "createdAt": "2026-11-22T10:00:00+05:30",
+      "updatedAt": "2026-12-07T18:00:00+05:30"
+    },
+    {
+      "id": "prod-grp-003",
+      "sku": "CTC-GRP-003",
+      "slug": "pettah-street-type-graphic-tee",
+      "name": "Pettah Street Type Graphic Tee",
+      "category": "Graphic Tees",
+      "categorySlug": "graphic",
+      "fit": "Oversized",
+      "gsm": 220,
+      "gsmLabel": "220 GSM Streetwear",
+      "fabricComposition": "100% Combed Cotton · Two-Tone Screen Print",
+      "priceLkr": 3750,
+      "compareAtPriceLkr": null,
+      "badge": "Trending",
+      "shortCardCopy": "Bold multilingual street typography celebrating Colombo's busiest crossroads.",
+      "description": "A tribute to Colombo 11's iconic energy, typography, and hand-painted market signage. Built on our 220 GSM dropped-shoulder block with crisp two-tone screen printing that feels virtually weightless.",
+      "fitNotes": "Oversized Fit. Generous chest and sleeve volume. Choose one size down if you prefer a standard fit.",
+      "careInstructions": "Machine wash cold inside out. Hang dry out of direct midday sun.",
+      "modelWearNote": "Model is 5'7\" (170 cm), 60 kg and wears size M for an oversized fit.",
+      "highlights": [
+        "220 GSM heavyweight combed cotton",
+        "Original Sri Lankan street-signage graphic",
+        "Breathable soft-hand screen ink",
+        "Pre-shrunk with reinforced collar"
+      ],
+      "colors": [
+        {
+          "id": "obsidian-black",
+          "name": "Obsidian Black",
+          "hex": "#141416",
+          "primaryImage": "/images/products/pettah-street-type-graphic-tee/obsidian-black-front.webp",
+          "images": [
+            "/images/products/pettah-street-type-graphic-tee/obsidian-black-front.webp",
+            "/images/products/pettah-street-type-graphic-tee/obsidian-black-back.webp"
+          ],
+          "sizeStock": { "XS": 6, "S": 13, "M": 19, "L": 15, "XL": 8, "XXL": 3 },
+          "isDefault": true
+        },
+        {
+          "id": "chalk-white",
+          "name": "Chalk White",
+          "hex": "#F8F7F4",
+          "primaryImage": "/images/products/pettah-street-type-graphic-tee/chalk-white-front.webp",
+          "images": [
+            "/images/products/pettah-street-type-graphic-tee/chalk-white-front.webp",
+            "/images/products/pettah-street-type-graphic-tee/chalk-white-back.webp"
+          ],
+          "sizeStock": { "XS": 5, "S": 10, "M": 14, "L": 11, "XL": 6, "XXL": 2 }
+        }
+      ],
+      "sizes": ["XS", "S", "M", "L", "XL", "XXL"],
+      "isBestseller": true,
+      "isFeatured": true,
+      "isBundle": false,
+      "createdAt": "2026-12-05T14:00:00+05:30",
+      "updatedAt": "2026-12-07T18:00:00+05:30"
+    },
+    {
+      "id": "prod-ess-001",
+      "sku": "CTC-ESS-001",
+      "slug": "everyday-combed-crew-neck-tee",
+      "name": "Everyday Combed Crew Neck Tee",
+      "category": "Everyday Essentials",
+      "categorySlug": "essentials",
+      "fit": "Regular",
+      "gsm": 180,
+      "gsmLabel": "180 GSM Breathable",
+      "fabricComposition": "100% Combed Cotton · Bio-Polished Jersey",
+      "priceLkr": 1950,
+      "compareAtPriceLkr": null,
+      "badge": "Value Pick",
+      "shortCardCopy": "Cool, lightweight 180 GSM daily essential made for Sri Lanka's climate.",
+      "description": "The clean, dependable basic you reach for every morning. Spun at 180 GSM from long-staple combed cotton so it stays airy on hot afternoons without turning see-through. Bio-polished to resist pilling even after dozens of washes.",
+      "fitNotes": "Tailored Regular Fit. Neat across the shoulders with comfortable space around the waist. Take your usual size.",
+      "careInstructions": "Machine wash cold or warm (30°C). Line dry in shade.",
+      "modelWearNote": "Model is 5'10\" (178 cm), 71 kg and wears size M.",
+      "highlights": [
+        "180 GSM airy combed cotton — ideal for daily wear",
+        "Non-sheer weave even in Pure White",
+        "Shape-retention collar that resists stretching",
+        "Colourfast dyes tested against fading"
+      ],
+      "colors": [
+        {
+          "id": "pure-white",
+          "name": "Pure White",
+          "hex": "#FFFFFF",
+          "primaryImage": "/images/products/everyday-combed-crew-neck-tee/pure-white-front.webp",
+          "images": [
+            "/images/products/everyday-combed-crew-neck-tee/pure-white-front.webp",
+            "/images/products/everyday-combed-crew-neck-tee/pure-white-back.webp"
+          ],
+          "sizeStock": { "XS": 14, "S": 24, "M": 30, "L": 25, "XL": 16, "XXL": 8 },
+          "isDefault": true
+        },
+        {
+          "id": "jet-black",
+          "name": "Jet Black",
+          "hex": "#161618",
+          "primaryImage": "/images/products/everyday-combed-crew-neck-tee/jet-black-front.webp",
+          "images": [
+            "/images/products/everyday-combed-crew-neck-tee/jet-black-front.webp",
+            "/images/products/everyday-combed-crew-neck-tee/jet-black-back.webp"
+          ],
+          "sizeStock": { "XS": 16, "S": 28, "M": 35, "L": 30, "XL": 18, "XXL": 10 }
+        },
+        {
+          "id": "heather-grey",
+          "name": "Heather Grey",
+          "hex": "#A9ACB0",
+          "primaryImage": "/images/products/everyday-combed-crew-neck-tee/heather-grey-front.webp",
+          "images": [
+            "/images/products/everyday-combed-crew-neck-tee/heather-grey-front.webp",
+            "/images/products/everyday-combed-crew-neck-tee/heather-grey-back.webp"
+          ],
+          "sizeStock": { "XS": 10, "S": 18, "M": 24, "L": 20, "XL": 12, "XXL": 5 }
+        },
+        {
+          "id": "navy-blue",
+          "name": "Navy Blue",
+          "hex": "#1D2D44",
+          "primaryImage": "/images/products/everyday-combed-crew-neck-tee/navy-blue-front.webp",
+          "images": [
+            "/images/products/everyday-combed-crew-neck-tee/navy-blue-front.webp",
+            "/images/products/everyday-combed-crew-neck-tee/navy-blue-back.webp"
+          ],
+          "sizeStock": { "XS": 11, "S": 19, "M": 22, "L": 18, "XL": 11, "XXL": 6 }
+        },
+        {
+          "id": "olive",
+          "name": "Olive",
+          "hex": "#55604A",
+          "primaryImage": "/images/products/everyday-combed-crew-neck-tee/olive-front.webp",
+          "images": [
+            "/images/products/everyday-combed-crew-neck-tee/olive-front.webp",
+            "/images/products/everyday-combed-crew-neck-tee/olive-back.webp"
+          ],
+          "sizeStock": { "XS": 8, "S": 15, "M": 19, "L": 15, "XL": 9, "XXL": 4 }
+        }
+      ],
+      "sizes": ["XS", "S", "M", "L", "XL", "XXL"],
+      "isBestseller": true,
+      "isFeatured": true,
+      "isBundle": false,
+      "createdAt": "2026-11-10T09:00:00+05:30",
+      "updatedAt": "2026-12-07T18:00:00+05:30"
+    },
+    {
+      "id": "prod-ess-002",
+      "sku": "CTC-ESS-002",
+      "slug": "tropical-breathable-pocket-tee",
+      "name": "Tropical Breathable Pocket Tee",
+      "category": "Everyday Essentials",
+      "categorySlug": "essentials",
+      "fit": "Regular",
+      "gsm": 190,
+      "gsmLabel": "190 GSM Slub Cotton",
+      "fabricComposition": "100% Combed Slub Cotton · Reinforced Chest Pocket",
+      "priceLkr": 2350,
+      "compareAtPriceLkr": null,
+      "badge": null,
+      "shortCardCopy": "Subtle textured slub weave with a reinforced chest pocket for weekend ease.",
+      "description": "A step up from a plain basic. Our 190 GSM slub cotton has a fine natural texture that lifts fabric slightly off the skin for better airflow, finished with a bar-tacked chest pocket built for sunglasses or earbuds.",
+      "fitNotes": "Classic Regular Fit. Relaxed enough for weekend travel, sharp enough for casual Fridays at the office.",
+      "careInstructions": "Machine wash cold. Reshape while damp and dry flat or on a hanger.",
+      "modelWearNote": "Model is 5'11\" (180 cm), 76 kg and wears size L.",
+      "highlights": [
+        "190 GSM breathable slub-knit cotton",
+        "Bar-tacked chest pocket that stays flat",
+        "Pre-shrunk and bio-washed",
+        "Soft tagless inner neck print"
+      ],
+      "colors": [
+        {
+          "id": "sand-beige",
+          "name": "Sand Beige",
+          "hex": "#D5C3AA",
+          "primaryImage": "/images/products/tropical-breathable-pocket-tee/sand-beige-front.webp",
+          "images": [
+            "/images/products/tropical-breathable-pocket-tee/sand-beige-front.webp",
+            "/images/products/tropical-breathable-pocket-tee/sand-beige-back.webp"
+          ],
+          "sizeStock": { "XS": 6, "S": 14, "M": 18, "L": 15, "XL": 9, "XXL": 4 },
+          "isDefault": true
+        },
+        {
+          "id": "charcoal",
+          "name": "Charcoal",
+          "hex": "#33363A",
+          "primaryImage": "/images/products/tropical-breathable-pocket-tee/charcoal-front.webp",
+          "images": [
+            "/images/products/tropical-breathable-pocket-tee/charcoal-front.webp",
+            "/images/products/tropical-breathable-pocket-tee/charcoal-back.webp"
+          ],
+          "sizeStock": { "XS": 7, "S": 13, "M": 17, "L": 14, "XL": 8, "XXL": 3 }
+        },
+        {
+          "id": "ocean-teal",
+          "name": "Ocean Teal",
+          "hex": "#215E63",
+          "primaryImage": "/images/products/tropical-breathable-pocket-tee/ocean-teal-front.webp",
+          "images": [
+            "/images/products/tropical-breathable-pocket-tee/ocean-teal-front.webp",
+            "/images/products/tropical-breathable-pocket-tee/ocean-teal-back.webp"
+          ],
+          "sizeStock": { "XS": 5, "S": 10, "M": 13, "L": 11, "XL": 6, "XXL": 2 }
+        }
+      ],
+      "sizes": ["XS", "S", "M", "L", "XL", "XXL"],
+      "isBestseller": false,
+      "isFeatured": false,
+      "isBundle": false,
+      "createdAt": "2026-11-18T12:00:00+05:30",
+      "updatedAt": "2026-12-07T18:00:00+05:30"
+    },
+    {
+      "id": "prod-bnd-001",
+      "sku": "CTC-BND-001",
+      "slug": "everyday-essentials-3-pack-bundle",
+      "name": "Everyday Essentials 3-Pack Bundle",
+      "category": "3-Pack Bundles",
+      "categorySlug": "bundles",
+      "fit": "Regular",
+      "gsm": 180,
+      "gsmLabel": "180 GSM · 3 Tees",
+      "fabricComposition": "100% Combed Cotton · Bio-Polished Jersey (3-Piece Set)",
+      "priceLkr": 5250,
+      "compareAtPriceLkr": 5850,
+      "badge": "Save Rs. 600",
+      "shortCardCopy": "Three 180 GSM Everyday Crew Neck Tees for Rs. 1,750 each — instant wardrobe refresh.",
+      "description": "Stock up on your weekly rotation and save Rs. 600. Includes three of our 180 GSM Everyday Combed Crew Neck Tees in our signature neutral combo (Jet Black, Pure White, Heather Grey) or all-black workwear set. Same pre-shrunk fit, zero collar sag.",
+      "fitNotes": "Tailored Regular Fit across all 3 tees. Pick one size for the pack or note mixed sizes in your WhatsApp order.",
+      "careInstructions": "Machine wash cold with similar colours. Line dry in shade.",
+      "modelWearNote": "Model is 5'10\" (178 cm), 71 kg and wears size M.",
+      "highlights": [
+        "Rs. 1,750 per tee (save Rs. 600 vs. buying singles)",
+        "180 GSM breathable combed cotton",
+        "Available in Core Trio (Black / White / Grey) or Triple Black",
+        "Qualifies toward our Rs. 7,500 free islandwide delivery tier"
+      ],
+      "colors": [
+        {
+          "id": "core-trio",
+          "name": "Core Trio (Black / White / Grey)",
+          "hex": "#2B2D30",
+          "primaryImage": "/images/products/everyday-essentials-3-pack-bundle/core-trio-front.webp",
+          "images": [
+            "/images/products/everyday-essentials-3-pack-bundle/core-trio-front.webp",
+            "/images/products/everyday-essentials-3-pack-bundle/core-trio-detail.webp"
+          ],
+          "sizeStock": { "XS": 8, "S": 16, "M": 22, "L": 18, "XL": 10, "XXL": 4 },
+          "isDefault": true
+        },
+        {
+          "id": "triple-jet-black",
+          "name": "Triple Jet Black",
+          "hex": "#161618",
+          "primaryImage": "/images/products/everyday-essentials-3-pack-bundle/triple-jet-black-front.webp",
+          "images": [
+            "/images/products/everyday-essentials-3-pack-bundle/triple-jet-black-front.webp",
+            "/images/products/everyday-essentials-3-pack-bundle/triple-jet-black-detail.webp"
+          ],
+          "sizeStock": { "XS": 6, "S": 14, "M": 20, "L": 16, "XL": 9, "XXL": 3 }
+        },
+        {
+          "id": "earth-trio",
+          "name": "Earth Trio (Black / Olive / Navy)",
+          "hex": "#3D473B",
+          "primaryImage": "/images/products/everyday-essentials-3-pack-bundle/earth-trio-front.webp",
+          "images": [
+            "/images/products/everyday-essentials-3-pack-bundle/earth-trio-front.webp",
+            "/images/products/everyday-essentials-3-pack-bundle/earth-trio-detail.webp"
+          ],
+          "sizeStock": { "XS": 5, "S": 11, "M": 15, "L": 13, "XL": 7, "XXL": 2 }
+        }
+      ],
+      "sizes": ["XS", "S", "M", "L", "XL", "XXL"],
+      "isBestseller": true,
+      "isFeatured": true,
+      "isBundle": true,
+      "bundleCount": 3,
+      "createdAt": "2026-11-20T09:00:00+05:30",
+      "updatedAt": "2026-12-07T18:00:00+05:30"
+    }
+  ],
+  "sizeGuide": {
+    "flatLayTip": "Flat-Lay Tip: Lay a T-shirt you already love flat on a table. Measure straight across the chest 2.5 cm (1 inch) below the armhole, then compare with the garment measurements below.",
+    "garmentVsBodyNote": "All numbers below are finished garment measurements (tolerance ±1.2 cm / ±0.5 in), not body measurements.",
+    "exchangeReassurance": "Between sizes? Order with confidence — every retail tee is covered by our 7-day easy size exchange.",
+    "tables": {
+      "oversized": {
+        "fitKey": "oversized",
+        "title": "Oversized & Boxy Fit (220–240 GSM)",
+        "note": "Dropped shoulders and wider chest. Size down once if you prefer a closer fit.",
+        "columns": ["Size", "Chest Width (Pit-to-Pit)", "Body Length", "Shoulder Width"],
+        "cm": [
+          { "size": "XS", "chest": 53, "length": 68, "shoulder": 50 },
+          { "size": "S", "chest": 56, "length": 70, "shoulder": 53 },
+          { "size": "M", "chest": 59, "length": 72, "shoulder": 56 },
+          { "size": "L", "chest": 62, "length": 74, "shoulder": 59 },
+          { "size": "XL", "chest": 65, "length": 76, "shoulder": 62 },
+          { "size": "XXL", "chest": 68, "length": 78, "shoulder": 65 }
+        ],
+        "in": [
+          { "size": "XS", "chest": 20.9, "length": 26.8, "shoulder": 19.7 },
+          { "size": "S", "chest": 22.0, "length": 27.6, "shoulder": 20.9 },
+          { "size": "M", "chest": 23.2, "length": 28.3, "shoulder": 22.0 },
+          { "size": "L", "chest": 24.4, "length": 29.1, "shoulder": 23.2 },
+          { "size": "XL", "chest": 25.6, "length": 29.9, "shoulder": 24.4 },
+          { "size": "XXL", "chest": 26.8, "length": 30.7, "shoulder": 25.6 }
+        ]
+      },
+      "regular": {
+        "fitKey": "regular",
+        "title": "Regular Everyday Fit (180–200 GSM)",
+        "note": "Classic Sri Lankan everyday cut. True to standard local sizing.",
+        "columns": ["Size", "Chest Width (Pit-to-Pit)", "Body Length", "Shoulder Width"],
+        "cm": [
+          { "size": "XS", "chest": 47, "length": 65, "shoulder": 42 },
+          { "size": "S", "chest": 50, "length": 68, "shoulder": 44 },
+          { "size": "M", "chest": 53, "length": 70, "shoulder": 46 },
+          { "size": "L", "chest": 56, "length": 73, "shoulder": 48 },
+          { "size": "XL", "chest": 59, "length": 75, "shoulder": 50 },
+          { "size": "XXL", "chest": 62, "length": 77, "shoulder": 52 }
+        ],
+        "in": [
+          { "size": "XS", "chest": 18.5, "length": 25.6, "shoulder": 16.5 },
+          { "size": "S", "chest": 19.7, "length": 26.8, "shoulder": 17.3 },
+          { "size": "M", "chest": 20.9, "length": 27.6, "shoulder": 18.1 },
+          { "size": "L", "chest": 22.0, "length": 28.7, "shoulder": 18.9 },
+          { "size": "XL", "chest": 23.2, "length": 29.5, "shoulder": 19.7 },
+          { "size": "XXL", "chest": 24.4, "length": 30.3, "shoulder": 20.5 }
+        ]
+      }
+    }
+  },
+  "customPrinting": {
+    "garmentStyles": [
+      {
+        "id": "everyday-180",
+        "name": "Everyday Crew Neck (180 GSM Combed Cotton)",
+        "gsm": 180,
+        "gsmLabel": "180 GSM Combed",
+        "fit": "Regular",
+        "baseBlankLkr": 1450
+      },
+      {
+        "id": "midweight-200",
+        "name": "Midweight Relaxed Tee (200 GSM Combed Cotton)",
+        "gsm": 200,
+        "gsmLabel": "200 GSM Midweight",
+        "fit": "Regular",
+        "baseBlankLkr": 1750
+      },
+      {
+        "id": "oversized-220",
+        "name": "Boxy Oversized Tee (220 GSM Combed Cotton)",
+        "gsm": 220,
+        "gsmLabel": "220 GSM Oversized",
+        "fit": "Oversized",
+        "baseBlankLkr": 2150
+      },
+      {
+        "id": "heavyweight-240",
+        "name": "Heavyweight Streetwear Tee (240 GSM Combed Cotton)",
+        "gsm": 240,
+        "gsmLabel": "240 GSM Heavyweight",
+        "fit": "Oversized",
+        "baseBlankLkr": 2450
+      },
+      {
+        "id": "polo-220",
+        "name": "Corporate Piqué Polo (220 GSM Combed Piqué)",
+        "gsm": 220,
+        "gsmLabel": "220 GSM Piqué",
+        "fit": "Polo",
+        "baseBlankLkr": 2350
+      }
+    ],
+    "printMethods": [
+      {
+        "id": "DTF",
+        "label": "DTF (Direct-to-Film)",
+        "badge": "Best for Small Batches & Full Colour",
+        "minQty": 1,
+        "recommendedBulkMoq": 10,
+        "basePrintUnitLkr": 850,
+        "setupFeePerColorLkr": 0,
+        "extraColorUnitLkr": 0,
+        "maxColors": 99,
+        "turnaroundDaysMin": 4,
+        "turnaroundDaysMax": 6,
+        "turnaroundLabel": "4–6 working days"
+      },
+      {
+        "id": "SCREEN_PRINT",
+        "label": "Screen Printing",
+        "badge": "Lowest Cost for Bulk (20+ pcs)",
+        "minQty": 20,
+        "recommendedBulkMoq": 20,
+        "basePrintUnitLkr": 600,
+        "setupFeePerColorLkr": 2500,
+        "extraColorUnitLkr": 150,
+        "maxColors": 4,
+        "turnaroundDaysMin": 5,
+        "turnaroundDaysMax": 8,
+        "turnaroundLabel": "5–8 working days"
+      },
+      {
+        "id": "EMBROIDERY",
+        "label": "Machine Embroidery",
+        "badge": "Premium Stitched Finish",
+        "minQty": 6,
+        "recommendedBulkMoq": 6,
+        "basePrintUnitLkr": 750,
+        "setupFeePerColorLkr": 1500,
+        "extraColorUnitLkr": 0,
+        "maxColors": 8,
+        "turnaroundDaysMin": 6,
+        "turnaroundDaysMax": 9,
+        "turnaroundLabel": "6–9 working days"
+      }
+    ],
+    "placementSurchargesLkr": {
+      "LEFT_CHEST": 0,
+      "FULL_FRONT": 0,
+      "FULL_BACK": 380,
+      "SLEEVE_LEFT": 220,
+      "SLEEVE_RIGHT": 220
+    },
+    "volumeDiscountTiers": [
+      { "minQty": 1, "maxQty": 9, "discountRate": 0.0 },
+      { "minQty": 10, "maxQty": 24, "discountRate": 0.02 },
+      { "minQty": 25, "maxQty": 49, "discountRate": 0.16 },
+      { "minQty": 50, "maxQty": 99, "discountRate": 0.24 },
+      { "minQty": 100, "maxQty": 249, "discountRate": 0.34 },
+      { "minQty": 250, "maxQty": null, "discountRate": 0.4 }
+    ],
+    "displayTiers": [
+      {
+        "minQty": 10,
+        "maxQty": 24,
+        "rangeLabel": "10 – 24 Tees",
+        "recommendedMethod": "DTF or Embroidery",
+        "estimatedUnitPriceLabel": "Rs. 2,150 – 2,650 / tee",
+        "turnaround": "4–6 working days",
+        "note": "Ideal for small teams, pop-up booths, and sample drops."
+      },
+      {
+        "minQty": 25,
+        "maxQty": 49,
+        "rangeLabel": "25 – 49 Tees",
+        "recommendedMethod": "DTF or Screen Print",
+        "estimatedUnitPriceLabel": "Rs. 1,750 – 2,200 / tee",
+        "turnaround": "5–7 working days",
+        "note": "Popular sweet spot for clubs, hackathons, and startup merch."
+      },
+      {
+        "minQty": 50,
+        "maxQty": 99,
+        "rangeLabel": "50 – 99 Tees",
+        "recommendedMethod": "Screen Print",
+        "estimatedUnitPriceLabel": "Rs. 1,450 – 1,850 / tee",
+        "turnaround": "7–9 working days",
+        "note": "Significant per-tee savings with single- or two-colour screens."
+      },
+      {
+        "minQty": 100,
+        "maxQty": null,
+        "rangeLabel": "100+ Tees",
+        "recommendedMethod": "Screen Print / Embroidery",
+        "estimatedUnitPriceLabel": "Rs. 1,190 – 1,550 / tee",
+        "turnaround": "Custom schedule (express options available)",
+        "note": "Best factory-direct rates for conferences, schools, and islandwide promos."
+      }
+    ],
+    "acceptedArtworkExtensions": [".png", ".svg", ".pdf", ".ai", ".eps"],
+    "maxArtworkSizeMb": 15
+  },
+  "faqs": [
+    {
+      "id": "faq-delivery",
+      "category": "delivery",
+      "question": "How long does delivery take across Sri Lanka?",
+      "answer": "Colombo & suburbs arrive within 1–2 working days (Rs. 350). Outstation orders across all 25 districts arrive within 2–4 working days (Rs. 550 standard outstation flat rate; free over Rs. 7,500)."
+    },
+    {
+      "id": "faq-cod-whatsapp",
+      "category": "payments",
+      "question": "Can I pay Cash on Delivery (COD) or via WhatsApp?",
+      "answer": "Yes! Cash on Delivery is available islandwide. Simply complete checkout or tap 'Quick Order on WhatsApp' to send your bag to 074 113 4881. Before dispatching COD parcels, we send a quick WhatsApp/SMS confirmation to prevent missed deliveries."
+    },
+    {
+      "id": "faq-open-box",
+      "category": "returns",
+      "question": "Can I open the parcel and try the T-shirt before paying the courier?",
+      "answer": "Local courier partners in Sri Lanka do not allow open-box try-ons at the doorstep before payment. That's why we publish exact flat-lay garment measurements (cm & inches) on every product and back every order with a 7-day size exchange."
+    },
+    {
+      "id": "faq-exchange",
+      "category": "returns",
+      "question": "What if my T-shirt doesn't fit? How do exchanges work?",
+      "answer": "Message us on WhatsApp (074 113 4881) within 7 days of delivery with your Order ID. As long as the tee is unworn, unwashed, and has tags attached, we'll arrange a reverse-pickup size swap."
+    },
+    {
+      "id": "faq-shrinkage",
+      "category": "fabric",
+      "question": "Will the cotton shrink or fade after washing?",
+      "answer": "No — all Ceylon Tee Co. fabrics are pre-shrunk, enzyme bio-washed, and colourfast-tested. Wash cold inside out and line dry in the shade to keep the fit and colour crisp."
+    },
+    {
+      "id": "faq-gsm",
+      "category": "fabric",
+      "question": "What is the difference between 180 GSM and 240 GSM?",
+      "answer": "GSM stands for Grams per Square Metre (fabric density). 180 GSM is lighter and super airy for hot daily wear. 220–240 GSM is thicker and gives oversized tees their structured, boxy drape."
+    },
+    {
+      "id": "faq-custom-moq",
+      "category": "custom",
+      "question": "What is the minimum quantity for custom or bulk T-shirt printing?",
+      "answer": "DTF printing starts from 1 piece (10+ pcs for bulk tier discounts), Machine Embroidery starts at 6 pieces, and Screen Printing starts at 20 pieces per design for the lowest per-tee rate."
+    },
+    {
+      "id": "faq-print-method",
+      "category": "custom",
+      "question": "Should I pick DTF, Screen Printing, or Embroidery for my bulk order?",
+      "answer": "Pick DTF for multi-colour artwork, gradients, or smaller batches (1–25 pcs). Pick Screen Printing for 20+ tees with 1–4 solid brand colours at the lowest unit price. Pick Embroidery for corporate polos or heavyweight tees needing a stitched logo."
+    },
+    {
+      "id": "faq-payhere",
+      "category": "payments",
+      "question": "Do you support card payments or Koko/Mintpay?",
+      "answer": "Direct Bank Transfer and Cash on Delivery are active immediately, and our checkout is built PayHere-ready for Visa, Mastercard, AMEX, Genie, FriMi, and eZ Cash once live merchant keys are connected."
+    }
+  ]
+}

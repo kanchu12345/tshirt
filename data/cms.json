@@ -1,0 +1,2355 @@
+{
+  "schemaVersion": "1.0.0",
+  "siteSettings": {
+    "brandName": "Thread & Stitch",
+    "tagline": "Custom Apparel Manufacturing, Printing & Corporate Uniforms in Sri Lanka",
+    "phone": "+94 74 113 4881",
+    "whatsapp": "074 113 4881",
+    "whatsappRaw": "0741134881",
+    "whatsappInternational": "94741134881",
+    "whatsappUrl": "https://wa.me/94741134881",
+    "email": "hello@threadandstitch.lk",
+    "address": "Galwila Road, Homagama, Sri Lanka",
+    "city": "Homagama",
+    "province": "Western Province",
+    "country": "Sri Lanka",
+    "openingHours": "Monday to Saturday: 9:00 AM to 6:30 PM",
+    "pickupNote": "Direct workshop pickup available on Galwila Road, Homagama once your order is packed.",
+    "socialLinks": {
+      "facebook": "https://facebook.com/threadandstitch.lk",
+      "instagram": "https://instagram.com/threadandstitch.lk",
+      "whatsapp": "https://wa.me/94741134881"
+    },
+    "announcementBar": {
+      "primary": "Custom T-Shirt Printing & Bulk Uniforms from Homagama | Islandwide Delivery",
+      "secondary": "WhatsApp Quotes on 074 113 4881 | Free Delivery in Colombo Over Rs. 7,500",
+      "mobileCompact": "Homagama Workshop | Islandwide Delivery"
+    },
+    "headerCtaText": "Get a Quote",
+    "headerCtaHref": "/custom-orders",
+    "footerDescription": "Thread & Stitch is an apparel manufacturer and custom printing studio on Galwila Road, Homagama. We produce T-shirts, polo shirts, hoodies, caps, corporate uniforms, and branded gift items for businesses, schools, and events across Sri Lanka.",
+    "footerCreditText": "Design by Infinite Web Design",
+    "footerCreditUrl": "https://infiniteweb.dev/",
+    "copyrightText": "Copyright 2026 Thread & Stitch. All rights reserved.",
+    "logoImageUrl": "/images/brand/thread-and-stitch-logo.png",
+    "logoAlt": "Thread & Stitch logo",
+    "faviconUrl": "/images/brand/favicon.ico",
+    "currency": "LKR",
+    "currencySymbol": "Rs.",
+    "shipping": {
+      "freeThresholdLkr": 7500,
+      "colomboFeeLkr": 350,
+      "outstationFeeLkr": 550,
+      "colomboTimeline": "1 to 2 working days",
+      "outstationTimeline": "2 to 4 working days",
+      "internationalNote": "International courier rates are quoted per carton weight for export orders."
+    },
+    "seoDefaults": {
+      "title": "Thread & Stitch | Custom T-Shirt Printing & Apparel Manufacturer in Homagama",
+      "description": "Custom T-shirts, polo shirts, hoodies, caps, corporate uniforms, and screen printing or embroidery from Galwila Road, Homagama, Sri Lanka.",
+      "ogImageUrl": "/images/brand/og-thread-and-stitch.jpg",
+      "authorName": "Infinite Web Design",
+      "authorUrl": "https://infiniteweb.dev/"
+    }
+  },
+  "navigation": {
+    "utilityLinks": [
+      {
+        "id": "home",
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "id": "about",
+        "label": "About Us",
+        "href": "/about"
+      },
+      {
+        "id": "gallery",
+        "label": "Gallery",
+        "href": "/gallery"
+      },
+      {
+        "id": "custom-orders",
+        "label": "Custom Orders",
+        "href": "/custom-orders"
+      },
+      {
+        "id": "contact",
+        "label": "Contact Us",
+        "href": "/contact"
+      },
+      {
+        "id": "faq",
+        "label": "FAQ",
+        "href": "/faq"
+      }
+    ],
+    "mainCategories": [
+      {
+        "id": "cat-t-shirts",
+        "label": "T-Shirts",
+        "slug": "t-shirts",
+        "href": "/shop/t-shirts",
+        "subcategories": [
+          {
+            "label": "Single Jersey Crew Neck",
+            "slug": "single-jersey",
+            "href": "/shop/t-shirts?style=single-jersey"
+          },
+          {
+            "label": "Heavyweight Oversized",
+            "slug": "oversized",
+            "href": "/shop/t-shirts?style=oversized"
+          },
+          {
+            "label": "Baby Pique & Wetlook",
+            "slug": "wetlook-pique",
+            "href": "/shop/t-shirts?style=wetlook-pique"
+          }
+        ]
+      },
+      {
+        "id": "cat-polo-shirts",
+        "label": "Polo Shirts",
+        "slug": "polo-shirts",
+        "href": "/shop/polo-shirts",
+        "subcategories": [
+          {
+            "label": "65/35 Cotton Pique Polo",
+            "slug": "cotton-pique",
+            "href": "/shop/polo-shirts?style=cotton-pique"
+          },
+          {
+            "label": "Contrast Tipping Polo",
+            "slug": "contrast-polo",
+            "href": "/shop/polo-shirts?style=contrast-polo"
+          }
+        ]
+      },
+      {
+        "id": "cat-hoodies",
+        "label": "Hoodies & Sweatshirts",
+        "slug": "hoodies-sweatshirts",
+        "href": "/shop/hoodies-sweatshirts",
+        "subcategories": [
+          {
+            "label": "Pullover Fleece Hoodies",
+            "slug": "pullover-hoodies",
+            "href": "/shop/hoodies-sweatshirts?style=pullover"
+          },
+          {
+            "label": "Zip-Up & Crewneck Sweats",
+            "slug": "zip-sweatshirts",
+            "href": "/shop/hoodies-sweatshirts?style=zip"
+          }
+        ]
+      },
+      {
+        "id": "cat-caps",
+        "label": "Caps",
+        "slug": "caps",
+        "href": "/shop/caps",
+        "subcategories": [
+          {
+            "label": "6-Panel Twill Caps",
+            "slug": "twill-caps",
+            "href": "/shop/caps?style=twill"
+          },
+          {
+            "label": "Chef & Event Caps",
+            "slug": "chef-caps",
+            "href": "/shop/caps?style=chef"
+          }
+        ]
+      },
+      {
+        "id": "cat-uniforms",
+        "label": "Corporate Uniforms",
+        "slug": "corporate-uniforms",
+        "href": "/shop/corporate-uniforms",
+        "subcategories": [
+          {
+            "label": "Oxford & Office Shirts",
+            "slug": "oxford-shirts",
+            "href": "/shop/corporate-uniforms?style=oxford"
+          },
+          {
+            "label": "Aprons, Medical & Chef Coats",
+            "slug": "workwear-coats",
+            "href": "/shop/corporate-uniforms?style=coats"
+          },
+          {
+            "label": "Industrial Overalls",
+            "slug": "overalls",
+            "href": "/shop/corporate-uniforms?style=overalls"
+          }
+        ]
+      },
+      {
+        "id": "cat-sportswear",
+        "label": "Sportswear",
+        "slug": "sportswear",
+        "href": "/shop/sportswear",
+        "subcategories": [
+          {
+            "label": "Sublimation Jerseys",
+            "slug": "sublimation-jerseys",
+            "href": "/shop/sportswear?style=jerseys"
+          },
+          {
+            "label": "Tricot Track Pants",
+            "slug": "tricot-pants",
+            "href": "/shop/sportswear?style=tricot"
+          }
+        ]
+      },
+      {
+        "id": "cat-gifts",
+        "label": "Gift Items",
+        "slug": "gift-items",
+        "href": "/shop/gift-items",
+        "subcategories": [
+          {
+            "label": "Canvas Tote Bags",
+            "slug": "bags",
+            "href": "/shop/gift-items?style=bags"
+          },
+          {
+            "label": "Bottles, Pens & Flasks",
+            "slug": "corporate-merch",
+            "href": "/shop/gift-items?style=merch"
+          },
+          {
+            "label": "Event Flags & Lanyards",
+            "slug": "flags",
+            "href": "/shop/gift-items?style=flags"
+          }
+        ]
+      }
+    ],
+    "ctaButton": {
+      "label": "Get a Quote",
+      "href": "/custom-orders"
+    },
+    "mobileQuickCta": {
+      "label": "WhatsApp 074 113 4881",
+      "href": "https://wa.me/94741134881"
+    },
+    "footerColumns": [
+      {
+        "id": "quick-links",
+        "title": "Thread & Stitch",
+        "links": [
+          {
+            "label": "Home",
+            "href": "/"
+          },
+          {
+            "label": "About Us",
+            "href": "/about"
+          },
+          {
+            "label": "Portfolio Gallery",
+            "href": "/gallery"
+          },
+          {
+            "label": "Custom & Bulk Quotes",
+            "href": "/custom-orders"
+          },
+          {
+            "label": "Size Guide",
+            "href": "/size-guide"
+          },
+          {
+            "label": "Contact Us",
+            "href": "/contact"
+          },
+          {
+            "label": "FAQ",
+            "href": "/faq"
+          }
+        ]
+      },
+      {
+        "id": "categories",
+        "title": "Find It Fast",
+        "links": [
+          {
+            "label": "T-Shirts",
+            "href": "/shop/t-shirts"
+          },
+          {
+            "label": "Polo Shirts",
+            "href": "/shop/polo-shirts"
+          },
+          {
+            "label": "Hoodies & Sweatshirts",
+            "href": "/shop/hoodies-sweatshirts"
+          },
+          {
+            "label": "Caps",
+            "href": "/shop/caps"
+          },
+          {
+            "label": "Corporate Uniforms",
+            "href": "/shop/corporate-uniforms"
+          },
+          {
+            "label": "Sportswear",
+            "href": "/shop/sportswear"
+          },
+          {
+            "label": "Gift Items",
+            "href": "/shop/gift-items"
+          }
+        ]
+      }
+    ]
+  },
+  "heroSlides": [
+    {
+      "id": "hero-promotional-tees",
+      "eyebrow": "Homagama Apparel Workshop",
+      "title": "Custom Promotional T-Shirts Built for Daily Wear",
+      "subtitle": "Combed cotton crew necks and heavyweight oversized tees stitched, screen-printed, and DTF-finished at our Galwila Road workshop for Sri Lankan brands and events.",
+      "ctaLabel": "Explore T-Shirts",
+      "ctaHref": "/shop/t-shirts",
+      "secondaryCtaLabel": "Request a Quote",
+      "secondaryCtaHref": "/custom-orders",
+      "imageUrl": "/images/hero/hero-promotional-tshirts.jpg",
+      "imageAlt": "Folded navy and white custom printed T-shirts at Thread & Stitch Homagama"
+    },
+    {
+      "id": "hero-corporate-polos",
+      "eyebrow": "Corporate & Office Wear",
+      "title": "Sharp Polo Shirts & Uniforms With Precision Embroidery",
+      "subtitle": "Breathable 220 GSM pique polos, Oxford work shirts, and staff uniforms tailored for offices, hospitality teams, and field crews.",
+      "ctaLabel": "View Polo Shirts",
+      "ctaHref": "/shop/polo-shirts",
+      "secondaryCtaLabel": "Bulk Uniform Quote",
+      "secondaryCtaHref": "/custom-orders",
+      "imageUrl": "/images/hero/hero-corporate-polos.jpg",
+      "imageAlt": "Corporate navy polo shirts with embroidered chest logo"
+    },
+    {
+      "id": "hero-sportswear",
+      "eyebrow": "Teams, Schools & Clubs",
+      "title": "Breathable Jerseys & Sublimation Sportswear",
+      "subtitle": "Full-color sublimation jerseys, dry-fit team kits, and tricot track pants engineered to stay comfortable in Sri Lanka's climate.",
+      "ctaLabel": "Browse Sportswear",
+      "ctaHref": "/shop/sportswear",
+      "secondaryCtaLabel": "Order Team Kits",
+      "secondaryCtaHref": "/custom-orders",
+      "imageUrl": "/images/hero/hero-sportswear-jerseys.jpg",
+      "imageAlt": "Custom sublimated athletic jerseys arranged on a rack"
+    },
+    {
+      "id": "hero-hoodies-gifts",
+      "eyebrow": "Merchandise & Workwear",
+      "title": "Hoodies, Twill Caps & Branded Corporate Gifts",
+      "subtitle": "From brushed fleece batch hoodies and embroidered twill caps to canvas tote bags and stainless flasks, packaged and delivered islandwide.",
+      "ctaLabel": "View Gift Items",
+      "ctaHref": "/shop/gift-items",
+      "secondaryCtaLabel": "Get a Quote",
+      "secondaryCtaHref": "/custom-orders",
+      "imageUrl": "/images/hero/hero-hoodies-caps-gifts.jpg",
+      "imageAlt": "Custom fleece hoodies, branded caps, and corporate gift kits"
+    }
+  ],
+  "mobilePromoCards": [
+    {
+      "id": "mobile-polo",
+      "title": "Collared Polo Shirts",
+      "subtitle": "220 GSM Pique & Embroidery",
+      "ctaLabel": "Shop Polos",
+      "ctaHref": "/shop/polo-shirts",
+      "imageUrl": "/images/hero/mobile-promo-polo.jpg",
+      "imageAlt": "Navy corporate polo shirt collar and embroidery detail"
+    },
+    {
+      "id": "mobile-jersey",
+      "title": "Custom Printed Tees",
+      "subtitle": "Screen Print & DTF From 15 Pcs",
+      "ctaLabel": "Get a Quote",
+      "ctaHref": "/custom-orders",
+      "imageUrl": "/images/hero/mobile-promo-tees.jpg",
+      "imageAlt": "Custom screen printed cotton T-shirt"
+    },
+    {
+      "id": "mobile-caps",
+      "title": "Caps & Corporate Gifts",
+      "subtitle": "Branded Merch & Uniforms",
+      "ctaLabel": "Explore Caps",
+      "ctaHref": "/shop/caps",
+      "imageUrl": "/images/hero/mobile-promo-caps.jpg",
+      "imageAlt": "Custom embroidered 6-panel twill caps"
+    }
+  ],
+  "homeSections": {
+    "welcomeAbout": {
+      "eyebrow": "Welcome to Thread & Stitch",
+      "heading": "Dependable Garment Manufacturing & Printing in Homagama",
+      "subheading": "Practical fabrics, consistent sizing, and clean logo finishes under one roof.",
+      "body": "Based on Galwila Road, Homagama, Thread & Stitch manufactures and customizes apparel for corporate teams, schools, retail labels, and community events across Sri Lanka. By managing pattern cutting, sewing, screen printing, DTF transfers, and multi-head embroidery in one facility, we keep quality steady and lead times predictable.",
+      "ctaLabel": "Read Our Story",
+      "ctaHref": "/about",
+      "primaryImageUrl": "/images/sections/welcome-workshop-sewing.jpg",
+      "primaryImageAlt": "Tailoring and garment assembly line at Thread & Stitch Homagama",
+      "secondaryImageUrl": "/images/sections/welcome-print-inspection.jpg",
+      "secondaryImageAlt": "Screen print and embroidery quality check table"
+    },
+    "categoriesHeading": {
+      "eyebrow": "Product Catalog",
+      "heading": "Apparel & Merchandise Categories",
+      "subtitle": "Select blank garments or full custom-branded production runs across seven core lines."
+    },
+    "featuredProducts": {
+      "eyebrow": "Ready for Branding",
+      "heading": "Latest Featured Products",
+      "subtitle": "Consistent fabric weights and proven silhouettes trusted by Sri Lankan organizations and brands.",
+      "ctaLabel": "Browse All Products",
+      "ctaHref": "/shop"
+    },
+    "trustPillars": {
+      "eyebrow": "Our Standards",
+      "heading": "Built for Long-Term Value",
+      "items": [
+        {
+          "id": "pillar-delivery",
+          "title": "Islandwide Delivery & Homagama Pickup",
+          "description": "Fast dispatch across Colombo and all 25 Sri Lankan districts, plus convenient pickup from Galwila Road, Homagama.",
+          "icon": "truck"
+        },
+        {
+          "id": "pillar-quality",
+          "title": "Verified Fabrics & Clean Prints",
+          "description": "Pre-shrunk combed cotton, 65/35 pique, and colorfast inks checked before packing so garments hold shape after washing.",
+          "icon": "award"
+        },
+        {
+          "id": "pillar-support",
+          "title": "Direct Production Support",
+          "description": "Reach our Homagama team on 074 113 4881 via phone or WhatsApp for sizing help, digital mockups, and fast bulk pricing.",
+          "icon": "phone"
+        }
+      ]
+    },
+    "midPageCtaBanner": {
+      "eyebrow": "Looking for Custom Apparel or Branded Uniforms?",
+      "heading": "We Stitch, Print & Deliver to Your Exact Specification",
+      "body": "Whether you need 15 crew neck tees for a startup launch or 1,000 embroidered polo shirts for a national rollout, our team matches the right fabric GSM and decoration method to your budget.",
+      "ctaLabel": "Request Custom Quote",
+      "ctaHref": "/custom-orders",
+      "secondaryCtaLabel": "View Portfolio Gallery",
+      "secondaryCtaHref": "/gallery",
+      "backgroundImageUrl": "/images/banners/midpage-custom-apparel.jpg",
+      "backgroundImageAlt": "Rows of custom branded apparel ready for dispatch"
+    },
+    "valueCustomers": {
+      "eyebrow": "Organizations We Supply",
+      "heading": "Our Valued Customers",
+      "subheading": "We partner with logistics firms, tech companies, hotels, campuses, and local retail brands across Sri Lanka."
+    },
+    "testimonials": {
+      "eyebrow": "Client Reviews",
+      "heading": "Feedback From Happy Clients",
+      "subheading": "Read how Sri Lankan teams rate our fabric feel, embroidery precision, and on-time delivery."
+    },
+    "quoteBanner": {
+      "eyebrow": "Start Your Production Run",
+      "heading": "Get a Fast Quotation From Our Homagama Workshop",
+      "body": "Share your garment type, quantity, and logo placement. We reply with LKR tier pricing and a production schedule within one working day.",
+      "ctaLabel": "Get a Quote",
+      "ctaHref": "/custom-orders",
+      "whatsappCtaLabel": "WhatsApp 074 113 4881",
+      "whatsappHref": "https://wa.me/94741134881",
+      "backgroundImageUrl": "/images/banners/quote-banner-homagama.jpg",
+      "backgroundImageAlt": "Thread & Stitch production floor and packed uniform boxes"
+    }
+  },
+  "categories": [
+    {
+      "id": "cat-1",
+      "slug": "t-shirts",
+      "name": "T-Shirts",
+      "description": "Single jersey crew necks, heavyweight oversized fits, wetlook athletic tees, and baby pique shirts available blank or custom printed.",
+      "imageUrl": "/images/categories/t-shirts.jpg",
+      "imageAlt": "Custom single jersey and oversized cotton T-shirts",
+      "subcategories": [
+        "Single Jersey",
+        "Oversized",
+        "Baby Pique",
+        "Wetlook"
+      ],
+      "displayOrder": 1,
+      "seoTitle": "Custom T-Shirts & Bulk Printing | Thread & Stitch Sri Lanka",
+      "seoDescription": "Order 180 to 240 GSM single jersey, oversized, and promotional T-shirts manufactured in Homagama, Sri Lanka."
+    },
+    {
+      "id": "cat-2",
+      "slug": "polo-shirts",
+      "name": "Polo Shirts",
+      "description": "Structured 220 to 230 GSM 65/35 cotton-poly pique and 100% cotton polo shirts with knitted collars for corporate uniforms and events.",
+      "imageUrl": "/images/categories/polo-shirts.jpg",
+      "imageAlt": "Collared corporate polo shirts with chest embroidery",
+      "subcategories": [
+        "65/35 Pique Polo",
+        "100% Cotton Polo",
+        "Contrast Collar Polo"
+      ],
+      "displayOrder": 2,
+      "seoTitle": "Corporate Polo Shirts & Embroidery | Thread & Stitch",
+      "seoDescription": "Durable 220 GSM pique polo shirts with custom logo embroidery for Sri Lankan companies and teams."
+    },
+    {
+      "id": "cat-3",
+      "slug": "hoodies-sweatshirts",
+      "name": "Hoodies & Sweatshirts",
+      "description": "300 to 320 GSM brushed cotton-blend pullover hoodies, full-zip jackets, and crewneck sweatshirts for university batches and clubs.",
+      "imageUrl": "/images/categories/hoodies-sweatshirts.jpg",
+      "imageAlt": "Heavyweight navy and charcoal pullover hoodies",
+      "subcategories": [
+        "Pullover Hoodies",
+        "Zip Hoodies",
+        "Crewneck Sweatshirts"
+      ],
+      "displayOrder": 3,
+      "seoTitle": "Custom Hoodies & Batch Sweatshirts | Thread & Stitch",
+      "seoDescription": "Order custom printed and embroidered hoodies and sweatshirts in Homagama with islandwide delivery."
+    },
+    {
+      "id": "cat-4",
+      "slug": "caps",
+      "name": "Caps",
+      "description": "Heavy brushed cotton twill caps, 5-panel promotional caps, mesh truckers, and kitchen chef caps with front or side embroidery.",
+      "imageUrl": "/images/categories/caps.jpg",
+      "imageAlt": "Embroidered 6-panel twill caps in navy and black",
+      "subcategories": [
+        "6-Panel Twill Caps",
+        "Trucker Caps",
+        "Chef Caps"
+      ],
+      "displayOrder": 4,
+      "seoTitle": "Custom Embroidered Caps in Sri Lanka | Thread & Stitch",
+      "seoDescription": "Branded cotton twill caps, promotional caps, and chef caps embroidered to order."
+    },
+    {
+      "id": "cat-5",
+      "slug": "corporate-uniforms",
+      "name": "Corporate Uniforms",
+      "description": "Tailored Oxford and 65/35 work shirts, hospitality aprons, medical lab coats, chef coats, and factory overalls built for shift durability.",
+      "imageUrl": "/images/categories/corporate-uniforms.jpg",
+      "imageAlt": "Tailored office shirts, hospitality aprons, and staff uniforms",
+      "subcategories": [
+        "Oxford Shirts",
+        "65/35 Work Shirts",
+        "Aprons",
+        "Medical & Chef Coats",
+        "Overalls"
+      ],
+      "displayOrder": 5,
+      "seoTitle": "Corporate & Industrial Uniforms | Thread & Stitch",
+      "seoDescription": "Custom office shirts, medical coats, chef wear, and workwear uniforms manufactured in Sri Lanka."
+    },
+    {
+      "id": "cat-6",
+      "slug": "sportswear",
+      "name": "Sportswear",
+      "description": "Quick-dry micromesh jerseys, full-sublimation athletic tops, dry-fit polos, and tricot track pants for schools and sports clubs.",
+      "imageUrl": "/images/categories/sportswear.jpg",
+      "imageAlt": "Sublimated team jerseys and tricot sportswear",
+      "subcategories": [
+        "Sublimation Jerseys",
+        "Dry-Fit Polos",
+        "Tricot Track Pants"
+      ],
+      "displayOrder": 6,
+      "seoTitle": "Custom Sportswear & Team Jerseys | Thread & Stitch",
+      "seoDescription": "Breathable sublimation jerseys and tricot track pants for Sri Lankan schools, clubs, and corporate tournaments."
+    },
+    {
+      "id": "cat-7",
+      "slug": "gift-items",
+      "name": "Gift Items",
+      "description": "Custom branded canvas tote bags, insulated flasks, water bottles, corporate pens, ceramic mugs, and event flags.",
+      "imageUrl": "/images/categories/gift-items.jpg",
+      "imageAlt": "Branded canvas bags, stainless flasks, pens, and corporate gifts",
+      "subcategories": [
+        "Canvas Bags",
+        "Bottles & Flasks",
+        "Pens",
+        "Flags"
+      ],
+      "displayOrder": 7,
+      "seoTitle": "Corporate Promotional Gift Items | Thread & Stitch",
+      "seoDescription": "Branded tote bags, flasks, pens, and event merchandise for corporate gifting in Sri Lanka."
+    }
+  ],
+  "products": [
+    {
+      "id": "prod-01",
+      "slug": "classic-180gsm-single-jersey-crew-tee",
+      "title": "Classic 180 GSM Single Jersey Crew Neck T-Shirt",
+      "categorySlug": "t-shirts",
+      "shortDescription": "Pre-shrunk 100% combed cotton single jersey tee ideal for promotional events, staff wear, and daily retail drops.",
+      "description": "Our Classic 180 GSM Single Jersey Crew Neck is cut for Sri Lanka's warm climate using smooth combed cotton yarn that breathes comfortably throughout the day. Each shirt features a twin-needle sleeve and bottom hem plus shoulder-to-shoulder neck taping so collars stay neat after repeated washes.",
+      "fabric": "100% Combed Cotton Single Jersey",
+      "gsm": "180 GSM",
+      "moq": 20,
+      "startingPriceLkr": 1650,
+      "badge": "Best Seller",
+      "printMethods": [
+        "Screen Printing",
+        "DTF Printing",
+        "Embroidery"
+      ],
+      "colors": [
+        {
+          "name": "Midnight Navy",
+          "hex": "#06142B"
+        },
+        {
+          "name": "Pure White",
+          "hex": "#FFFFFF"
+        },
+        {
+          "name": "Charcoal Black",
+          "hex": "#1E293B"
+        },
+        {
+          "name": "Royal Cobalt",
+          "hex": "#004A99"
+        },
+        {
+          "name": "Crimson Red",
+          "hex": "#B91C1C"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "imageUrl": "/images/products/classic-180gsm-crew-navy.jpg",
+      "imageAlt": "Classic 180 GSM single jersey crew neck T-shirt in Midnight Navy",
+      "galleryImages": [
+        "/images/products/classic-180gsm-crew-navy.jpg",
+        "/images/products/classic-180gsm-crew-white.jpg",
+        "/images/products/classic-180gsm-crew-detail.jpg"
+      ],
+      "featured": true
+    },
+    {
+      "id": "prod-02",
+      "slug": "heavyweight-240gsm-oversized-drop-shoulder-tee",
+      "title": "Heavyweight 240 GSM Oversized Drop-Shoulder T-Shirt",
+      "categorySlug": "t-shirts",
+      "shortDescription": "Boxy streetwear silhouette with a thick 2.5 cm ribbed collar designed for clothing brands and bold back prints.",
+      "description": "Built for independent Sri Lankan apparel labels and college merchandise drops, our 240 GSM Heavyweight Oversized Tee holds a clean boxy drape without feeling stiff. The dense knit surface delivers sharp detail on large-format DTF transfers and high-opacity plastisol screen prints.",
+      "fabric": "100% Ring-Spun Combed Cotton",
+      "gsm": "240 GSM",
+      "moq": 15,
+      "startingPriceLkr": 2850,
+      "badge": "Brand Favorite",
+      "printMethods": [
+        "DTF Printing",
+        "Screen Printing",
+        "Puff Print"
+      ],
+      "colors": [
+        {
+          "name": "Jet Black",
+          "hex": "#0F172A"
+        },
+        {
+          "name": "Off-White Ecru",
+          "hex": "#F8FAFC"
+        },
+        {
+          "name": "Brand Navy",
+          "hex": "#002048"
+        },
+        {
+          "name": "Slate Grey",
+          "hex": "#64748B"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "imageUrl": "/images/products/oversized-240gsm-black.jpg",
+      "imageAlt": "Heavyweight 240 GSM oversized T-shirt in Jet Black",
+      "galleryImages": [
+        "/images/products/oversized-240gsm-black.jpg",
+        "/images/products/oversized-240gsm-ecru.jpg",
+        "/images/products/oversized-240gsm-collar.jpg"
+      ],
+      "featured": true
+    },
+    {
+      "id": "prod-03",
+      "slug": "corporate-220gsm-cotton-pique-polo-shirt",
+      "title": "Corporate 220 GSM 65/35 Pique Polo Shirt",
+      "categorySlug": "polo-shirts",
+      "shortDescription": "Crisp knit collar polo with side vents and reinforced two-button placket, engineered for left-chest embroidery.",
+      "description": "Our signature Corporate Pique Polo blends 65% cotton with 35% polyester for breathability, low shrinkage, and easy ironing. Ideal for sales teams, logistics staff, and office uniforms, it accepts high-density chest embroidery and clean sleeve logos.",
+      "fabric": "65% Cotton / 35% Polyester Honeycomb Pique",
+      "gsm": "220 GSM",
+      "moq": 20,
+      "startingPriceLkr": 2450,
+      "badge": "Corporate Pick",
+      "printMethods": [
+        "Embroidery",
+        "DTF Printing",
+        "Screen Printing"
+      ],
+      "colors": [
+        {
+          "name": "Brand Navy",
+          "hex": "#002048"
+        },
+        {
+          "name": "Royal Cobalt",
+          "hex": "#004A99"
+        },
+        {
+          "name": "White",
+          "hex": "#FFFFFF"
+        },
+        {
+          "name": "Forest Green",
+          "hex": "#166534"
+        },
+        {
+          "name": "Graphite",
+          "hex": "#334155"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "imageUrl": "/images/products/corporate-pique-polo-navy.jpg",
+      "imageAlt": "Corporate 220 GSM pique polo shirt in Brand Navy",
+      "galleryImages": [
+        "/images/products/corporate-pique-polo-navy.jpg",
+        "/images/products/corporate-pique-polo-cobalt.jpg",
+        "/images/products/corporate-pique-polo-embroidery.jpg"
+      ],
+      "featured": true
+    },
+    {
+      "id": "prod-04",
+      "slug": "contrast-tipping-event-polo-shirt",
+      "title": "Contrast Tipping 230 GSM Event Polo Shirt",
+      "categorySlug": "polo-shirts",
+      "shortDescription": "Two-tone collar and cuff trim polo tailored for exhibitions, dealer meets, and university clubs.",
+      "description": "Add instant team identity without loud prints. The Contrast Tipping Polo pairs a durable 230 GSM cotton-rich pique body with custom-knitted striped collar and sleeve ribbing matched to your brand palette.",
+      "fabric": "100% Cotton / 65-35 Pique Options",
+      "gsm": "230 GSM",
+      "moq": 30,
+      "startingPriceLkr": 2650,
+      "badge": "Custom Trim",
+      "printMethods": [
+        "Embroidery",
+        "Screen Printing"
+      ],
+      "colors": [
+        {
+          "name": "Navy with Sky Trim",
+          "hex": "#002048"
+        },
+        {
+          "name": "White with Cobalt Trim",
+          "hex": "#FFFFFF"
+        },
+        {
+          "name": "Black with Silver Trim",
+          "hex": "#111827"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "imageUrl": "/images/products/contrast-tipping-polo.jpg",
+      "imageAlt": "Contrast tipping polo shirt in navy with sky blue collar stripes",
+      "galleryImages": [
+        "/images/products/contrast-tipping-polo.jpg",
+        "/images/products/contrast-tipping-polo-white.jpg"
+      ],
+      "featured": false
+    },
+    {
+      "id": "prod-05",
+      "slug": "brushed-fleece-320gsm-pullover-hoodie",
+      "title": "Brushed Fleece 320 GSM Pullover Hoodie",
+      "categorySlug": "hoodies-sweatshirts",
+      "shortDescription": "Warm, soft-brushed fleece hoodie with double-lined hood and kangaroo pocket for batch wear and cool-weather uniforms.",
+      "description": "Designed for Kandy and Nuwara Eliya teams, university batches, and air-conditioned office floors, our 320 GSM pullover hoodie features anti-pill outer cotton face yarn for crisp screen prints, puff ink, or dense chest embroidery.",
+      "fabric": "80% Cotton / 20% Polyester Brushed Fleece",
+      "gsm": "320 GSM",
+      "moq": 15,
+      "startingPriceLkr": 4650,
+      "badge": "Batch Favorite",
+      "printMethods": [
+        "Embroidery",
+        "DTF Printing",
+        "Screen Printing"
+      ],
+      "colors": [
+        {
+          "name": "Midnight Navy",
+          "hex": "#06142B"
+        },
+        {
+          "name": "Heather Grey",
+          "hex": "#94A3B8"
+        },
+        {
+          "name": "Jet Black",
+          "hex": "#0F172A"
+        },
+        {
+          "name": "Maroon",
+          "hex": "#7F1D1D"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "imageUrl": "/images/products/brushed-fleece-hoodie-navy.jpg",
+      "imageAlt": "320 GSM brushed fleece pullover hoodie in Midnight Navy",
+      "galleryImages": [
+        "/images/products/brushed-fleece-hoodie-navy.jpg",
+        "/images/products/brushed-fleece-hoodie-grey.jpg"
+      ],
+      "featured": true
+    },
+    {
+      "id": "prod-06",
+      "slug": "six-panel-heavy-twill-embroidered-cap",
+      "title": "6-Panel Heavy Cotton Twill Embroidered Cap",
+      "categorySlug": "caps",
+      "shortDescription": "Structured buckram front panel cap with curved peak and adjustable brass or Velcro strap.",
+      "description": "Our 6-panel twill cap is built from heavyweight brushed cotton twill with stitched ventilation eyelets and a sweat-wicking inner band. The structured front crown supports flat or 3D puff embroidery for corporate events, field teams, and retail merch.",
+      "fabric": "100% Heavy Brushed Cotton Twill",
+      "gsm": "280 GSM",
+      "moq": 30,
+      "startingPriceLkr": 980,
+      "badge": "Event Essential",
+      "printMethods": [
+        "Embroidery",
+        "DTF Printing"
+      ],
+      "colors": [
+        {
+          "name": "Midnight Navy",
+          "hex": "#06142B"
+        },
+        {
+          "name": "Royal Cobalt",
+          "hex": "#004A99"
+        },
+        {
+          "name": "Jet Black",
+          "hex": "#0F172A"
+        },
+        {
+          "name": "Khaki",
+          "hex": "#A89F91"
+        }
+      ],
+      "sizes": [
+        "Free Size (Adjustable)"
+      ],
+      "imageUrl": "/images/products/six-panel-twill-cap-navy.jpg",
+      "imageAlt": "Structured 6-panel cotton twill cap in Midnight Navy",
+      "galleryImages": [
+        "/images/products/six-panel-twill-cap-navy.jpg",
+        "/images/products/six-panel-twill-cap-black.jpg"
+      ],
+      "featured": true
+    },
+    {
+      "id": "prod-07",
+      "slug": "executive-oxford-corporate-uniform-shirt",
+      "title": "Executive Oxford Long & Short Sleeve Uniform Shirt",
+      "categorySlug": "corporate-uniforms",
+      "shortDescription": "Wrinkle-resistant cotton-blend Oxford button-down shirt tailored for corporate offices, banks, and front-desk staff.",
+      "description": "Tailored in men's and women's cuts, our Oxford uniform shirt maintains a neat professional drape through full workdays. Supplied with optional pocket embroidery and matched button colors for corporate identity consistency.",
+      "fabric": "60% Cotton / 40% Polyester Oxford Weave",
+      "gsm": "155 GSM",
+      "moq": 20,
+      "startingPriceLkr": 3400,
+      "badge": "Office Standard",
+      "printMethods": [
+        "Embroidery"
+      ],
+      "colors": [
+        {
+          "name": "Sky Blue",
+          "hex": "#BAE6FD"
+        },
+        {
+          "name": "Crisp White",
+          "hex": "#FFFFFF"
+        },
+        {
+          "name": "Brand Navy",
+          "hex": "#002048"
+        },
+        {
+          "name": "Silver Grey",
+          "hex": "#CBD5E1"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "imageUrl": "/images/products/executive-oxford-shirt-sky.jpg",
+      "imageAlt": "Executive Oxford corporate uniform shirt in Sky Blue",
+      "galleryImages": [
+        "/images/products/executive-oxford-shirt-sky.jpg",
+        "/images/products/executive-oxford-shirt-white.jpg"
+      ],
+      "featured": true
+    },
+    {
+      "id": "prod-08",
+      "slug": "hospitality-chef-coat-and-canvas-apron-set",
+      "title": "Hospitality Chef Coat & Heavy Canvas Bib Apron",
+      "categorySlug": "corporate-uniforms",
+      "shortDescription": "Stain-resistant 65/35 twill chef jackets and reinforced kitchen or cafe aprons with embroidered staff names.",
+      "description": "Made for Sri Lankan hotels, bakeries, and cafes, our hospitality line pairs breathable double-breasted chef coats with heavy poly-cotton bib aprons featuring deep utility pockets and adjustable neck straps.",
+      "fabric": "65% Polyester / 35% Cotton Heavy Twill",
+      "gsm": "245 GSM",
+      "moq": 15,
+      "startingPriceLkr": 2950,
+      "badge": "Hospitality",
+      "printMethods": [
+        "Embroidery",
+        "DTF Printing"
+      ],
+      "colors": [
+        {
+          "name": "Crisp White",
+          "hex": "#FFFFFF"
+        },
+        {
+          "name": "Charcoal Black",
+          "hex": "#1E293B"
+        },
+        {
+          "name": "Midnight Navy",
+          "hex": "#06142B"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "imageUrl": "/images/products/hospitality-apron-chef-coat.jpg",
+      "imageAlt": "Hospitality chef coat and heavy twill apron with chest embroidery",
+      "galleryImages": [
+        "/images/products/hospitality-apron-chef-coat.jpg",
+        "/images/products/hospitality-apron-navy.jpg"
+      ],
+      "featured": false
+    },
+    {
+      "id": "prod-09",
+      "slug": "full-sublimation-dryfit-sports-jersey",
+      "title": "Full Sublimation Dry-Fit Micromesh Sports Jersey",
+      "categorySlug": "sportswear",
+      "shortDescription": "Lightweight moisture-wicking athletic jersey with edge-to-edge custom patterns, player names, and numbers.",
+      "description": "Printed with high-definition dye sublimation that bonds directly into the polyester fibers, this jersey never peels, cracks, or traps heat. Ideal for cricket, rugby, football, and corporate sports meets.",
+      "fabric": "100% Micro-Mesh Dry-Fit Polyester",
+      "gsm": "160 GSM",
+      "moq": 15,
+      "startingPriceLkr": 1950,
+      "badge": "Zero-Fade Print",
+      "printMethods": [
+        "Sublimation"
+      ],
+      "colors": [
+        {
+          "name": "Custom Full-Color Print",
+          "hex": "#004A99"
+        },
+        {
+          "name": "Navy & Sky Panel",
+          "hex": "#06142B"
+        },
+        {
+          "name": "White & Cobalt Panel",
+          "hex": "#FFFFFF"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "imageUrl": "/images/products/sublimation-sports-jersey.jpg",
+      "imageAlt": "Custom sublimated micromesh sports jersey in navy and sky blue",
+      "galleryImages": [
+        "/images/products/sublimation-sports-jersey.jpg",
+        "/images/products/sublimation-sports-jersey-back.jpg"
+      ],
+      "featured": true
+    },
+    {
+      "id": "prod-10",
+      "slug": "corporate-event-canvas-tote-and-merch-kit",
+      "title": "Branded Heavy Canvas Tote Bag & Corporate Gift Kit",
+      "categorySlug": "gift-items",
+      "shortDescription": "12 oz natural cotton canvas tote bag customizable on its own or paired with branded bottles, flasks, and pens.",
+      "description": "Built for conferences, university orientations, and client onboarding kits, our 12 oz canvas tote features reinforced box-stitched handles and crisp screen or DTF branding. Combine with engraved stainless flasks and metal pens for complete gift sets.",
+      "fabric": "100% Cotton 12 oz Heavy Canvas",
+      "gsm": "340 GSM",
+      "moq": 25,
+      "startingPriceLkr": 890,
+      "badge": "Conference Kit",
+      "printMethods": [
+        "Screen Printing",
+        "DTF Printing",
+        "Embroidery"
+      ],
+      "colors": [
+        {
+          "name": "Natural Canvas",
+          "hex": "#F1EFEA"
+        },
+        {
+          "name": "Midnight Navy",
+          "hex": "#06142B"
+        },
+        {
+          "name": "Jet Black",
+          "hex": "#0F172A"
+        }
+      ],
+      "sizes": [
+        "38 cm x 42 cm Standard"
+      ],
+      "imageUrl": "/images/products/canvas-tote-corporate-kit.jpg",
+      "imageAlt": "Branded natural canvas tote bag with corporate bottle and pen kit",
+      "galleryImages": [
+        "/images/products/canvas-tote-corporate-kit.jpg",
+        "/images/products/canvas-tote-navy.jpg"
+      ],
+      "featured": false
+    }
+  ],
+  "clientLogos": [
+    {
+      "id": "client-01",
+      "name": "Lanka Horizon Logistics",
+      "industry": "Freight & Fleet",
+      "imageUrl": "/images/clients/lanka-horizon-logistics.svg",
+      "alt": "Lanka Horizon Logistics placeholder client logo"
+    },
+    {
+      "id": "client-02",
+      "name": "Colombo Bay Hospitality",
+      "industry": "Hotels & Dining",
+      "imageUrl": "/images/clients/colombo-bay-hospitality.svg",
+      "alt": "Colombo Bay Hospitality placeholder client logo"
+    },
+    {
+      "id": "client-03",
+      "name": "Serendib Tech Labs",
+      "industry": "Software & IT",
+      "imageUrl": "/images/clients/serendib-tech-labs.svg",
+      "alt": "Serendib Tech Labs placeholder client logo"
+    },
+    {
+      "id": "client-04",
+      "name": "Kelani Valley Plantations",
+      "industry": "Agribusiness",
+      "imageUrl": "/images/clients/kelani-valley-plantations.svg",
+      "alt": "Kelani Valley Plantations placeholder client logo"
+    },
+    {
+      "id": "client-05",
+      "name": "Southern Star Finance",
+      "industry": "Financial Services",
+      "imageUrl": "/images/clients/southern-star-finance.svg",
+      "alt": "Southern Star Finance placeholder client logo"
+    },
+    {
+      "id": "client-06",
+      "name": "Metro Campus Colombo",
+      "industry": "Higher Education",
+      "imageUrl": "/images/clients/metro-campus-colombo.svg",
+      "alt": "Metro Campus Colombo placeholder client logo"
+    },
+    {
+      "id": "client-07",
+      "name": "Ceylon Crest Pharmaceuticals",
+      "industry": "Healthcare",
+      "imageUrl": "/images/clients/ceylon-crest-pharma.svg",
+      "alt": "Ceylon Crest Pharmaceuticals placeholder client logo"
+    },
+    {
+      "id": "client-08",
+      "name": "Galle Harbour Engineering",
+      "industry": "Industrial Services",
+      "imageUrl": "/images/clients/galle-harbour-engineering.svg",
+      "alt": "Galle Harbour Engineering placeholder client logo"
+    }
+  ],
+  "testimonials": [
+    {
+      "id": "test-01",
+      "authorName": "Kavinda Perera",
+      "role": "Operations Manager",
+      "company": "Lanka Horizon Logistics",
+      "location": "Colombo 02",
+      "rating": 5,
+      "headline": "Consistent Polo Sizing and Sharp Embroidery",
+      "quote": "We ordered 180 navy pique polo shirts for our warehouse and delivery drivers. Every size from S to XXL matched the spec sheet, the chest embroidery came out clean, and the batch arrived right on schedule from Homagama.",
+      "avatarUrl": "/images/testimonials/kavinda-perera.jpg",
+      "featured": true
+    },
+    {
+      "id": "test-02",
+      "authorName": "Nadeesha Jayawardena",
+      "role": "HR & Admin Lead",
+      "company": "Serendib Tech Labs",
+      "location": "Nawala",
+      "rating": 5,
+      "headline": "Smooth DTF Swag Kits for Our Annual Retreat",
+      "quote": "Thread & Stitch handled our 240 GSM oversized tees, twill caps, and tote bags in a single order. Their WhatsApp layout proof saved us days of back-and-forth, and our engineers still wear the tees to the office every week.",
+      "avatarUrl": "/images/testimonials/nadeesha-jayawardena.jpg",
+      "featured": true
+    },
+    {
+      "id": "test-03",
+      "authorName": "Roshan Fernando",
+      "role": "Sports Committee Coordinator",
+      "company": "Metro Campus Colombo",
+      "location": "Nugegoda",
+      "rating": 5,
+      "headline": "Reliable Turnaround for 400 Event Jerseys",
+      "quote": "Finding a local printer who can manage individual player numbers without mixing up sizes is rare. The sublimation jerseys stayed breathable on the field and every faculty carton was neatly labeled before delivery.",
+      "avatarUrl": "/images/testimonials/roshan-fernando.jpg",
+      "featured": true
+    },
+    {
+      "id": "test-04",
+      "authorName": "Dilani Wickramasinghe",
+      "role": "Procurement Officer",
+      "company": "Colombo Bay Hospitality",
+      "location": "Galle",
+      "rating": 5,
+      "headline": "Durable Kitchen Aprons and Front-Desk Uniforms",
+      "quote": "Our kitchen and cafe teams wash their aprons and chef coats daily. After four months of heavy laundering, the stitching and embroidered crests from Thread & Stitch still look smart.",
+      "avatarUrl": "/images/testimonials/dilani-wickramasinghe.jpg",
+      "featured": true
+    }
+  ],
+  "faqs": [
+    {
+      "id": "faq-01",
+      "category": "Ordering & MOQ",
+      "question": "What is the minimum order quantity (MOQ) for custom printed T-shirts and uniforms?",
+      "answer": "Our standard minimum order quantity is 15 pieces per design for DTF printing, oversized tees, hoodies, and sublimation jerseys, and 20 pieces for screen-printed crew necks or embroidered corporate polo shirts. Mixed sizes from XS to XXL are always welcome within the same order.",
+      "displayOrder": 1
+    },
+    {
+      "id": "faq-02",
+      "category": "Printing & Embroidery",
+      "question": "Which decoration methods do you offer in-house at Homagama?",
+      "answer": "We run four core branding methods at our Galwila Road workshop: Plastisol and water-based screen printing for high-volume logos, Direct-to-Film (DTF) for full-color artwork and small runs, multi-head computerized embroidery for polos, caps, and uniforms, and full-body dye sublimation for sportswear.",
+      "displayOrder": 2
+    },
+    {
+      "id": "faq-03",
+      "category": "Printing & Embroidery",
+      "question": "Should I choose Screen Printing, DTF, or Embroidery for my order?",
+      "answer": "Choose embroidery for collared polo shirts, caps, and corporate Oxford shirts where a textured, formal finish matters. Choose screen printing for 50+ T-shirts with 1 to 4 solid colors for the lowest unit cost. Choose DTF for photographic gradients, multi-color graphics, or smaller runs between 15 and 40 pieces.",
+      "displayOrder": 3
+    },
+    {
+      "id": "faq-04",
+      "category": "Ordering & MOQ",
+      "question": "Can we inspect fabric swatches or get a sample before bulk production?",
+      "answer": "Yes. You can visit our workshop on Galwila Road, Homagama to compare fabric weights (180 GSM to 320 GSM) and print samples in person, or request a paid pre-production sample tee before we run your full bulk quantity.",
+      "displayOrder": 4
+    },
+    {
+      "id": "faq-05",
+      "category": "Printing & Embroidery",
+      "question": "What artwork file formats do you accept?",
+      "answer": "Vector files (.AI, .EPS, .SVG, or high-resolution PDF) give the cleanest edges for screen printing and embroidery digitizing. For DTF and sublimation, high-resolution transparent PNG files at 300 DPI also work well. If you only have a rough sketch or JPEG logo, our team can clean it up for production.",
+      "displayOrder": 5
+    },
+    {
+      "id": "faq-06",
+      "category": "Ordering & MOQ",
+      "question": "How long does custom production take?",
+      "answer": "Standard custom orders take 5 to 8 working days after artwork mockup approval and deposit confirmation. Larger corporate uniform runs (300+ units) or custom-dyed fabric orders typically take 10 to 14 working days. Let us know your event date upfront so we can confirm slot availability.",
+      "displayOrder": 6
+    },
+    {
+      "id": "faq-07",
+      "category": "Ordering & MOQ",
+      "question": "How are bulk and corporate prices calculated?",
+      "answer": "Unit prices depend on garment style, fabric GSM, total order quantity, and the number and size of print or embroidery placements. Higher quantity tiers (50+, 100+, 250+, 500+ units) unlock lower per-piece pricing.",
+      "displayOrder": 7
+    },
+    {
+      "id": "faq-08",
+      "category": "Delivery & Pickup",
+      "question": "Do you deliver islandwide from Homagama?",
+      "answer": "Yes. We deliver across all 25 districts in Sri Lanka using reliable courier partners and dedicated van drops for large bulk cartons. Greater Colombo and Homagama deliveries arrive in 1 to 2 working days after dispatch, and outstation districts take 2 to 4 working days.",
+      "displayOrder": 8
+    },
+    {
+      "id": "faq-09",
+      "category": "Delivery & Pickup",
+      "question": "Can I pick up my order directly from your Galwila Road, Homagama workshop?",
+      "answer": "Yes. Once our production desk notifies you via WhatsApp or phone that your order is packed, you can collect it directly from our Galwila Road, Homagama workshop between 9:00 AM and 6:30 PM, Monday to Saturday.",
+      "displayOrder": 9
+    },
+    {
+      "id": "faq-10",
+      "category": "Delivery & Pickup",
+      "question": "Do you handle international shipping for overseas Sri Lankan brands or companies?",
+      "answer": "Yes. We arrange air-courier export shipments for bulk apparel orders going to Australia, the UK, the Middle East, and Maldives, billed at actual carrier weight.",
+      "displayOrder": 10
+    },
+    {
+      "id": "faq-11",
+      "category": "Sizing & Care",
+      "question": "How do I choose the right sizes for a mixed corporate team?",
+      "answer": "Every product page links to our chest and length measurement chart in inches and centimeters covering XS to XXL. For corporate polo and uniform orders over 50 pieces, we can also send a physical size-set pack so staff can try garments before confirming counts.",
+      "displayOrder": 11
+    },
+    {
+      "id": "faq-12",
+      "category": "Ordering & MOQ",
+      "question": "What payment methods do you accept?",
+      "answer": "Retail blank or ready-stock orders support Cash on Delivery (COD) and local bank transfers. Custom printed and bulk orders require a 50% advance via bank transfer to lock fabric and print slots, with the remaining 50% settled upon completion prior to dispatch or pickup.",
+      "displayOrder": 12
+    }
+  ],
+  "pages": {
+    "about": {
+      "eyebrow": "Our Homagama Workshop",
+      "heading": "Apparel Built Properly From Fabric Bolt to Final Stitch",
+      "subtitle": "Thread & Stitch combines garment manufacturing, precision embroidery, and modern T-shirt printing at Galwila Road, Homagama.",
+      "bannerImageUrl": "/images/banners/about-workshop-banner.jpg",
+      "bannerImageAlt": "Garment production and inspection team at Thread & Stitch Homagama",
+      "introTitle": "Made in Sri Lanka for Businesses, Schools & Brands",
+      "introParagraphs": [
+        "Thread & Stitch was established to give Sri Lankan organizations, event teams, and independent clothing labels direct access to reliable garment manufacturing without middlemen delays.",
+        "From our production floor on Galwila Road, Homagama, we control every stage of the build: fabric weight selection, pattern grading, collar ribbing, industrial stitching, screen printing, DTF transfers, and multi-head embroidery.",
+        "Whether you are ordering 20 corporate polo shirts for an exhibition or 1,500 event T-shirts for a nationwide campaign, you deal directly with the people producing your garments."
+      ],
+      "capabilities": [
+        {
+          "title": "In-House Cutting & Stitching",
+          "description": "Consistent pattern grading across XS to XXL with double-needle hems and reinforced shoulder seams."
+        },
+        {
+          "title": "Multi-Method Branding",
+          "description": "Automatic screen printing, high-resolution DTF, computerized embroidery, and full-panel sublimation."
+        },
+        {
+          "title": "Climate-Tested Fabrics",
+          "description": "Pre-shrunk 180 to 240 GSM combed cotton, 220 GSM pique, 320 GSM fleece, and quick-dry micromesh."
+        },
+        {
+          "title": "Quality Check Before Dispatch",
+          "description": "Every batch is steam-pressed, thread-trimmed, size-sorted, and packed in labeled cartons."
+        }
+      ],
+      "processSteps": [
+        {
+          "step": "01",
+          "title": "Share Your Requirements",
+          "description": "Send your garment type, quantity, colors, and logo file via our quote form or WhatsApp (074 113 4881)."
+        },
+        {
+          "step": "02",
+          "title": "Approve Quote & Digital Proof",
+          "description": "Receive clear LKR pricing and a visual placement mockup showing logo dimensions and print method."
+        },
+        {
+          "step": "03",
+          "title": "Production in Homagama",
+          "description": "Your garments are cut, stitched, printed or embroidered, and inspected at our Galwila Road facility."
+        },
+        {
+          "step": "04",
+          "title": "Islandwide Delivery or Pickup",
+          "description": "Collect directly from Homagama or receive tracked courier delivery anywhere in Sri Lanka."
+        }
+      ],
+      "locationHighlight": {
+        "title": "Visit Our Workshop",
+        "address": "Galwila Road, Homagama, Sri Lanka",
+        "hours": "Monday to Saturday, 9:00 AM to 6:30 PM",
+        "ctaLabel": "Get Directions & Contact",
+        "ctaHref": "/contact"
+      }
+    },
+    "contact": {
+      "eyebrow": "Get in Touch",
+      "heading": "Speak With Our Homagama Production Team",
+      "subtitle": "Questions about custom printing, bulk uniform pricing, sizing, or an existing order? Reach us by WhatsApp, phone, email, or the form below.",
+      "bannerImageUrl": "/images/banners/contact-homagama-banner.jpg",
+      "bannerImageAlt": "Thread & Stitch customer service and fabric sample desk",
+      "formHeading": "Send Us a Message",
+      "formSubheading": "We respond to all inquiries within one working day, and faster on WhatsApp.",
+      "submitLabel": "Send Message",
+      "contactDetailsHeading": "Workshop & Direct Channels",
+      "mapDirectionsUrl": "https://maps.google.com/?q=Galwila+Road,+Homagama,+Sri+Lanka",
+      "mapEmbedQuery": "Galwila+Road,+Homagama,+Sri+Lanka",
+      "topicOptions": [
+        {
+          "value": "CUSTOM_BULK",
+          "label": "Custom Printing & Bulk Quote"
+        },
+        {
+          "value": "CORPORATE_UNIFORMS",
+          "label": "Corporate Uniforms & Embroidery"
+        },
+        {
+          "value": "ORDER_STATUS",
+          "label": "Existing Order Status"
+        },
+        {
+          "value": "SIZE_EXCHANGE",
+          "label": "Sizing & Exchange Support"
+        },
+        {
+          "value": "GENERAL",
+          "label": "General Inquiry"
+        }
+      ]
+    },
+    "customOrders": {
+      "eyebrow": "Custom & Bulk Manufacturing",
+      "heading": "Get a Custom Apparel & Printing Quote",
+      "subtitle": "Tell us what garments, quantities, and print placements you need. We reply with LKR tier pricing and lead times from our Homagama workshop.",
+      "bannerImageUrl": "/images/banners/custom-orders-banner.jpg",
+      "bannerImageAlt": "Custom screen printing press and embroidered garment samples",
+      "introCopy": "From 15-piece startup merch drops to 2,000-unit corporate uniform rollouts, Thread & Stitch gives you transparent pricing, honest fabric recommendations, and clear delivery schedules.",
+      "printMethodsSummary": [
+        {
+          "id": "screen-print",
+          "name": "Screen Printing",
+          "bestFor": "Events, promotional tees, and 50+ unit runs with 1 to 4 solid colors.",
+          "moq": "20 pcs",
+          "note": "Soft-hand feel and lowest per-unit cost at scale."
+        },
+        {
+          "id": "dtf",
+          "name": "DTF Printing",
+          "bestFor": "Full-color graphics, gradients, and small batches from 15 pieces.",
+          "moq": "15 pcs",
+          "note": "No screen setup fees; crisp fine detail on cotton and blends."
+        },
+        {
+          "id": "embroidery",
+          "name": "Computerized Embroidery",
+          "bestFor": "Polo shirts, caps, Oxford office shirts, aprons, and chef coats.",
+          "moq": "20 pcs",
+          "note": "High-stitch-density threads that withstand daily commercial washing."
+        },
+        {
+          "id": "sublimation",
+          "name": "Full Dye Sublimation",
+          "bestFor": "Sports jerseys, house tees, and all-over patterned athletic wear.",
+          "moq": "15 pcs",
+          "note": "Zero-fade breathable print fused directly into dry-fit fabric."
+        }
+      ],
+      "bulkTiersNote": "Discounted tier rates apply automatically at 50+, 100+, 250+, and 500+ units.",
+      "formHeading": "Request a Free Quotation",
+      "formSubheading": "Fill in your project details below or message 074 113 4881 on WhatsApp to send your logo directly.",
+      "submitLabel": "Request Quotation",
+      "quantityRanges": [
+        "15 to 49 pcs",
+        "50 to 99 pcs",
+        "100 to 249 pcs",
+        "250 to 499 pcs",
+        "500+ pcs"
+      ]
+    },
+    "getAQuote": {
+      "eyebrow": "Free Quotation",
+      "heading": "Request a Bulk T-Shirt & Uniform Quote",
+      "subtitle": "Share your category, estimated quantity, and branding method for fast LKR pricing from Galwila Road, Homagama.",
+      "bannerImageUrl": "/images/banners/custom-orders-banner.jpg",
+      "bannerImageAlt": "Thread & Stitch custom T-shirt and polo quotation desk",
+      "formHeading": "Get a Quotation Free",
+      "formSubheading": "Our production coordinator reviews every request and replies with pricing, fabric GSM options, and delivery dates.",
+      "submitLabel": "Request for Quotation",
+      "sidebarHeading": "Need an Urgent Estimate?",
+      "sidebarBody": "Call or WhatsApp our Homagama production desk on 074 113 4881 between 9:00 AM and 6:30 PM (Mon to Sat) with your deadline and logo."
+    },
+    "faq": {
+      "eyebrow": "Help Center",
+      "heading": "Frequently Asked Questions",
+      "subtitle": "Clear answers on minimum order quantities, printing methods, fabric weights, turnaround times, and delivery across Sri Lanka.",
+      "bannerImageUrl": "/images/banners/faq-banner.jpg",
+      "bannerImageAlt": "Folded cotton T-shirts and fabric color swatch cards",
+      "filterCategories": [
+        "All",
+        "Ordering & MOQ",
+        "Printing & Embroidery",
+        "Delivery & Pickup",
+        "Sizing & Care"
+      ],
+      "bottomCtaTitle": "Still Have a Question About Your Order?",
+      "bottomCtaBody": "Message our Homagama team directly on WhatsApp or submit a custom quote request with your requirements.",
+      "bottomCtaLabel": "Contact Production Team",
+      "bottomCtaHref": "/contact"
+    },
+    "gallery": {
+      "eyebrow": "Recent Production Runs",
+      "heading": "Our Apparel & Printing Portfolio",
+      "subtitle": "Explore completed corporate uniforms, embroidered polo shirts, event T-shirts, sports jerseys, and branded merchandise produced in Homagama.",
+      "bannerImageUrl": "/images/banners/gallery-banner.jpg",
+      "bannerImageAlt": "Showcase of custom printed and embroidered garments by Thread & Stitch",
+      "filterTags": [
+        "All",
+        "T-Shirts",
+        "Polo Shirts",
+        "Hoodies",
+        "Uniforms",
+        "Sportswear",
+        "Caps & Gifts"
+      ],
+      "items": [
+        {
+          "id": "gal-01",
+          "title": "Corporate Navy Pique Polos",
+          "category": "Polo Shirts",
+          "printMethod": "Left-Chest & Sleeve Embroidery",
+          "clientType": "Logistics & Fleet Team (180 pcs)",
+          "imageUrl": "/images/gallery/corporate-navy-polos.jpg",
+          "alt": "Embroidered navy corporate polo shirts stacked after inspection"
+        },
+        {
+          "id": "gal-02",
+          "title": "Tech Retreat Oversized Tees",
+          "category": "T-Shirts",
+          "printMethod": "Full-Back DTF + Chest Print",
+          "clientType": "Software Company (120 pcs)",
+          "imageUrl": "/images/gallery/tech-retreat-oversized-tees.jpg",
+          "alt": "Black 240 GSM oversized T-shirts with back DTF artwork"
+        },
+        {
+          "id": "gal-03",
+          "title": "Inter-Faculty Sublimation Jerseys",
+          "category": "Sportswear",
+          "printMethod": "Full Dye Sublimation",
+          "clientType": "University Sports Meet (400 pcs)",
+          "imageUrl": "/images/gallery/sublimation-faculty-jerseys.jpg",
+          "alt": "Full-color sublimated micromesh sports jerseys with numbers"
+        },
+        {
+          "id": "gal-04",
+          "title": "Engineering Batch Pullover Hoodies",
+          "category": "Hoodies",
+          "printMethod": "Chest Embroidery + Sleeve Print",
+          "clientType": "University Batch (85 pcs)",
+          "imageUrl": "/images/gallery/batch-pullover-hoodies.jpg",
+          "alt": "Midnight navy 320 GSM fleece hoodies with custom crest embroidery"
+        },
+        {
+          "id": "gal-05",
+          "title": "Hospitality Aprons & Chef Jackets",
+          "category": "Uniforms",
+          "printMethod": "Thread Embroidery",
+          "clientType": "Boutique Hotel Group (65 sets)",
+          "imageUrl": "/images/gallery/hospitality-chef-aprons.jpg",
+          "alt": "Charcoal heavy twill aprons and white chef coats with embroidered logo"
+        },
+        {
+          "id": "gal-06",
+          "title": "Executive Oxford Staff Shirts",
+          "category": "Uniforms",
+          "printMethod": "Pocket Logo Embroidery",
+          "clientType": "Financial Services Office (110 pcs)",
+          "imageUrl": "/images/gallery/executive-oxford-shirts.jpg",
+          "alt": "Sky blue Oxford button-down corporate shirts with pocket crest"
+        },
+        {
+          "id": "gal-07",
+          "title": "Exhibition 6-Panel Twill Caps",
+          "category": "Caps & Gifts",
+          "printMethod": "3D Puff Embroidery",
+          "clientType": "Trade Fair Team (250 pcs)",
+          "imageUrl": "/images/gallery/exhibition-twill-caps.jpg",
+          "alt": "Royal cobalt cotton twill caps with raised front embroidery"
+        },
+        {
+          "id": "gal-08",
+          "title": "Conference Canvas Tote & Flask Kits",
+          "category": "Caps & Gifts",
+          "printMethod": "2-Color Screen Print + Laser Engraving",
+          "clientType": "Annual Summit Delegates (300 kits)",
+          "imageUrl": "/images/gallery/conference-tote-flask-kits.jpg",
+          "alt": "Branded natural canvas tote bags paired with insulated flasks"
+        }
+      ]
+    },
+    "sizeGuide": {
+      "eyebrow": "Garment Fit & Sizing",
+      "heading": "Thread & Stitch Size Guide",
+      "subtitle": "Compare flat-lay garment measurements in inches or centimeters across our regular crew necks, corporate polos, and heavyweight oversized fits.",
+      "flatLayTip": "Lay a T-shirt or polo you already own flat on a table and measure across the chest (2.5 cm below the armhole) and down from the highest shoulder point.",
+      "garmentVsBodyNote": "All values below are actual finished garment measurements (+/- 1.2 cm manufacturing tolerance), not body measurements.",
+      "exchangeReassurance": "Need sizing help for a corporate batch? Message 074 113 4881 on WhatsApp to request a physical sample size set before bulk production.",
+      "tables": [
+        {
+          "id": "regular-crew-polo",
+          "title": "Classic Crew Neck & Corporate Pique Polo (Regular Fit)",
+          "note": "Balanced Sri Lankan retail and corporate uniform cut.",
+          "columns": [
+            "Size",
+            "Chest",
+            "Length",
+            "Shoulder"
+          ],
+          "cm": [
+            {
+              "size": "XS",
+              "chest": 94,
+              "length": 66,
+              "shoulder": 42
+            },
+            {
+              "size": "S",
+              "chest": 99,
+              "length": 69,
+              "shoulder": 44
+            },
+            {
+              "size": "M",
+              "chest": 104,
+              "length": 71,
+              "shoulder": 46
+            },
+            {
+              "size": "L",
+              "chest": 110,
+              "length": 74,
+              "shoulder": 48
+            },
+            {
+              "size": "XL",
+              "chest": 116,
+              "length": 76,
+              "shoulder": 50
+            },
+            {
+              "size": "XXL",
+              "chest": 122,
+              "length": 79,
+              "shoulder": 53
+            }
+          ],
+          "in": [
+            {
+              "size": "XS",
+              "chest": 37,
+              "length": 26,
+              "shoulder": 16.5
+            },
+            {
+              "size": "S",
+              "chest": 39,
+              "length": 27.2,
+              "shoulder": 17.3
+            },
+            {
+              "size": "M",
+              "chest": 41,
+              "length": 28,
+              "shoulder": 18.1
+            },
+            {
+              "size": "L",
+              "chest": 43.3,
+              "length": 29.1,
+              "shoulder": 18.9
+            },
+            {
+              "size": "XL",
+              "chest": 45.7,
+              "length": 29.9,
+              "shoulder": 19.7
+            },
+            {
+              "size": "XXL",
+              "chest": 48,
+              "length": 31.1,
+              "shoulder": 20.9
+            }
+          ]
+        },
+        {
+          "id": "oversized-boxy",
+          "title": "Heavyweight 240 GSM Oversized Drop-Shoulder Tee",
+          "note": "Relaxed boxy drape with dropped shoulder seams.",
+          "columns": [
+            "Size",
+            "Chest",
+            "Length",
+            "Shoulder"
+          ],
+          "cm": [
+            {
+              "size": "XS",
+              "chest": 106,
+              "length": 68,
+              "shoulder": 51
+            },
+            {
+              "size": "S",
+              "chest": 112,
+              "length": 70,
+              "shoulder": 53
+            },
+            {
+              "size": "M",
+              "chest": 118,
+              "length": 73,
+              "shoulder": 55
+            },
+            {
+              "size": "L",
+              "chest": 124,
+              "length": 75,
+              "shoulder": 57
+            },
+            {
+              "size": "XL",
+              "chest": 130,
+              "length": 78,
+              "shoulder": 59
+            },
+            {
+              "size": "XXL",
+              "chest": 136,
+              "length": 80,
+              "shoulder": 61
+            }
+          ],
+          "in": [
+            {
+              "size": "XS",
+              "chest": 41.7,
+              "length": 26.8,
+              "shoulder": 20.1
+            },
+            {
+              "size": "S",
+              "chest": 44.1,
+              "length": 27.6,
+              "shoulder": 20.9
+            },
+            {
+              "size": "M",
+              "chest": 46.5,
+              "length": 28.7,
+              "shoulder": 21.7
+            },
+            {
+              "size": "L",
+              "chest": 48.8,
+              "length": 29.5,
+              "shoulder": 22.4
+            },
+            {
+              "size": "XL",
+              "chest": 51.2,
+              "length": 30.7,
+              "shoulder": 23.2
+            },
+            {
+              "size": "XXL",
+              "chest": 53.5,
+              "length": 31.5,
+              "shoulder": 24
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "mediaLibrary": [
+    {
+      "id": "media-seed-001",
+      "url": "/images/brand/thread-and-stitch-logo.png",
+      "filename": "thread-and-stitch-logo.png",
+      "sourceType": "seed",
+      "mimeType": "image/png",
+      "alt": "Thread & Stitch logo",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-070",
+      "url": "/images/brand/thread-and-stitch-logo-light.png",
+      "filename": "thread-and-stitch-logo-light.png",
+      "sourceType": "seed",
+      "mimeType": "image/png",
+      "alt": "Thread & Stitch light logo",
+      "createdAt": "2026-12-08T01:28:00.000Z"
+    },
+    {
+      "id": "media-seed-002",
+      "url": "/images/brand/favicon.ico",
+      "filename": "favicon.ico",
+      "sourceType": "seed",
+      "mimeType": "image/x-icon",
+      "alt": "Thread & Stitch favicon",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-003",
+      "url": "/images/brand/og-thread-and-stitch.jpg",
+      "filename": "og-thread-and-stitch.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Thread & Stitch social preview",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-004",
+      "url": "/images/hero/hero-promotional-tshirts.jpg",
+      "filename": "hero-promotional-tshirts.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Folded navy and white custom printed T-shirts at Thread & Stitch Homagama",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-005",
+      "url": "/images/hero/hero-corporate-polos.jpg",
+      "filename": "hero-corporate-polos.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Corporate navy polo shirts with embroidered chest logo",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-006",
+      "url": "/images/hero/hero-sportswear-jerseys.jpg",
+      "filename": "hero-sportswear-jerseys.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Custom sublimated athletic jerseys arranged on a rack",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-007",
+      "url": "/images/hero/hero-hoodies-caps-gifts.jpg",
+      "filename": "hero-hoodies-caps-gifts.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Custom fleece hoodies, branded caps, and corporate gift kits",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-008",
+      "url": "/images/hero/mobile-promo-polo.jpg",
+      "filename": "mobile-promo-polo.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Navy corporate polo shirt collar and embroidery detail",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-009",
+      "url": "/images/hero/mobile-promo-tees.jpg",
+      "filename": "mobile-promo-tees.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Custom screen printed cotton T-shirt",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-010",
+      "url": "/images/hero/mobile-promo-caps.jpg",
+      "filename": "mobile-promo-caps.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Custom embroidered 6-panel twill caps",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-011",
+      "url": "/images/sections/welcome-workshop-sewing.jpg",
+      "filename": "welcome-workshop-sewing.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Tailoring and garment assembly line at Thread & Stitch Homagama",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-012",
+      "url": "/images/sections/welcome-print-inspection.jpg",
+      "filename": "welcome-print-inspection.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Screen print and embroidery quality check table",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-013",
+      "url": "/images/banners/midpage-custom-apparel.jpg",
+      "filename": "midpage-custom-apparel.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Rows of custom branded apparel ready for dispatch",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-014",
+      "url": "/images/banners/quote-banner-homagama.jpg",
+      "filename": "quote-banner-homagama.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Thread & Stitch production floor and packed uniform boxes",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-015",
+      "url": "/images/categories/t-shirts.jpg",
+      "filename": "t-shirts.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Custom single jersey and oversized cotton T-shirts",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-016",
+      "url": "/images/categories/polo-shirts.jpg",
+      "filename": "polo-shirts.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Collared corporate polo shirts with chest embroidery",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-017",
+      "url": "/images/categories/hoodies-sweatshirts.jpg",
+      "filename": "hoodies-sweatshirts.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Heavyweight navy and charcoal pullover hoodies",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-018",
+      "url": "/images/categories/caps.jpg",
+      "filename": "caps.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Embroidered 6-panel twill caps in navy and black",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-019",
+      "url": "/images/categories/corporate-uniforms.jpg",
+      "filename": "corporate-uniforms.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Tailored office shirts, hospitality aprons, and staff uniforms",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-020",
+      "url": "/images/categories/sportswear.jpg",
+      "filename": "sportswear.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Sublimated team jerseys and tricot sportswear",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-021",
+      "url": "/images/categories/gift-items.jpg",
+      "filename": "gift-items.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Branded canvas bags, stainless flasks, pens, and corporate gifts",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-022",
+      "url": "/images/products/classic-180gsm-crew-navy.jpg",
+      "filename": "classic-180gsm-crew-navy.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Classic 180 GSM single jersey crew neck T-shirt in Midnight Navy",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-023",
+      "url": "/images/products/classic-180gsm-crew-white.jpg",
+      "filename": "classic-180gsm-crew-white.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Classic 180 GSM single jersey crew neck T-shirt in Midnight Navy",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-024",
+      "url": "/images/products/classic-180gsm-crew-detail.jpg",
+      "filename": "classic-180gsm-crew-detail.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Classic 180 GSM single jersey crew neck T-shirt in Midnight Navy",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-025",
+      "url": "/images/products/oversized-240gsm-black.jpg",
+      "filename": "oversized-240gsm-black.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Heavyweight 240 GSM oversized T-shirt in Jet Black",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-026",
+      "url": "/images/products/oversized-240gsm-ecru.jpg",
+      "filename": "oversized-240gsm-ecru.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Heavyweight 240 GSM oversized T-shirt in Jet Black",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-027",
+      "url": "/images/products/oversized-240gsm-collar.jpg",
+      "filename": "oversized-240gsm-collar.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Heavyweight 240 GSM oversized T-shirt in Jet Black",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-028",
+      "url": "/images/products/corporate-pique-polo-navy.jpg",
+      "filename": "corporate-pique-polo-navy.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Corporate 220 GSM pique polo shirt in Brand Navy",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-029",
+      "url": "/images/products/corporate-pique-polo-cobalt.jpg",
+      "filename": "corporate-pique-polo-cobalt.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Corporate 220 GSM pique polo shirt in Brand Navy",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-030",
+      "url": "/images/products/corporate-pique-polo-embroidery.jpg",
+      "filename": "corporate-pique-polo-embroidery.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Corporate 220 GSM pique polo shirt in Brand Navy",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-031",
+      "url": "/images/products/contrast-tipping-polo.jpg",
+      "filename": "contrast-tipping-polo.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Contrast tipping polo shirt in navy with sky blue collar stripes",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-032",
+      "url": "/images/products/contrast-tipping-polo-white.jpg",
+      "filename": "contrast-tipping-polo-white.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Contrast tipping polo shirt in navy with sky blue collar stripes",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-033",
+      "url": "/images/products/brushed-fleece-hoodie-navy.jpg",
+      "filename": "brushed-fleece-hoodie-navy.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "320 GSM brushed fleece pullover hoodie in Midnight Navy",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-034",
+      "url": "/images/products/brushed-fleece-hoodie-grey.jpg",
+      "filename": "brushed-fleece-hoodie-grey.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "320 GSM brushed fleece pullover hoodie in Midnight Navy",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-035",
+      "url": "/images/products/six-panel-twill-cap-navy.jpg",
+      "filename": "six-panel-twill-cap-navy.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Structured 6-panel cotton twill cap in Midnight Navy",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-036",
+      "url": "/images/products/six-panel-twill-cap-black.jpg",
+      "filename": "six-panel-twill-cap-black.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Structured 6-panel cotton twill cap in Midnight Navy",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-037",
+      "url": "/images/products/executive-oxford-shirt-sky.jpg",
+      "filename": "executive-oxford-shirt-sky.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Executive Oxford corporate uniform shirt in Sky Blue",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-038",
+      "url": "/images/products/executive-oxford-shirt-white.jpg",
+      "filename": "executive-oxford-shirt-white.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Executive Oxford corporate uniform shirt in Sky Blue",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-039",
+      "url": "/images/products/hospitality-apron-chef-coat.jpg",
+      "filename": "hospitality-apron-chef-coat.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Hospitality chef coat and heavy twill apron with chest embroidery",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-040",
+      "url": "/images/products/hospitality-apron-navy.jpg",
+      "filename": "hospitality-apron-navy.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Hospitality chef coat and heavy twill apron with chest embroidery",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-041",
+      "url": "/images/products/sublimation-sports-jersey.jpg",
+      "filename": "sublimation-sports-jersey.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Custom sublimated micromesh sports jersey in navy and sky blue",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-042",
+      "url": "/images/products/sublimation-sports-jersey-back.jpg",
+      "filename": "sublimation-sports-jersey-back.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Custom sublimated micromesh sports jersey in navy and sky blue",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-043",
+      "url": "/images/products/canvas-tote-corporate-kit.jpg",
+      "filename": "canvas-tote-corporate-kit.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Branded natural canvas tote bag with corporate bottle and pen kit",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-044",
+      "url": "/images/products/canvas-tote-navy.jpg",
+      "filename": "canvas-tote-navy.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Branded natural canvas tote bag with corporate bottle and pen kit",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-045",
+      "url": "/images/clients/lanka-horizon-logistics.svg",
+      "filename": "lanka-horizon-logistics.svg",
+      "sourceType": "seed",
+      "mimeType": "image/svg+xml",
+      "alt": "Lanka Horizon Logistics placeholder client logo",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-046",
+      "url": "/images/clients/colombo-bay-hospitality.svg",
+      "filename": "colombo-bay-hospitality.svg",
+      "sourceType": "seed",
+      "mimeType": "image/svg+xml",
+      "alt": "Colombo Bay Hospitality placeholder client logo",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-047",
+      "url": "/images/clients/serendib-tech-labs.svg",
+      "filename": "serendib-tech-labs.svg",
+      "sourceType": "seed",
+      "mimeType": "image/svg+xml",
+      "alt": "Serendib Tech Labs placeholder client logo",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-048",
+      "url": "/images/clients/kelani-valley-plantations.svg",
+      "filename": "kelani-valley-plantations.svg",
+      "sourceType": "seed",
+      "mimeType": "image/svg+xml",
+      "alt": "Kelani Valley Plantations placeholder client logo",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-049",
+      "url": "/images/clients/southern-star-finance.svg",
+      "filename": "southern-star-finance.svg",
+      "sourceType": "seed",
+      "mimeType": "image/svg+xml",
+      "alt": "Southern Star Finance placeholder client logo",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-050",
+      "url": "/images/clients/metro-campus-colombo.svg",
+      "filename": "metro-campus-colombo.svg",
+      "sourceType": "seed",
+      "mimeType": "image/svg+xml",
+      "alt": "Metro Campus Colombo placeholder client logo",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-051",
+      "url": "/images/clients/ceylon-crest-pharma.svg",
+      "filename": "ceylon-crest-pharma.svg",
+      "sourceType": "seed",
+      "mimeType": "image/svg+xml",
+      "alt": "Ceylon Crest Pharmaceuticals placeholder client logo",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-052",
+      "url": "/images/clients/galle-harbour-engineering.svg",
+      "filename": "galle-harbour-engineering.svg",
+      "sourceType": "seed",
+      "mimeType": "image/svg+xml",
+      "alt": "Galle Harbour Engineering placeholder client logo",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-053",
+      "url": "/images/testimonials/kavinda-perera.jpg",
+      "filename": "kavinda-perera.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Kavinda Perera",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-054",
+      "url": "/images/testimonials/nadeesha-jayawardena.jpg",
+      "filename": "nadeesha-jayawardena.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Nadeesha Jayawardena",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-055",
+      "url": "/images/testimonials/roshan-fernando.jpg",
+      "filename": "roshan-fernando.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Roshan Fernando",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-056",
+      "url": "/images/testimonials/dilani-wickramasinghe.jpg",
+      "filename": "dilani-wickramasinghe.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Dilani Wickramasinghe",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-057",
+      "url": "/images/banners/about-workshop-banner.jpg",
+      "filename": "about-workshop-banner.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Garment production and inspection team at Thread & Stitch Homagama",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-058",
+      "url": "/images/banners/contact-homagama-banner.jpg",
+      "filename": "contact-homagama-banner.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Thread & Stitch customer service and fabric sample desk",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-059",
+      "url": "/images/banners/custom-orders-banner.jpg",
+      "filename": "custom-orders-banner.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Custom screen printing press and embroidered garment samples",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-060",
+      "url": "/images/banners/faq-banner.jpg",
+      "filename": "faq-banner.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Folded cotton T-shirts and fabric color swatch cards",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-061",
+      "url": "/images/banners/gallery-banner.jpg",
+      "filename": "gallery-banner.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Showcase of custom printed and embroidered garments by Thread & Stitch",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-062",
+      "url": "/images/gallery/corporate-navy-polos.jpg",
+      "filename": "corporate-navy-polos.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Embroidered navy corporate polo shirts stacked after inspection",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-063",
+      "url": "/images/gallery/tech-retreat-oversized-tees.jpg",
+      "filename": "tech-retreat-oversized-tees.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Black 240 GSM oversized T-shirts with back DTF artwork",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-064",
+      "url": "/images/gallery/sublimation-faculty-jerseys.jpg",
+      "filename": "sublimation-faculty-jerseys.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Full-color sublimated micromesh sports jerseys with numbers",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-065",
+      "url": "/images/gallery/batch-pullover-hoodies.jpg",
+      "filename": "batch-pullover-hoodies.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Midnight navy 320 GSM fleece hoodies with custom crest embroidery",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-066",
+      "url": "/images/gallery/hospitality-chef-aprons.jpg",
+      "filename": "hospitality-chef-aprons.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Charcoal heavy twill aprons and white chef coats with embroidered logo",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-067",
+      "url": "/images/gallery/executive-oxford-shirts.jpg",
+      "filename": "executive-oxford-shirts.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Sky blue Oxford button-down corporate shirts with pocket crest",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-068",
+      "url": "/images/gallery/exhibition-twill-caps.jpg",
+      "filename": "exhibition-twill-caps.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Royal cobalt cotton twill caps with raised front embroidery",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    },
+    {
+      "id": "media-seed-069",
+      "url": "/images/gallery/conference-tote-flask-kits.jpg",
+      "filename": "conference-tote-flask-kits.jpg",
+      "sourceType": "seed",
+      "mimeType": "image/jpeg",
+      "alt": "Branded natural canvas tote bags paired with insulated flasks",
+      "createdAt": "2026-12-08T01:16:43.853Z"
+    }
+  ],
+  "updatedAt": "2026-12-08T01:32:28.432Z"
+}

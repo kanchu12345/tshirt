@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 76" width="260" height="76" role="img" aria-label="KELANI VALLEY PLANTATIONS">
+  <rect x="1" y="1" width="258" height="74" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="14" y="16" width="44" height="44" rx="22" fill="#06142B"/>
+               <path d="M36 22 C46 26, 48 42, 36 52 C24 42, 26 26, 36 22 Z" fill="#56B4F9" opacity="0.9"/>
+               <line x1="36" y1="26" x2="36" y2="52" stroke="#06142B" stroke-width="2.2"/>
+               <line x1="36" y1="36" x2="43" y2="31" stroke="#06142B" stroke-width="1.8"/>
+  <text x="72" y="36" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14.5" font-weight="800" letter-spacing="0.4" fill="#06142B">KELANI VALLEY</text>
+  <text x="72" y="53" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" letter-spacing="1.6" fill="#004A99">PLANTATIONS</text>
+</svg>
