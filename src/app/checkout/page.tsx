@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { getCmsSnapshot } from "@/lib/cms";
 import { CheckoutClient } from "@/components/checkout/CheckoutClient";
 
-export const dynamic = "force-dynamic";
+export const dynamic = "force-static";
 
 export const metadata: Metadata = {
   title: "Checkout",

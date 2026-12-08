@@ -4,7 +4,7 @@ import { getAdminSession } from "@/lib/admin-auth";
 import { getCmsSnapshot } from "@/lib/cms";
 import { AdminShell } from "@/components/admin/AdminShell";
 
-export const dynamic = "force-dynamic";
+export const dynamic = "force-static";
 
 export default async function AdminDashboardLayout({
   children,

@@ -2,7 +2,7 @@ import React from "react";
 import { getCmsSnapshot } from "@/lib/cms";
 import { AdminPagesClient } from "@/components/admin/AdminPagesClient";
 
-export const dynamic = "force-dynamic";
+export const dynamic = "force-static";
 
 export default async function AdminPagesPage() {
   const cms = await getCmsSnapshot();

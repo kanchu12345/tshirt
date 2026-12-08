@@ -4,7 +4,7 @@ import { getCmsSnapshot } from "@/lib/cms";
 import { buildPageMetadata } from "@/lib/seo";
 import { HomeClient } from "@/components/home/HomeClient";
 
-export const dynamic = "force-dynamic";
+export const dynamic = "force-static";
 
 export async function generateMetadata(): Promise<Metadata> {
   const cms = await getCmsSnapshot();

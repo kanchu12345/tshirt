@@ -13,7 +13,7 @@ import {
 import { StoreProvider } from "@/context/StoreContext";
 import { StorefrontShell } from "@/components/layout/StorefrontShell";
 
-export const dynamic = "force-dynamic";
+export const dynamic = "force-static";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
