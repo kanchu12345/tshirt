@@ -1,6 +1,4 @@
 import React from "react";
-import { redirect } from "next/navigation";
-import { getAdminSession } from "@/lib/admin-auth";
 import { getCmsSnapshot } from "@/lib/cms";
 import { AdminShell } from "@/components/admin/AdminShell";
 
@@ -11,15 +9,10 @@ export default async function AdminDashboardLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const session = await getAdminSession();
-  if (!session) {
-    redirect("/admin/login");
-  }
-
   const cms = await getCmsSnapshot();
 
   return (
-    <AdminShell username={session.sub} brandName={cms.siteSettings.brandName}>
+    <AdminShell username="admin" brandName={cms.siteSettings.brandName}>
       {children}
     </AdminShell>
   );

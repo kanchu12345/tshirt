@@ -17,12 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-export default async function GetAQuotePage({
-  searchParams,
-}: {
-  searchParams: Promise<{ product?: string }>;
-}) {
-  const params = await searchParams;
+export default async function GetAQuotePage() {
   const cms = await getCmsSnapshot();
 
   return (
@@ -33,7 +28,6 @@ export default async function GetAQuotePage({
       products={cms.products}
       siteSettings={cms.siteSettings}
       mode="get-a-quote"
-      initialProductSlug={params.product ?? ""}
     />
   );
 }

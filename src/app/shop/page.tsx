@@ -16,12 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-export default async function ShopPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ category?: string; q?: string }>;
-}) {
-  const params = await searchParams;
+export default async function ShopPage() {
   const cms = await getCmsSnapshot();
 
   return (
@@ -34,8 +29,6 @@ export default async function ShopPage({
         cms.homeSections.categoriesHeading.subtitle ||
         "Browse blank garments or custom-branded production lines."
       }
-      initialCategory={params.category ?? ""}
-      initialQuery={params.q ?? ""}
     />
   );
 }

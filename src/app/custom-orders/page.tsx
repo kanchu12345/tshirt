@@ -17,12 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-export default async function CustomOrdersPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ product?: string }>;
-}) {
-  const params = await searchParams;
+export default async function CustomOrdersPage() {
   const cms = await getCmsSnapshot();
 
   return (
@@ -33,7 +28,6 @@ export default async function CustomOrdersPage({
       products={cms.products}
       siteSettings={cms.siteSettings}
       mode="custom-orders"
-      initialProductSlug={params.product ?? ""}
     />
   );
 }

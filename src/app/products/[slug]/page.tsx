@@ -13,7 +13,14 @@ import {
 import { ProductDetailClient } from "@/components/product/ProductDetailClient";
 import { ProductCard } from "@/components/product/ProductCard";
 
-export const dynamic = "force-dynamic";
+export const dynamic = "force-static";
+
+export async function generateStaticParams() {
+  const cms = await getCmsSnapshot();
+  return cms.products
+    .filter((p) => p.isVisible !== false)
+    .map((p) => ({ slug: p.slug }));
+}
 
 export async function generateMetadata({
   params,

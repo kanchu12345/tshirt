@@ -5,7 +5,14 @@ import { getCmsSnapshot } from "@/lib/cms";
 import { buildPageMetadata, getSiteUrl, sanitizeSeoText } from "@/lib/seo";
 import { ShopCatalogClient } from "@/components/shop/ShopCatalogClient";
 
-export const dynamic = "force-dynamic";
+export const dynamic = "force-static";
+
+export async function generateStaticParams() {
+  const cms = await getCmsSnapshot();
+  return cms.categories
+    .filter((c) => c.isVisible !== false)
+    .map((c) => ({ category: c.slug }));
+}
 
 export async function generateMetadata({
   params,

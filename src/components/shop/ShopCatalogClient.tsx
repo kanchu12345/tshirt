@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { LayoutGrid, List, SlidersHorizontal, X } from "lucide-react";
 import type { CmsCategory, CmsProduct, CmsSiteSettings } from "@/lib/cms-types";
@@ -156,6 +156,19 @@ export function ShopCatalogClient({
   const [sortBy, setSortBy] = useState("featured");
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const sp = new URLSearchParams(window.location.search);
+    const cat = sp.get("category");
+    const q = sp.get("q");
+    if (cat && !initialCategory) {
+      setSelectedCategories([cat]);
+    }
+    if (q && !initialQuery) {
+      setSearchQuery(q);
+    }
+  }, [initialCategory, initialQuery]);
 
   const visibleCategories = useMemo(
     () =>
