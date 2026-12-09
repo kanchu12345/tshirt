@@ -1545,7 +1545,15 @@ export async function uploadMediaFile(file, { alt = "" } = {}) {
         createdAt: nowIso
       });
 
-      await setDoc(doc(db, "media", id), asset);
+      try {
+        await withTimeout(
+          setDoc(doc(db, "media", id), asset),
+          5000,
+          "Firestore media metadata save timed out"
+        );
+      } catch (fsErr) {
+        console.warn("[Thread & Stitch Media] Uploaded to Cloudinary, but Firestore index write failed/timed out:", fsErr);
+      }
       invalidateCmsCache();
       return { ...asset, usedIn: [] };
     }
@@ -1586,7 +1594,15 @@ export async function uploadMediaFile(file, { alt = "" } = {}) {
         createdAt: nowIso
       });
 
-      await setDoc(doc(db, "media", id), asset);
+      try {
+        await withTimeout(
+          setDoc(doc(db, "media", id), asset),
+          5000,
+          "Firestore media metadata save timed out"
+        );
+      } catch (fsErr) {
+        console.warn("[Thread & Stitch Media] Uploaded to Cloudinary, but Firestore index write failed/timed out:", fsErr);
+      }
       invalidateCmsCache();
       return { ...asset, usedIn: [] };
     }
@@ -1608,7 +1624,15 @@ export async function uploadMediaFile(file, { alt = "" } = {}) {
     createdAt: nowIso
   });
 
-  await setDoc(doc(db, "media", id), asset);
+  try {
+    await withTimeout(
+      setDoc(doc(db, "media", id), asset),
+      5000,
+      "Firestore media metadata save timed out"
+    );
+  } catch (fsErr) {
+    console.warn("[Thread & Stitch Media] Compressed image ready, but Firestore index write failed/timed out:", fsErr);
+  }
   invalidateCmsCache();
   return { ...asset, usedIn: [] };
 }
@@ -1667,7 +1691,15 @@ export async function registerExternalMediaUrl({ url, alt = "", filename } = {})
     createdAt: nowIso
   });
 
-  await setDoc(doc(db, "media", id), asset);
+  try {
+    await withTimeout(
+      setDoc(doc(db, "media", id), asset),
+      5000,
+      "Firestore media metadata save timed out"
+    );
+  } catch (fsErr) {
+    console.warn("[Thread & Stitch Media] Compressed image ready, but Firestore index write failed/timed out:", fsErr);
+  }
   invalidateCmsCache();
   return { ...asset, usedIn: [] };
 }
