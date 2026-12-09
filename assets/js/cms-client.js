@@ -223,20 +223,31 @@ async function fetchFirestoreCmsSnapshot() {
   const [db, sdk] = await Promise.all([getFirestoreDb(), loadFirebaseFirestoreSdk()]);
   const { collection, doc, getDoc, getDocs } = sdk;
 
+  const emptyDocSnap = { exists: () => false, data: () => ({}) };
   const docRefs = SECTION_DOCS.map((id) => doc(db, "cms", id));
-  const [siteSnap, homeSnap, catalogSnap, contentSnap, pagesSnap, mediaQuerySnap] =
-    await Promise.all([
-      ...docRefs.map((ref) => getDoc(ref)),
-      getDocs(collection(db, "media"))
-    ]);
+  const [
+    siteSnap,
+    homeSnap,
+    catalogSnap,
+    contentSnap,
+    pagesSnap,
+    mediaIndexSnap,
+    mediaQuerySnap
+  ] = await Promise.all([
+    ...docRefs.map((ref) => getDoc(ref).catch(() => emptyDocSnap)),
+    getDoc(doc(db, "cms", "media_index")).catch(() => emptyDocSnap),
+    getDocs(collection(db, "media")).catch(() => null)
+  ]);
 
+  const hasMediaQuery = Boolean(mediaQuerySnap && !mediaQuerySnap.empty);
   const anySectionExists =
     siteSnap.exists() ||
     homeSnap.exists() ||
     catalogSnap.exists() ||
     contentSnap.exists() ||
     pagesSnap.exists() ||
-    !mediaQuerySnap.empty;
+    mediaIndexSnap.exists() ||
+    hasMediaQuery;
 
   if (!anySectionExists) {
     return { seeded: false, snapshot: null };
@@ -250,7 +261,7 @@ async function fetchFirestoreCmsSnapshot() {
     pagesSnap.exists();
 
   let fallback = {};
-  if (!allSectionsExist) {
+  if (!allSectionsExist || !hasMediaQuery) {
     try {
       fallback = await fetchStaticCmsJson();
     } catch {
@@ -263,14 +274,28 @@ async function fetchFirestoreCmsSnapshot() {
   const catalogData = catalogSnap.exists() ? catalogSnap.data() || {} : {};
   const contentData = contentSnap.exists() ? contentSnap.data() || {} : {};
   const pagesData = pagesSnap.exists() ? pagesSnap.data() || {} : {};
+  const mediaIndexData = mediaIndexSnap.exists() ? mediaIndexSnap.data() || {} : {};
 
-  const mediaLibrary = [];
-  mediaQuerySnap.forEach((docSnap) => {
-    const item = docSnap.data();
-    if (item && item.url) {
-      mediaLibrary.push({ id: docSnap.id, ...item });
+  const mediaByUrl = new Map();
+  if (Array.isArray(fallback.mediaLibrary)) {
+    for (const item of fallback.mediaLibrary) {
+      if (item && item.url) mediaByUrl.set(item.url, item);
     }
-  });
+  }
+  if (Array.isArray(mediaIndexData.items)) {
+    for (const item of mediaIndexData.items) {
+      if (item && item.url) mediaByUrl.set(item.url, item);
+    }
+  }
+  if (mediaQuerySnap) {
+    mediaQuerySnap.forEach((docSnap) => {
+      const item = docSnap.data();
+      if (item && item.url) {
+        mediaByUrl.set(item.url, { id: docSnap.id, ...item });
+      }
+    });
+  }
+  const mediaLibrary = Array.from(mediaByUrl.values());
   mediaLibrary.sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
 
   const timestamps = [
@@ -1553,15 +1578,16 @@ export async function uploadMediaFile(file, { alt = "" } = {}) {
         createdAt: nowIso
       });
 
-      try {
-        await withTimeout(
-          setDoc(doc(db, "media", id), asset),
-          5000,
-          "Firestore media metadata save timed out"
-        );
-      } catch (fsErr) {
-        console.warn("[Thread & Stitch Media] Uploaded to Cloudinary, but Firestore index write failed/timed out:", fsErr);
+      // Non-blocking background index writes (to both cms/media_index and media/{id})
+      // so Cloudinary upload returns immediately without waiting on optional index rules.
+      if (typeof fsSdk.arrayUnion === "function") {
+        setDoc(
+          doc(db, "cms", "media_index"),
+          { items: fsSdk.arrayUnion(asset), updatedAt: nowIso },
+          { merge: true }
+        ).catch(() => {});
       }
+      setDoc(doc(db, "media", id), asset).catch(() => {});
       invalidateCmsCache();
       return { ...asset, usedIn: [] };
     }
@@ -1602,15 +1628,16 @@ export async function uploadMediaFile(file, { alt = "" } = {}) {
         createdAt: nowIso
       });
 
-      try {
-        await withTimeout(
-          setDoc(doc(db, "media", id), asset),
-          5000,
-          "Firestore media metadata save timed out"
-        );
-      } catch (fsErr) {
-        console.warn("[Thread & Stitch Media] Uploaded to Cloudinary, but Firestore index write failed/timed out:", fsErr);
+      // Non-blocking background index writes (to both cms/media_index and media/{id})
+      // so Cloudinary upload returns immediately without waiting on optional index rules.
+      if (typeof fsSdk.arrayUnion === "function") {
+        setDoc(
+          doc(db, "cms", "media_index"),
+          { items: fsSdk.arrayUnion(asset), updatedAt: nowIso },
+          { merge: true }
+        ).catch(() => {});
       }
+      setDoc(doc(db, "media", id), asset).catch(() => {});
       invalidateCmsCache();
       return { ...asset, usedIn: [] };
     }

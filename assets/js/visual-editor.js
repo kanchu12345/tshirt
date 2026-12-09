@@ -390,30 +390,97 @@ export async function initVisualEditor(cms) {
     backdrop.querySelector("#ts-ve-delete")?.addEventListener("click", () => applyValue(""));
 
     if (type === "image") {
-      backdrop.querySelector("#ts-ve-upload-btn")?.addEventListener("click", async () => {
+      let pendingUploadPromise = null;
+      let uploadedFileRef = null;
+      let uploadedAssetUrl = "";
+
+      const setPreviewSrc = (previewUrl) => {
+        const prev = backdrop.querySelector("#ts-ve-img-preview");
+        if (!prev) return;
+        if (prev.tagName === "IMG") {
+          prev.src = previewUrl;
+        } else {
+          const img = document.createElement("img");
+          img.className = "ts-ve-preview";
+          img.id = "ts-ve-img-preview";
+          img.src = previewUrl;
+          prev.replaceWith(img);
+        }
+      };
+
+      const ensureSelectedFileUploaded = async () => {
         const file = backdrop.querySelector("#ts-ve-file")?.files?.[0];
-        if (!file) {
-          showToast("Choose an image file first.", "error");
-          return;
+        if (!file) return null;
+        if (uploadedFileRef === file && uploadedAssetUrl) {
+          return uploadedAssetUrl;
         }
-        const btn = backdrop.querySelector("#ts-ve-upload-btn");
-        btn.disabled = true;
-        btn.textContent = "Uploading...";
-        try {
-          const asset = await uploadMediaFile(file);
-          const urlInput = backdrop.querySelector("#ts-ve-url");
-          if (urlInput) urlInput.value = asset.url;
-          await applyValue(asset.url);
-        } catch (err) {
+        if (pendingUploadPromise && uploadedFileRef === file) {
+          return pendingUploadPromise;
+        }
+        uploadedFileRef = file;
+        const uploadBtn = backdrop.querySelector("#ts-ve-upload-btn");
+        const applyBtn = backdrop.querySelector("#ts-ve-apply");
+        if (uploadBtn) {
+          uploadBtn.disabled = true;
+          uploadBtn.textContent = "Uploading...";
+        }
+        if (applyBtn) {
+          applyBtn.disabled = true;
+          applyBtn.textContent = "Uploading...";
+        }
+        pendingUploadPromise = uploadMediaFile(file)
+          .then((asset) => {
+            uploadedAssetUrl = asset.url;
+            const urlInput = backdrop.querySelector("#ts-ve-url");
+            if (urlInput) urlInput.value = asset.url;
+            setPreviewSrc(resolveAssetUrl(asset.url));
+            return asset.url;
+          })
+          .finally(() => {
+            if (uploadBtn) {
+              uploadBtn.disabled = false;
+              uploadBtn.textContent = "Upload & Save";
+            }
+            if (applyBtn) {
+              applyBtn.disabled = false;
+              applyBtn.textContent = "Apply & Save";
+            }
+          });
+        return pendingUploadPromise;
+      };
+
+      // Instant local preview + background Cloudinary upload as soon as user chooses a file
+      backdrop.querySelector("#ts-ve-file")?.addEventListener("change", (e) => {
+        const file = e.target?.files?.[0];
+        if (!file) return;
+        uploadedFileRef = null;
+        uploadedAssetUrl = "";
+        const localBlobUrl = URL.createObjectURL(file);
+        setPreviewSrc(localBlobUrl);
+        ensureSelectedFileUploaded().catch((err) => {
           showToast(err?.message || "Upload failed.", "error");
-          btn.disabled = false;
-          btn.textContent = "Upload & Save";
+        });
+      });
+
+      const handleImageSaveClick = async () => {
+        try {
+          const file = backdrop.querySelector("#ts-ve-file")?.files?.[0];
+          if (file) {
+            const cloudUrl = await ensureSelectedFileUploaded();
+            if (cloudUrl) {
+              await applyValue(cloudUrl);
+              return;
+            }
+          }
+          const nextUrl = backdrop.querySelector("#ts-ve-url")?.value?.trim() || "";
+          await applyValue(nextUrl);
+        } catch (err) {
+          showToast(err?.message || "Image upload failed.", "error");
         }
-      });
-      backdrop.querySelector("#ts-ve-apply")?.addEventListener("click", () => {
-        const nextUrl = backdrop.querySelector("#ts-ve-url")?.value?.trim() || "";
-        applyValue(nextUrl);
-      });
+      };
+
+      backdrop.querySelector("#ts-ve-upload-btn")?.addEventListener("click", handleImageSaveClick);
+      backdrop.querySelector("#ts-ve-apply")?.addEventListener("click", handleImageSaveClick);
     } else {
       backdrop.querySelector("#ts-ve-apply")?.addEventListener("click", () => {
         const nextText = backdrop.querySelector("#ts-ve-textarea")?.value?.trim() || "";
