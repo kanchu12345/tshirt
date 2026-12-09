@@ -37,14 +37,37 @@ export async function renderAdminNavigation(container, ctx) {
       const i = Number(card.getAttribute("data-mcat-idx"));
       const cat = nav.mainCategories[i];
       if (!cat) return;
-      cat.label = card.querySelector("[data-f='label']")?.value?.trim() || "";
-      cat.slug = card.querySelector("[data-f='slug']")?.value?.trim() || slugify(cat.label);
-      cat.href = card.querySelector("[data-f='href']")?.value?.trim() || `/shop/${cat.slug}`;
-      cat.subcategories = Array.from(card.querySelectorAll("[data-sub-idx]")).map((subRow) => ({
-        label: subRow.querySelector("[data-sf='label']")?.value?.trim() || "",
-        slug: subRow.querySelector("[data-sf='slug']")?.value?.trim() || "",
-        href: subRow.querySelector("[data-sf='href']")?.value?.trim() || ""
-      }));
+      const nextLabel = card.querySelector("[data-f='label']")?.value?.trim() || "";
+      const rawSlug = card.querySelector("[data-f='slug']")?.value?.trim() || "";
+      const rawHref = card.querySelector("[data-f='href']")?.value?.trim() || "";
+      const computedSlug =
+        !rawSlug || (rawSlug === "new-category" && nextLabel && slugify(nextLabel) !== "new-category")
+          ? slugify(nextLabel || "category")
+          : slugify(rawSlug);
+
+      cat.label = nextLabel;
+      cat.slug = computedSlug;
+      cat.href =
+        !rawHref || rawHref === "/shop/new-category" ? `/shop/${computedSlug}` : rawHref;
+
+      cat.subcategories = Array.from(card.querySelectorAll("[data-sub-idx]")).map((subRow) => {
+        const sLabel = subRow.querySelector("[data-sf='label']")?.value?.trim() || "";
+        const sRawSlug = subRow.querySelector("[data-sf='slug']")?.value?.trim() || "";
+        const sRawHref = subRow.querySelector("[data-sf='href']")?.value?.trim() || "";
+        const sSlug =
+          !sRawSlug || (sRawSlug === "subcategory" && sLabel && slugify(sLabel) !== "subcategory")
+            ? slugify(sLabel || "style")
+            : slugify(sRawSlug);
+        const sHref =
+          !sRawHref || sRawHref.endsWith("?style=subcategory")
+            ? `/shop/${computedSlug}?style=${sSlug}`
+            : sRawHref;
+        return {
+          label: sLabel,
+          slug: sSlug,
+          href: sHref
+        };
+      });
     });
 
     container.querySelectorAll("[data-fcol-idx]").forEach((card) => {
@@ -193,6 +216,43 @@ export async function renderAdminNavigation(container, ctx) {
       syncFromDom();
       try {
         await ctx.saveSection("navigation", nav, "Navigation & Footer saved!");
+
+        // Auto-create / sync matching catalog categories so every menu & dropdown link has a live page
+        const existingCats = structuredClone(ctx.cms?.categories || []);
+        let catalogChanged = false;
+        nav.mainCategories.forEach((mcat, idx) => {
+          if (!mcat.slug || !mcat.label) return;
+          const subLabels = (mcat.subcategories || []).map((s) => s.label).filter(Boolean);
+          const found = existingCats.find((c) => c.slug === mcat.slug);
+          if (!found) {
+            existingCats.push({
+              id: mcat.id || makeId("cat"),
+              slug: mcat.slug,
+              name: mcat.label,
+              description: `Browse ${mcat.label} custom apparel and promotional products.`,
+              imageUrl: "/images/tshirt-lk/cat-tshirts.jpg",
+              imageAlt: mcat.label,
+              subcategories: subLabels,
+              displayOrder: existingCats.length + idx + 1,
+              isVisible: true
+            });
+            catalogChanged = true;
+          } else if (subLabels.length > 0) {
+            const mergedSubs = Array.from(new Set([...(found.subcategories || []), ...subLabels]));
+            if (mergedSubs.length !== (found.subcategories || []).length) {
+              found.subcategories = mergedSubs;
+              catalogChanged = true;
+            }
+          }
+        });
+        if (catalogChanged) {
+          await ctx.saveSection(
+            "catalog",
+            { categories: existingCats, products: ctx.cms?.products || [] },
+            "Navigation & category pages synced!"
+          );
+        }
+        render();
       } catch (err) {
         ctx.showToast(err?.message || "Save failed.", "error");
       }

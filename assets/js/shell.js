@@ -523,7 +523,13 @@ function updateHeaderCartBadge(cms) {
  * Bootstraps the shared storefront shell from CMS and notifies optional SEO hook.
  */
 export async function initStorefrontShell({ activePage = "home", seoContext = {} } = {}) {
-  const cms = await getCmsSnapshot();
+  let isVisualEdit = false;
+  try {
+    isVisualEdit = new URLSearchParams(window.location.search).get("edit") === "1";
+  } catch {
+    isVisualEdit = false;
+  }
+  const cms = await getCmsSnapshot({ forceRefresh: isVisualEdit });
   const s = cms.siteSettings || {};
 
   // Apply dynamic favicon from CMS

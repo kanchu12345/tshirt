@@ -2,14 +2,35 @@
  * Thread & Stitch — Visual Live Editor (?edit=1)
  *
  * Lets signed-in admins click any tagged text or image directly on the live
- * storefront to edit, upload (Cloudinary), or delete it, then publish straight
- * to Firebase Firestore.
+ * storefront to edit, upload (Cloudinary), or delete it, and immediately
+ * auto-publishes straight to Firebase Firestore.
  */
 
 import { saveCmsSection, uploadMediaFile } from "./cms-client.js";
-import { getFirebaseAuth, isAdminEmailAllowed } from "./firebase-config.js";
+import { FIREBASE_CONFIG, getFirebaseAuth, isAdminEmailAllowed } from "./firebase-config.js";
 import { resolveAssetUrl, resolveRouteHref } from "./path-utils.js";
 import { escapeHtml, showToast } from "./store.js";
+
+const FIRESTORE_RULES_SNIPPET = `rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null;
+    }
+    match /cms/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /media/{assetId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /inquiries/{inquiryId} {
+      allow create: if true;
+      allow read, update, delete: if isAdmin();
+    }
+  }
+}`;
 
 function getByPath(obj, path) {
   return path.split(".").reduce((acc, key) => (acc == null ? undefined : acc[key]), obj);
@@ -26,6 +47,74 @@ function setByPath(obj, path, value) {
     cur = cur[k];
   }
   cur[keys[keys.length - 1]] = value;
+}
+
+function inferSectionFromPath(path, explicitSection) {
+  if (explicitSection) return explicitSection;
+  const rootKey = String(path || "").split(".")[0];
+  if (rootKey === "siteSettings" || rootKey === "navigation") return "site";
+  if (rootKey === "categories" || rootKey === "products") return "catalog";
+  if (rootKey === "clientLogos" || rootKey === "testimonials" || rootKey === "faqs") return "content";
+  if (rootKey === "pages") return "pages";
+  return "home";
+}
+
+function formatHighlightHeadingHtml(text) {
+  const clean = String(text || "").trim();
+  if (!clean) return "";
+  const parts = clean.split(/\s+/);
+  if (parts.length <= 1) {
+    return `<span class="ts-need-highlight">${escapeHtml(clean)}</span>`;
+  }
+  const last = parts.pop();
+  return `${escapeHtml(parts.join(" "))} <span class="ts-need-highlight">${escapeHtml(last)}</span>`;
+}
+
+function showRulesHelpModal() {
+  if (document.getElementById("ts-ve-rules-modal")) return;
+  const projectId = FIREBASE_CONFIG?.projectId || "tshits-d968d";
+  const rulesConsoleUrl = `https://console.firebase.google.com/project/${encodeURIComponent(projectId)}/firestore/databases/default/security`;
+
+  const backdrop = document.createElement("div");
+  backdrop.className = "ts-ve-modal-backdrop";
+  backdrop.id = "ts-ve-rules-modal";
+  backdrop.innerHTML = `
+    <div class="ts-ve-modal" style="width:min(100%, 560px);" role="dialog" aria-modal="true">
+      <div class="ts-ve-modal__head" style="background:#991B1B;">
+        <span>Action Needed: Enable Firestore Security Rules</span>
+        <button type="button" class="ts-ve-btn ts-ve-btn--ghost" data-ve-rules-close style="padding:4px 9px;">✕</button>
+      </div>
+      <div class="ts-ve-modal__body">
+        <p style="margin:0;font-size:0.88rem;line-height:1.5;color:#111;">
+          Firebase blocked saving because your <strong>Firestore Security Rules</strong> are still locked in default mode.
+          Copy the rules below, paste them in Firebase Console &rarr; <strong>Firestore &rarr; Security</strong>, and click <strong>Publish</strong>:
+        </p>
+        <textarea readonly id="ts-ve-rules-code" class="ts-textarea font-mono" style="min-height:175px;font-size:0.76rem;background:#F8FAFC;">${escapeHtml(FIRESTORE_RULES_SNIPPET)}</textarea>
+      </div>
+      <div class="ts-ve-modal__foot">
+        <button type="button" class="ts-ve-btn ts-ve-btn--save" id="ts-ve-copy-rules">1. Copy Rules</button>
+        <div style="display:flex;gap:8px;">
+          <a href="${escapeHtml(rulesConsoleUrl)}" target="_blank" rel="noopener noreferrer" class="ts-ve-btn" style="background:#1D4ED8;color:#fff;">2. Open Firebase Security Tab ↗</a>
+          <button type="button" class="ts-ve-btn ts-ve-btn--ghost" style="color:#111;background:#e5e5e5;" data-ve-rules-close>Close</button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  backdrop.addEventListener("click", (e) => {
+    if (e.target === backdrop || e.target.closest("[data-ve-rules-close]")) backdrop.remove();
+  });
+  backdrop.querySelector("#ts-ve-copy-rules")?.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(FIRESTORE_RULES_SNIPPET);
+      showToast("Firestore rules copied! Paste in Firebase Console & click Publish.", "success", 4500);
+    } catch {
+      backdrop.querySelector("#ts-ve-rules-code")?.select();
+      document.execCommand("copy");
+      showToast("Firestore rules copied!", "success", 3500);
+    }
+  });
+  document.body.appendChild(backdrop);
 }
 
 function injectEditorStyles() {
@@ -138,49 +227,85 @@ export async function initVisualEditor(cms) {
   const saveBtn = bar.querySelector("#ts-ve-save");
   const updateSaveLabel = () => {
     const count = dirtySections.size;
-    saveBtn.textContent = count > 0 ? `Save & Publish (${count})` : "Save & Publish";
+    saveBtn.textContent = count > 0 ? `Save & Publish (${count})` : "Saved ✓";
   };
+  saveBtn.textContent = "Save & Publish";
 
-  bar.querySelector("#ts-ve-exit")?.addEventListener("click", () => {
+  async function persistSectionPayload(sec) {
+    if (sec === "home") {
+      await saveCmsSection("home", {
+        heroSlides: draft.heroSlides,
+        mobilePromoCards: draft.mobilePromoCards,
+        homeSections: draft.homeSections
+      });
+    } else if (sec === "site") {
+      await saveCmsSection("site", {
+        siteSettings: draft.siteSettings,
+        navigation: draft.navigation
+      });
+    } else if (sec === "catalog") {
+      await saveCmsSection("catalog", {
+        categories: draft.categories,
+        products: draft.products
+      });
+    } else if (sec === "content") {
+      await saveCmsSection("content", {
+        clientLogos: draft.clientLogos,
+        testimonials: draft.testimonials,
+        faqs: draft.faqs
+      });
+    } else if (sec === "pages") {
+      await saveCmsSection("pages", {
+        pages: draft.pages
+      });
+    }
+  }
+
+  async function publishDirtySections(fallbackSection = "home") {
+    saveBtn.disabled = true;
+    saveBtn.textContent = "Saving...";
+    try {
+      const sectionsToSave = dirtySections.size > 0 ? Array.from(dirtySections) : [fallbackSection];
+      for (const sec of sectionsToSave) {
+        await persistSectionPayload(sec);
+        dirtySections.delete(sec);
+      }
+      updateSaveLabel();
+      showToast("Saved & published to live website!", "success", 3500);
+      return true;
+    } catch (err) {
+      const msg = String(err?.message || "");
+      if (err?.code === "permission-denied" || msg.toLowerCase().includes("permission")) {
+        showRulesHelpModal();
+      }
+      showToast(msg || "Failed to save changes to Firestore.", "error", 6500);
+      return false;
+    } finally {
+      saveBtn.disabled = false;
+      if (dirtySections.size > 0) {
+        updateSaveLabel();
+      }
+    }
+  }
+
+  bar.querySelector("#ts-ve-exit")?.addEventListener("click", async () => {
+    if (dirtySections.size > 0) {
+      const ok = await publishDirtySections();
+      if (!ok) return;
+    }
     const url = new URL(window.location.href);
     url.searchParams.delete("edit");
     window.location.href = url.toString();
   });
 
-  saveBtn?.addEventListener("click", async () => {
-    saveBtn.disabled = true;
-    saveBtn.textContent = "Saving...";
-    try {
-      const sectionsToSave = dirtySections.size > 0 ? Array.from(dirtySections) : ["home"];
-      for (const sec of sectionsToSave) {
-        if (sec === "home") {
-          await saveCmsSection("home", {
-            heroSlides: draft.heroSlides,
-            mobilePromoCards: draft.mobilePromoCards,
-            homeSections: draft.homeSections
-          });
-        } else if (sec === "site") {
-          await saveCmsSection("site", {
-            siteSettings: draft.siteSettings,
-            navigation: draft.navigation
-          });
-        }
-      }
-      dirtySections.clear();
-      updateSaveLabel();
-      showToast("Saved & published to live website!", "success", 4000);
-    } catch (err) {
-      showToast(err?.message || "Failed to save changes.", "error", 6000);
-    } finally {
-      saveBtn.disabled = false;
-      updateSaveLabel();
-    }
+  saveBtn?.addEventListener("click", () => {
+    publishDirtySections("home");
   });
 
   function openEditModal(el) {
     const path = el.getAttribute("data-cms-path");
     const type = el.getAttribute("data-cms-type") || "text";
-    const section = el.getAttribute("data-cms-section") || "home";
+    const section = inferSectionFromPath(path, el.getAttribute("data-cms-section"));
     const label = el.getAttribute("data-cms-label") || path;
     if (!path) return;
 
@@ -201,7 +326,7 @@ export async function initVisualEditor(cms) {
               <label style="display:block;font-size:0.82rem;font-weight:700;margin-bottom:6px;">Upload New Image</label>
               <div style="display:flex;gap:8px;align-items:center;">
                 <input type="file" id="ts-ve-file" accept="image/*" style="flex:1;font-size:0.82rem;" />
-                <button type="button" class="ts-ve-btn ts-ve-btn--save" id="ts-ve-upload-btn">Upload</button>
+                <button type="button" class="ts-ve-btn ts-ve-btn--save" id="ts-ve-upload-btn">Upload &amp; Save</button>
               </div>
             </div>
             <div>
@@ -213,7 +338,7 @@ export async function initVisualEditor(cms) {
             <button type="button" class="ts-ve-btn ts-ve-btn--danger" id="ts-ve-delete">Delete Image</button>
             <div style="display:flex;gap:8px;">
               <button type="button" class="ts-ve-btn ts-ve-btn--ghost" style="color:#111;background:#e5e5e5;" data-ve-close>Cancel</button>
-              <button type="button" class="ts-ve-btn ts-ve-btn--save" id="ts-ve-apply">Apply</button>
+              <button type="button" class="ts-ve-btn ts-ve-btn--save" id="ts-ve-apply">Apply &amp; Save</button>
             </div>
           </div>
         </div>
@@ -232,7 +357,7 @@ export async function initVisualEditor(cms) {
             <button type="button" class="ts-ve-btn ts-ve-btn--danger" id="ts-ve-delete">Delete Text</button>
             <div style="display:flex;gap:8px;">
               <button type="button" class="ts-ve-btn ts-ve-btn--ghost" style="color:#111;background:#e5e5e5;" data-ve-close>Cancel</button>
-              <button type="button" class="ts-ve-btn ts-ve-btn--save" id="ts-ve-apply">Apply</button>
+              <button type="button" class="ts-ve-btn ts-ve-btn--save" id="ts-ve-apply">Apply &amp; Save</button>
             </div>
           </div>
         </div>
@@ -244,7 +369,7 @@ export async function initVisualEditor(cms) {
       if (e.target === backdrop || e.target.closest("[data-ve-close]")) closeModal();
     });
 
-    const applyValue = (nextVal) => {
+    const applyValue = async (nextVal) => {
       setByPath(draft, path, nextVal);
       dirtySections.add(section);
       updateSaveLabel();
@@ -253,11 +378,13 @@ export async function initVisualEditor(cms) {
           el.src = nextVal ? resolveAssetUrl(nextVal) : "";
           el.style.opacity = nextVal ? "1" : "0.15";
         }
+      } else if (el.classList.contains("ts-need-heading")) {
+        el.innerHTML = formatHighlightHeadingHtml(nextVal);
       } else {
         el.textContent = nextVal;
       }
       closeModal();
-      showToast("Updated! Click 'Save & Publish' in the top bar to make it live.", "info", 3500);
+      await publishDirtySections(section);
     };
 
     backdrop.querySelector("#ts-ve-delete")?.addEventListener("click", () => applyValue(""));
@@ -276,11 +403,11 @@ export async function initVisualEditor(cms) {
           const asset = await uploadMediaFile(file);
           const urlInput = backdrop.querySelector("#ts-ve-url");
           if (urlInput) urlInput.value = asset.url;
-          applyValue(asset.url);
+          await applyValue(asset.url);
         } catch (err) {
           showToast(err?.message || "Upload failed.", "error");
           btn.disabled = false;
-          btn.textContent = "Upload";
+          btn.textContent = "Upload & Save";
         }
       });
       backdrop.querySelector("#ts-ve-apply")?.addEventListener("click", () => {

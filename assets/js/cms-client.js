@@ -30,9 +30,9 @@ import {
 } from "./format.js";
 import { resolvePath } from "./path-utils.js";
 
-const CACHE_STORAGE_KEY = "ts_cms_snapshot_cache_v1";
-const CACHE_TTL_MS = 5 * 60 * 1000;
-const FIRESTORE_READ_TIMEOUT_MS = 4000;
+const CACHE_STORAGE_KEY = "ts_cms_snapshot_cache_v2";
+const CACHE_TTL_MS = 20 * 1000; // 20s short cache ONLY for verified Firestore data
+const FIRESTORE_READ_TIMEOUT_MS = 4500;
 const MAX_UPLOAD_INPUT_BYTES = 10 * 1024 * 1024; // 10 MB pre-compression cap
 const MAX_STORAGE_BYTES = 5 * 1024 * 1024; // 5 MB Firebase Storage / PHP cap
 const MAX_SPARK_DATA_URL_BYTES = 250 * 1024; // 250 KB Firestore doc-safe cap
@@ -107,9 +107,11 @@ export function invalidateCmsCache() {
   }
 }
 
-function readLocalCache() {
+function readLocalCache({ requireFirestore = false } = {}) {
   if (_memoryCache && Date.now() - _memoryCacheAt < CACHE_TTL_MS) {
-    return _memoryCache;
+    if (!requireFirestore || _backendStatus.source === "firestore") {
+      return _memoryCache;
+    }
   }
   try {
     if (typeof localStorage === "undefined") return null;
@@ -117,6 +119,7 @@ function readLocalCache() {
     if (!raw) return null;
     const parsed = JSON.parse(raw);
     if (!parsed || !parsed.snapshot || !parsed.savedAt) return null;
+    if (requireFirestore && parsed.source !== "firestore") return null;
     if (Date.now() - parsed.savedAt > CACHE_TTL_MS) return null;
     _memoryCache = parsed.snapshot;
     _memoryCacheAt = parsed.savedAt;
@@ -126,15 +129,20 @@ function readLocalCache() {
   }
 }
 
-function writeLocalCache(snapshot) {
+function writeLocalCache(snapshot, source = "static_json") {
   const now = Date.now();
   _memoryCache = snapshot;
   _memoryCacheAt = now;
   try {
     if (typeof localStorage !== "undefined") {
+      // Never cache static_json fallback over Firebase mode so live Firestore updates show immediately
+      if (getEffectiveBackendMode() === "firebase" && source !== "firestore") {
+        localStorage.removeItem(CACHE_STORAGE_KEY);
+        return;
+      }
       localStorage.setItem(
         CACHE_STORAGE_KEY,
-        JSON.stringify({ savedAt: now, snapshot })
+        JSON.stringify({ savedAt: now, source, snapshot })
       );
     }
   } catch {
@@ -222,15 +230,39 @@ async function fetchFirestoreCmsSnapshot() {
       getDocs(collection(db, "media"))
     ]);
 
-  if (!siteSnap.exists()) {
+  const anySectionExists =
+    siteSnap.exists() ||
+    homeSnap.exists() ||
+    catalogSnap.exists() ||
+    contentSnap.exists() ||
+    pagesSnap.exists() ||
+    !mediaQuerySnap.empty;
+
+  if (!anySectionExists) {
     return { seeded: false, snapshot: null };
   }
 
-  const siteData = siteSnap.data() || {};
-  const homeData = homeSnap.exists() ? homeSnap.data() : {};
-  const catalogData = catalogSnap.exists() ? catalogSnap.data() : {};
-  const contentData = contentSnap.exists() ? contentSnap.data() : {};
-  const pagesData = pagesSnap.exists() ? pagesSnap.data() : {};
+  const allSectionsExist =
+    siteSnap.exists() &&
+    homeSnap.exists() &&
+    catalogSnap.exists() &&
+    contentSnap.exists() &&
+    pagesSnap.exists();
+
+  let fallback = {};
+  if (!allSectionsExist) {
+    try {
+      fallback = await fetchStaticCmsJson();
+    } catch {
+      fallback = {};
+    }
+  }
+
+  const siteData = siteSnap.exists() ? siteSnap.data() || {} : {};
+  const homeData = homeSnap.exists() ? homeSnap.data() || {} : {};
+  const catalogData = catalogSnap.exists() ? catalogSnap.data() || {} : {};
+  const contentData = contentSnap.exists() ? contentSnap.data() || {} : {};
+  const pagesData = pagesSnap.exists() ? pagesSnap.data() || {} : {};
 
   const mediaLibrary = [];
   mediaQuerySnap.forEach((docSnap) => {
@@ -250,50 +282,41 @@ async function fetchFirestoreCmsSnapshot() {
   ]
     .filter(Boolean)
     .sort();
-  const latestUpdatedAt = timestamps[timestamps.length - 1] || new Date().toISOString();
+  const latestUpdatedAt = timestamps[timestamps.length - 1] || fallback.updatedAt || new Date().toISOString();
 
   const assembled = normalizeSnapshot({
-    schemaVersion: siteData.schemaVersion || "1.0.0",
+    schemaVersion: siteData.schemaVersion || fallback.schemaVersion || "1.0.0",
     updatedAt: latestUpdatedAt,
-    siteSettings: siteData.siteSettings,
-    navigation: siteData.navigation,
-    heroSlides: homeData.heroSlides,
-    mobilePromoCards: homeData.mobilePromoCards,
-    homeSections: homeData.homeSections,
-    categories: catalogData.categories,
-    products: catalogData.products,
-    clientLogos: contentData.clientLogos,
-    testimonials: contentData.testimonials,
-    faqs: contentData.faqs,
-    pages: pagesData.pages,
-    mediaLibrary
+    siteSettings: siteSnap.exists() && siteData.siteSettings ? siteData.siteSettings : fallback.siteSettings,
+    navigation: siteSnap.exists() && siteData.navigation ? siteData.navigation : fallback.navigation,
+    heroSlides: homeSnap.exists() && Array.isArray(homeData.heroSlides) ? homeData.heroSlides : fallback.heroSlides,
+    mobilePromoCards:
+      homeSnap.exists() && Array.isArray(homeData.mobilePromoCards)
+        ? homeData.mobilePromoCards
+        : fallback.mobilePromoCards,
+    homeSections:
+      homeSnap.exists() && homeData.homeSections ? homeData.homeSections : fallback.homeSections,
+    categories:
+      catalogSnap.exists() && Array.isArray(catalogData.categories)
+        ? catalogData.categories
+        : fallback.categories,
+    products:
+      catalogSnap.exists() && Array.isArray(catalogData.products)
+        ? catalogData.products
+        : fallback.products,
+    clientLogos:
+      contentSnap.exists() && Array.isArray(contentData.clientLogos)
+        ? contentData.clientLogos
+        : fallback.clientLogos,
+    testimonials:
+      contentSnap.exists() && Array.isArray(contentData.testimonials)
+        ? contentData.testimonials
+        : fallback.testimonials,
+    faqs:
+      contentSnap.exists() && Array.isArray(contentData.faqs) ? contentData.faqs : fallback.faqs,
+    pages: pagesSnap.exists() && pagesData.pages ? pagesData.pages : fallback.pages,
+    mediaLibrary: mediaLibrary.length > 0 ? mediaLibrary : fallback.mediaLibrary || []
   });
-
-  // Merge any missing section defaults from static cms.json if partially seeded
-  if (!assembled.pages?.about || !assembled.homeSections?.welcomeAbout) {
-    try {
-      const fallback = await fetchStaticCmsJson();
-      if (!homeSnap.exists()) {
-        assembled.heroSlides = fallback.heroSlides;
-        assembled.mobilePromoCards = fallback.mobilePromoCards;
-        assembled.homeSections = fallback.homeSections;
-      }
-      if (!catalogSnap.exists()) {
-        assembled.categories = fallback.categories;
-        assembled.products = fallback.products;
-      }
-      if (!contentSnap.exists()) {
-        assembled.clientLogos = fallback.clientLogos;
-        assembled.testimonials = fallback.testimonials;
-        assembled.faqs = fallback.faqs;
-      }
-      if (!pagesSnap.exists()) {
-        assembled.pages = fallback.pages;
-      }
-    } catch {
-      // Keep what Firestore returned
-    }
-  }
 
   return { seeded: true, snapshot: assembled };
 }
@@ -311,61 +334,16 @@ function withTimeout(promise, ms, message) {
 }
 
 export async function getCmsSnapshot({ forceRefresh = false } = {}) {
+  const mode = getEffectiveBackendMode();
+
   if (!forceRefresh) {
-    const cached = readLocalCache();
+    const cached = readLocalCache({ requireFirestore: mode === "firebase" });
     if (cached) {
       return cached;
     }
   }
 
-  const mode = getEffectiveBackendMode();
-
   if (mode === "firebase") {
-    // Storefront fast-path: render immediately from local ./data/cms.json (<150ms)
-    // and warm the cache with live Firestore data in the background so users never
-    // stare at a blank "Loading..." spinner. Admin Panel passes forceRefresh: true.
-    if (!forceRefresh) {
-      try {
-        const fastStatic = await fetchStaticCmsJson();
-        updateStatus({
-          mode: "firebase",
-          firestoreSeeded: null,
-          source: "static_json",
-          label: "Instant Load (Syncing Firebase...)",
-          updatedAt: fastStatic.updatedAt,
-          notice: null
-        });
-        writeLocalCache(fastStatic);
-
-        // Background non-blocking Firestore sync
-        withTimeout(
-          fetchFirestoreCmsSnapshot(),
-          FIRESTORE_READ_TIMEOUT_MS,
-          `Firestore background sync timed out after ${FIRESTORE_READ_TIMEOUT_MS}ms`
-        )
-          .then(({ seeded, snapshot }) => {
-            if (seeded && snapshot) {
-              updateStatus({
-                mode: "firebase",
-                firestoreSeeded: true,
-                source: "firestore",
-                label: "Firebase Live",
-                updatedAt: snapshot.updatedAt,
-                notice: null
-              });
-              writeLocalCache(snapshot);
-            }
-          })
-          .catch(() => {
-            // Keep fast static snapshot silently
-          });
-
-        return fastStatic;
-      } catch {
-        // Fall through to direct Firestore read if static JSON fails
-      }
-    }
-
     try {
       const { seeded, snapshot } = await withTimeout(
         fetchFirestoreCmsSnapshot(),
@@ -381,11 +359,11 @@ export async function getCmsSnapshot({ forceRefresh = false } = {}) {
           updatedAt: snapshot.updatedAt,
           notice: null
         });
-        writeLocalCache(snapshot);
+        writeLocalCache(snapshot, "firestore");
         return snapshot;
       }
       console.info(
-        "[Thread & Stitch CMS] Firestore `cms/site` is not seeded yet; falling back to ./data/cms.json."
+        "[Thread & Stitch CMS] Firestore has no CMS docs yet; serving ./data/cms.json until first save/seed."
       );
       const fallback = await fetchStaticCmsJson();
       updateStatus({
@@ -394,9 +372,8 @@ export async function getCmsSnapshot({ forceRefresh = false } = {}) {
         source: "static_json",
         label: "Firebase Connected (Unseeded — Using data/cms.json)",
         updatedAt: fallback.updatedAt,
-        notice: "Firestore is connected but not seeded yet. Open /admin and click Seed Firestore."
+        notice: "Firestore is connected. Any save in Admin or Visual Editor will publish live to Firestore."
       });
-      writeLocalCache(fallback);
       return fallback;
     } catch (err) {
       console.warn(
@@ -412,7 +389,6 @@ export async function getCmsSnapshot({ forceRefresh = false } = {}) {
         updatedAt: fallback.updatedAt,
         notice: err?.message || "Firestore unavailable; serving static data/cms.json."
       });
-      writeLocalCache(fallback);
       return fallback;
     }
   }
@@ -535,13 +511,33 @@ export async function saveCmsSection(sectionKey, payload) {
   const [db, sdk] = await Promise.all([getFirestoreDb(), loadFirebaseFirestoreSdk()]);
   const { doc, setDoc } = sdk;
 
+  const wrapFirestoreWriteError = (err) => {
+    const code = String(err?.code || "");
+    const msg = String(err?.message || "");
+    if (
+      code.includes("permission-denied") ||
+      msg.toLowerCase().includes("missing or insufficient permissions")
+    ) {
+      const wrapped = new Error(
+        "Firestore Permission Denied: Publish firebase/firestore.rules in Firebase Console -> Firestore -> Security tab."
+      );
+      wrapped.code = "permission-denied";
+      throw wrapped;
+    }
+    throw err;
+  };
+
   if (SECTION_DOCS.includes(sectionKey)) {
     const cleanPayload = stripUndefined({ ...(payload || {}), updatedAt: nowIso });
-    await withTimeout(
-      setDoc(doc(db, "cms", sectionKey), cleanPayload, { merge: true }),
-      8000,
-      "Firestore save timed out. Please check Firebase Console -> Firestore Database is created & rules allow writes."
-    );
+    try {
+      await withTimeout(
+        setDoc(doc(db, "cms", sectionKey), cleanPayload, { merge: true }),
+        8000,
+        "Firestore save timed out. Please check Firebase Console -> Firestore Database -> Security Rules."
+      );
+    } catch (err) {
+      wrapFirestoreWriteError(err);
+    }
     invalidateCmsCache();
     return getCmsSnapshot({ forceRefresh: true });
   }
@@ -552,7 +548,15 @@ export async function saveCmsSection(sectionKey, payload) {
       [sectionKey]: payload,
       updatedAt: nowIso
     });
-    await setDoc(doc(db, "cms", docId), cleanField, { merge: true });
+    try {
+      await withTimeout(
+        setDoc(doc(db, "cms", docId), cleanField, { merge: true }),
+        8000,
+        "Firestore save timed out. Please check Firebase Console -> Firestore Database -> Security Rules."
+      );
+    } catch (err) {
+      wrapFirestoreWriteError(err);
+    }
     invalidateCmsCache();
     return getCmsSnapshot({ forceRefresh: true });
   }

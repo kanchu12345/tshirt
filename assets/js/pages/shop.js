@@ -104,7 +104,20 @@ async function initShopPage() {
   }
 
   function render() {
-    const activeCat = categories.find((c) => c.slug === state.category) || null;
+    let activeCat = categories.find((c) => c.slug === state.category) || null;
+    if (!activeCat && state.category) {
+      const navMatch = (cms.navigation?.mainCategories || []).find((m) => m.slug === state.category);
+      if (navMatch) {
+        activeCat = {
+          id: navMatch.id || navMatch.slug,
+          slug: navMatch.slug,
+          name: navMatch.label,
+          description: `Browse ${navMatch.label} custom apparel and promotional products.`,
+          imageUrl: "",
+          subcategories: (navMatch.subcategories || []).map((s) => s.label).filter(Boolean)
+        };
+      }
+    }
     const filtered = getFilteredProducts();
     const bannerImg = activeCat?.imageUrl || cms.homeSections?.midPageCtaBanner?.backgroundImageUrl || "";
     const heading = activeCat

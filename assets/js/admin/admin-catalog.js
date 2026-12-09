@@ -319,6 +319,39 @@ export async function renderAdminCatalog(container, ctx) {
 
       try {
         await saveCatalog(`Category "${nextCat.name}" saved!`);
+
+        // Also sync into top header navigation mega-menu so it appears in the navbar & dropdown automatically
+        const nav = structuredClone(ctx.cms?.navigation || {});
+        nav.mainCategories = Array.isArray(nav.mainCategories) ? nav.mainCategories : [];
+        const navSubs = (nextCat.subcategories || []).map((subLabel) => {
+          const sSlug = slugify(subLabel);
+          return {
+            label: subLabel,
+            slug: sSlug,
+            href: `/shop/${nextCat.slug}?style=${sSlug}`
+          };
+        });
+        const navIdx = nav.mainCategories.findIndex((m) => m.slug === nextCat.slug || (cat.slug && m.slug === cat.slug));
+        if (navIdx >= 0) {
+          nav.mainCategories[navIdx] = {
+            ...nav.mainCategories[navIdx],
+            label: nextCat.name,
+            slug: nextCat.slug,
+            href: `/shop/${nextCat.slug}`,
+            subcategories: navSubs.length > 0 ? navSubs : nav.mainCategories[navIdx].subcategories || []
+          };
+        } else {
+          nav.mainCategories.push({
+            id: nextCat.id,
+            label: nextCat.name,
+            slug: nextCat.slug,
+            href: `/shop/${nextCat.slug}`,
+            isVisible: true,
+            subcategories: navSubs
+          });
+        }
+        await ctx.saveSection("navigation", nav, `Category "${nextCat.name}" & Header Menu synced!`);
+
         editingCategoryId = null;
         render();
       } catch (err) {
