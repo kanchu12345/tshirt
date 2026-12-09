@@ -558,5 +558,19 @@ export async function initStorefrontShell({ activePage = "home", seoContext = {}
     }
   }
 
+  // Lazy-load Visual Live Editor when ?edit=1 is present in URL
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("edit") === "1") {
+      setTimeout(() => {
+        import("./visual-editor.js")
+          .then((mod) => mod.initVisualEditor(cms))
+          .catch((err) => console.error("[VisualEditor]", err));
+      }, 150);
+    }
+  } catch {
+    // Non-fatal
+  }
+
   return { cms };
 }

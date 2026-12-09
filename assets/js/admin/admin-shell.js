@@ -375,6 +375,7 @@ function renderShellChrome() {
 
           <div class="admin-topbar__right">
             <span id="admin-backend-status-pill" class="admin-status-pill"></span>
+            <a href="${escapeHtml(resolveRouteHref("/"))}?edit=1" class="btn btn-primary btn-sm">Visual Live Editor ✎</a>
             <button type="button" id="admin-seed-btn" class="btn btn-outline-navy btn-sm">Seed / Reset Firestore</button>
             <a href="${escapeHtml(resolveRouteHref("/"))}" target="_blank" rel="noopener noreferrer" class="btn btn-subtle btn-sm">View Site ↗</a>
           </div>

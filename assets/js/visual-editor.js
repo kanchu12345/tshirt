@@ -1,0 +1,305 @@
+/**
+ * Thread & Stitch — Visual Live Editor (?edit=1)
+ *
+ * Lets signed-in admins click any tagged text or image directly on the live
+ * storefront to edit, upload (Cloudinary), or delete it, then publish straight
+ * to Firebase Firestore.
+ */
+
+import { saveCmsSection, uploadMediaFile } from "./cms-client.js";
+import { getFirebaseAuth, isAdminEmailAllowed } from "./firebase-config.js";
+import { resolveAssetUrl, resolveRouteHref } from "./path-utils.js";
+import { escapeHtml, showToast } from "./store.js";
+
+function getByPath(obj, path) {
+  return path.split(".").reduce((acc, key) => (acc == null ? undefined : acc[key]), obj);
+}
+
+function setByPath(obj, path, value) {
+  const keys = path.split(".");
+  let cur = obj;
+  for (let i = 0; i < keys.length - 1; i++) {
+    const k = keys[i];
+    if (cur[k] == null || typeof cur[k] !== "object") {
+      cur[k] = /^\d+$/.test(keys[i + 1]) ? [] : {};
+    }
+    cur = cur[k];
+  }
+  cur[keys[keys.length - 1]] = value;
+}
+
+function injectEditorStyles() {
+  if (document.getElementById("ts-ve-styles")) return;
+  const style = document.createElement("style");
+  style.id = "ts-ve-styles";
+  style.textContent = `
+    body.ts-ve-active { padding-top: 52px !important; }
+    .ts-ve-bar {
+      position: fixed; top: 0; left: 0; right: 0; height: 52px; z-index: 9999;
+      background: #1A1A1A; color: #FFFFFF; display: flex; align-items: center;
+      justify-content: space-between; padding: 0 18px; gap: 12px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.28); font-family: var(--font-sans, sans-serif);
+    }
+    .ts-ve-bar__left { display: flex; align-items: center; gap: 10px; font-size: 0.88rem; font-weight: 700; }
+    .ts-ve-badge { background: #B3D236; color: #000; padding: 3px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 800; }
+    .ts-ve-bar__actions { display: flex; align-items: center; gap: 8px; }
+    .ts-ve-btn {
+      border: 0; border-radius: 5px; padding: 7px 14px; font-size: 0.82rem; font-weight: 700;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .ts-ve-btn--save { background: #B3D236; color: #000; }
+    .ts-ve-btn--save:disabled { opacity: 0.6; cursor: wait; }
+    .ts-ve-btn--ghost { background: rgba(255,255,255,0.12); color: #fff; }
+    .ts-ve-btn--danger { background: #DC2626; color: #fff; }
+    body.ts-ve-active [data-cms-path] {
+      cursor: pointer !important;
+      outline: 2px dashed rgba(179, 210, 54, 0.75);
+      outline-offset: 2px;
+      transition: outline-color 140ms ease, background-color 140ms ease;
+    }
+    body.ts-ve-active [data-cms-path]:hover {
+      outline: 2px solid #B3D236 !important;
+      box-shadow: 0 0 0 4px rgba(179, 210, 54, 0.22);
+    }
+    .ts-ve-modal-backdrop {
+      position: fixed; inset: 0; z-index: 10000; background: rgba(0,0,0,0.55);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .ts-ve-modal {
+      width: min(100%, 480px); background: #FFFFFF; color: #111111; border-radius: 10px;
+      box-shadow: 0 18px 48px rgba(0,0,0,0.32); overflow: hidden; font-family: var(--font-sans, sans-serif);
+    }
+    .ts-ve-modal__head {
+      background: #1A1A1A; color: #FFFFFF; padding: 14px 18px;
+      display: flex; align-items: center; justify-content: space-between; font-weight: 700;
+    }
+    .ts-ve-modal__body { padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+    .ts-ve-modal__foot {
+      padding: 12px 18px; background: #F5F5F5; display: flex; align-items: center;
+      justify-content: space-between; gap: 8px;
+    }
+    .ts-ve-preview {
+      width: 100%; max-height: 190px; object-fit: contain; background: #F4F4F4;
+      border: 1px solid #E5E5E5; border-radius: 6px; padding: 6px;
+    }
+  `;
+  document.head.appendChild(style);
+}
+
+async function waitForAuthUser() {
+  const auth = await getFirebaseAuth();
+  if (auth.currentUser) return auth.currentUser;
+  return new Promise((resolve) => {
+    const timer = setTimeout(() => resolve(null), 3500);
+    const unsub = auth.onAuthStateChanged((user) => {
+      clearTimeout(timer);
+      unsub();
+      resolve(user);
+    });
+  });
+}
+
+export async function initVisualEditor(cms) {
+  const user = await waitForAuthUser();
+  if (!user || !isAdminEmailAllowed(user.email)) {
+    showToast("Sign in to Admin Panel first to use Visual Live Editor.", "error", 5000);
+    window.location.href = resolveRouteHref("/admin/login");
+    return;
+  }
+
+  injectEditorStyles();
+  document.body.classList.add("ts-ve-active");
+
+  const draft = structuredClone(cms);
+  const dirtySections = new Set();
+
+  const bar = document.createElement("div");
+  bar.className = "ts-ve-bar";
+  bar.innerHTML = `
+    <div class="ts-ve-bar__left">
+      <span class="ts-ve-badge">VISUAL EDIT MODE</span>
+      <span>Click any text or image on the page to edit, upload, or delete</span>
+    </div>
+    <div class="ts-ve-bar__actions">
+      <button type="button" class="ts-ve-btn ts-ve-btn--save" id="ts-ve-save">Save &amp; Publish</button>
+      <a href="${escapeHtml(resolveRouteHref("/admin"))}" class="ts-ve-btn ts-ve-btn--ghost">Full Admin</a>
+      <button type="button" class="ts-ve-btn ts-ve-btn--ghost" id="ts-ve-exit">Exit</button>
+    </div>
+  `;
+  document.body.prepend(bar);
+
+  const saveBtn = bar.querySelector("#ts-ve-save");
+  const updateSaveLabel = () => {
+    const count = dirtySections.size;
+    saveBtn.textContent = count > 0 ? `Save & Publish (${count})` : "Save & Publish";
+  };
+
+  bar.querySelector("#ts-ve-exit")?.addEventListener("click", () => {
+    const url = new URL(window.location.href);
+    url.searchParams.delete("edit");
+    window.location.href = url.toString();
+  });
+
+  saveBtn?.addEventListener("click", async () => {
+    saveBtn.disabled = true;
+    saveBtn.textContent = "Saving...";
+    try {
+      const sectionsToSave = dirtySections.size > 0 ? Array.from(dirtySections) : ["home"];
+      for (const sec of sectionsToSave) {
+        if (sec === "home") {
+          await saveCmsSection("home", {
+            heroSlides: draft.heroSlides,
+            mobilePromoCards: draft.mobilePromoCards,
+            homeSections: draft.homeSections
+          });
+        } else if (sec === "site") {
+          await saveCmsSection("site", {
+            siteSettings: draft.siteSettings,
+            navigation: draft.navigation
+          });
+        }
+      }
+      dirtySections.clear();
+      updateSaveLabel();
+      showToast("Saved & published to live website!", "success", 4000);
+    } catch (err) {
+      showToast(err?.message || "Failed to save changes.", "error", 6000);
+    } finally {
+      saveBtn.disabled = false;
+      updateSaveLabel();
+    }
+  });
+
+  function openEditModal(el) {
+    const path = el.getAttribute("data-cms-path");
+    const type = el.getAttribute("data-cms-type") || "text";
+    const section = el.getAttribute("data-cms-section") || "home";
+    const label = el.getAttribute("data-cms-label") || path;
+    if (!path) return;
+
+    const currentVal = String(getByPath(draft, path) ?? "");
+    const backdrop = document.createElement("div");
+    backdrop.className = "ts-ve-modal-backdrop";
+
+    if (type === "image") {
+      backdrop.innerHTML = `
+        <div class="ts-ve-modal" role="dialog" aria-modal="true">
+          <div class="ts-ve-modal__head">
+            <span>Edit Image: ${escapeHtml(label)}</span>
+            <button type="button" class="ts-ve-btn ts-ve-btn--ghost" data-ve-close style="padding:4px 9px;">✕</button>
+          </div>
+          <div class="ts-ve-modal__body">
+            ${currentVal ? `<img class="ts-ve-preview" id="ts-ve-img-preview" src="${escapeHtml(resolveAssetUrl(currentVal))}" alt="" />` : `<div class="ts-ve-preview" id="ts-ve-img-preview" style="display:flex;align-items:center;justify-content:center;color:#777;height:120px;">No image</div>`}
+            <div>
+              <label style="display:block;font-size:0.82rem;font-weight:700;margin-bottom:6px;">Upload New Image</label>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <input type="file" id="ts-ve-file" accept="image/*" style="flex:1;font-size:0.82rem;" />
+                <button type="button" class="ts-ve-btn ts-ve-btn--save" id="ts-ve-upload-btn">Upload</button>
+              </div>
+            </div>
+            <div>
+              <label style="display:block;font-size:0.82rem;font-weight:700;margin-bottom:6px;">Or Image URL</label>
+              <input type="text" id="ts-ve-url" class="ts-input" value="${escapeHtml(currentVal)}" placeholder="https://... or /images/..." />
+            </div>
+          </div>
+          <div class="ts-ve-modal__foot">
+            <button type="button" class="ts-ve-btn ts-ve-btn--danger" id="ts-ve-delete">Delete Image</button>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="ts-ve-btn ts-ve-btn--ghost" style="color:#111;background:#e5e5e5;" data-ve-close>Cancel</button>
+              <button type="button" class="ts-ve-btn ts-ve-btn--save" id="ts-ve-apply">Apply</button>
+            </div>
+          </div>
+        </div>
+      `;
+    } else {
+      backdrop.innerHTML = `
+        <div class="ts-ve-modal" role="dialog" aria-modal="true">
+          <div class="ts-ve-modal__head">
+            <span>Edit Text: ${escapeHtml(label)}</span>
+            <button type="button" class="ts-ve-btn ts-ve-btn--ghost" data-ve-close style="padding:4px 9px;">✕</button>
+          </div>
+          <div class="ts-ve-modal__body">
+            <textarea id="ts-ve-textarea" class="ts-textarea" style="min-height:110px;">${escapeHtml(currentVal)}</textarea>
+          </div>
+          <div class="ts-ve-modal__foot">
+            <button type="button" class="ts-ve-btn ts-ve-btn--danger" id="ts-ve-delete">Delete Text</button>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="ts-ve-btn ts-ve-btn--ghost" style="color:#111;background:#e5e5e5;" data-ve-close>Cancel</button>
+              <button type="button" class="ts-ve-btn ts-ve-btn--save" id="ts-ve-apply">Apply</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    const closeModal = () => backdrop.remove();
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop || e.target.closest("[data-ve-close]")) closeModal();
+    });
+
+    const applyValue = (nextVal) => {
+      setByPath(draft, path, nextVal);
+      dirtySections.add(section);
+      updateSaveLabel();
+      if (type === "image") {
+        if (el.tagName === "IMG") {
+          el.src = nextVal ? resolveAssetUrl(nextVal) : "";
+          el.style.opacity = nextVal ? "1" : "0.15";
+        }
+      } else {
+        el.textContent = nextVal;
+      }
+      closeModal();
+      showToast("Updated! Click 'Save & Publish' in the top bar to make it live.", "info", 3500);
+    };
+
+    backdrop.querySelector("#ts-ve-delete")?.addEventListener("click", () => applyValue(""));
+
+    if (type === "image") {
+      backdrop.querySelector("#ts-ve-upload-btn")?.addEventListener("click", async () => {
+        const file = backdrop.querySelector("#ts-ve-file")?.files?.[0];
+        if (!file) {
+          showToast("Choose an image file first.", "error");
+          return;
+        }
+        const btn = backdrop.querySelector("#ts-ve-upload-btn");
+        btn.disabled = true;
+        btn.textContent = "Uploading...";
+        try {
+          const asset = await uploadMediaFile(file);
+          const urlInput = backdrop.querySelector("#ts-ve-url");
+          if (urlInput) urlInput.value = asset.url;
+          applyValue(asset.url);
+        } catch (err) {
+          showToast(err?.message || "Upload failed.", "error");
+          btn.disabled = false;
+          btn.textContent = "Upload";
+        }
+      });
+      backdrop.querySelector("#ts-ve-apply")?.addEventListener("click", () => {
+        const nextUrl = backdrop.querySelector("#ts-ve-url")?.value?.trim() || "";
+        applyValue(nextUrl);
+      });
+    } else {
+      backdrop.querySelector("#ts-ve-apply")?.addEventListener("click", () => {
+        const nextText = backdrop.querySelector("#ts-ve-textarea")?.value?.trim() || "";
+        applyValue(nextText);
+      });
+    }
+
+    document.body.appendChild(backdrop);
+  }
+
+  document.addEventListener(
+    "click",
+    (e) => {
+      if (e.target.closest(".ts-ve-bar") || e.target.closest(".ts-ve-modal-backdrop")) return;
+      const editable = e.target.closest("[data-cms-path]");
+      if (!editable) return;
+      e.preventDefault();
+      e.stopPropagation();
+      openEditModal(editable);
+    },
+    true
+  );
+}

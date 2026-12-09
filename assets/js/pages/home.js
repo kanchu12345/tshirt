@@ -115,7 +115,7 @@ async function initHomePage() {
               <div class="ts-hero-media">
                 ${
                   slide.imageUrl
-                    ? `<img class="ts-hero-bg" src="${escapeHtml(resolveAssetUrl(slide.imageUrl))}" alt="${escapeHtml(slide.imageAlt || slide.title)}" ${idx === 0 ? "" : 'loading="lazy"'} />`
+                    ? `<img class="ts-hero-bg" data-cms-path="heroSlides.${idx}.imageUrl" data-cms-type="image" data-cms-label="Hero Slide ${idx + 1} Image" src="${escapeHtml(resolveAssetUrl(slide.imageUrl))}" alt="${escapeHtml(slide.imageAlt || slide.title)}" ${idx === 0 ? "" : 'loading="lazy"'} />`
                     : ""
                 }
               </div>
@@ -127,9 +127,9 @@ async function initHomePage() {
                   <svg class="ts-hero-doodle ts-hero-doodle--br" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 24h36l-3 28H17l-3-28Z"/><path d="M24 24v-4a8 8 0 0 1 16 0v4"/></svg>
                 </div>
                 <div class="ts-hero-content">
-                  ${slide.eyebrow ? `<span class="ts-hero-eyebrow">${escapeHtml(slide.eyebrow)}</span>` : ""}
-                  ${idx === 0 ? `<h1 class="heading-hero">${escapeHtml(slide.title)}</h1>` : `<h2 class="heading-hero">${escapeHtml(slide.title)}</h2>`}
-                  ${slide.subtitle ? `<p>${escapeHtml(slide.subtitle)}</p>` : ""}
+                  ${slide.eyebrow ? `<span class="ts-hero-eyebrow" data-cms-path="heroSlides.${idx}.eyebrow" data-cms-label="Hero Slide ${idx + 1} Eyebrow">${escapeHtml(slide.eyebrow)}</span>` : ""}
+                  ${idx === 0 ? `<h1 class="heading-hero" data-cms-path="heroSlides.${idx}.title" data-cms-label="Hero Slide ${idx + 1} Title">${escapeHtml(slide.title)}</h1>` : `<h2 class="heading-hero" data-cms-path="heroSlides.${idx}.title" data-cms-label="Hero Slide ${idx + 1} Title">${escapeHtml(slide.title)}</h2>`}
+                  ${slide.subtitle ? `<p data-cms-path="heroSlides.${idx}.subtitle" data-cms-label="Hero Slide ${idx + 1} Subtitle">${escapeHtml(slide.subtitle)}</p>` : ""}
                   <div class="ts-hero-actions">
                     ${
                       slide.ctaLabel
@@ -234,24 +234,24 @@ async function initHomePage() {
           <div class="ts-welcome-side ts-welcome-side--left">
             ${
               welcome.imageUrl || welcome.primaryImageUrl
-                ? `<img class="ts-welcome-side__img" src="${escapeHtml(resolveAssetUrl(welcome.imageUrl || welcome.primaryImageUrl))}" alt="${escapeHtml(welcome.primaryImageAlt || welcome.heading || "")}" loading="lazy" />`
+                ? `<img class="ts-welcome-side__img" data-cms-path="homeSections.welcomeAbout.imageUrl" data-cms-type="image" data-cms-label="Welcome Left Image" src="${escapeHtml(resolveAssetUrl(welcome.imageUrl || welcome.primaryImageUrl))}" alt="${escapeHtml(welcome.primaryImageAlt || welcome.heading || "")}" loading="lazy" />`
                 : ""
             }
           </div>
 
           <div class="ts-welcome-center">
             <div class="ts-welcome-title-line">
-              <span class="ts-welcome-script">${escapeHtml(welcome.eyebrow || "Welcome to")}</span>
+              <span class="ts-welcome-script" data-cms-path="homeSections.welcomeAbout.eyebrow" data-cms-label="Welcome Prefix">${escapeHtml(welcome.eyebrow || "Welcome to")}</span>
               <span class="ts-welcome-brand-wrap">
-                <strong class="ts-welcome-brand">${escapeHtml(welcome.brandHighlight || cms.siteSettings?.brandName || "Thread & Stitch")}</strong>
+                <strong class="ts-welcome-brand" data-cms-path="homeSections.welcomeAbout.brandHighlight" data-cms-label="Welcome Brand Name">${escapeHtml(welcome.brandHighlight || cms.siteSettings?.brandName || "Thread & Stitch")}</strong>
                 <svg class="ts-welcome-oval" viewBox="0 0 260 66" fill="none" aria-hidden="true">
                   <path d="M22 46C6 32 32 10 132 8C226 6 254 22 246 40C238 56 176 61 118 59C54 57 12 48 28 24" stroke="var(--ts-lime, #B3D236)" stroke-width="4" stroke-linecap="round" />
                 </svg>
               </span>
             </div>
-            <h2 class="ts-welcome-heading">${escapeHtml(welcome.heading || "HIGH QUALITY PROMOTIONAL T-SHIRTS")}</h2>
-            ${welcome.subheading ? `<p class="ts-welcome-tagline">${escapeHtml(welcome.subheading)}</p>` : ""}
-            ${welcome.body ? `<p class="ts-welcome-body">${escapeHtml(welcome.body)}</p>` : ""}
+            <h2 class="ts-welcome-heading" data-cms-path="homeSections.welcomeAbout.heading" data-cms-label="Welcome Heading">${escapeHtml(welcome.heading || "HIGH QUALITY PROMOTIONAL T-SHIRTS")}</h2>
+            ${welcome.subheading ? `<p class="ts-welcome-tagline" data-cms-path="homeSections.welcomeAbout.subheading" data-cms-label="Welcome Tagline">${escapeHtml(welcome.subheading)}</p>` : ""}
+            ${welcome.body ? `<p class="ts-welcome-body" data-cms-path="homeSections.welcomeAbout.body" data-cms-label="Welcome Description">${escapeHtml(welcome.body)}</p>` : ""}
             ${
               welcome.ctaLabel
                 ? `<div class="ts-welcome-actions">
@@ -267,7 +267,7 @@ async function initHomePage() {
           <div class="ts-welcome-side ts-welcome-side--right">
             ${
               welcome.secondaryImageUrl
-                ? `<img class="ts-welcome-side__img" src="${escapeHtml(resolveAssetUrl(welcome.secondaryImageUrl))}" alt="${escapeHtml(welcome.secondaryImageAlt || welcome.heading || "")}" loading="lazy" />`
+                ? `<img class="ts-welcome-side__img" data-cms-path="homeSections.welcomeAbout.secondaryImageUrl" data-cms-type="image" data-cms-label="Welcome Right Image" src="${escapeHtml(resolveAssetUrl(welcome.secondaryImageUrl))}" alt="${escapeHtml(welcome.secondaryImageAlt || welcome.heading || "")}" loading="lazy" />`
                 : ""
             }
           </div>
@@ -279,8 +279,8 @@ async function initHomePage() {
     <section class="ts-lime-carousel-section" aria-label="${escapeHtml(catHead.heading || "Latest Featured Products")}">
       <div class="container-page">
         <div class="ts-lime-carousel-head">
-          <h2>${escapeHtml(catHead.heading || "LATEST FEATURED PRODUCTS")}</h2>
-          ${catHead.subtitle ? `<p>${escapeHtml(catHead.subtitle)}</p>` : ""}
+          <h2 data-cms-path="homeSections.categoriesHeading.heading" data-cms-label="Featured Carousel Heading">${escapeHtml(catHead.heading || "LATEST FEATURED PRODUCTS")}</h2>
+          ${catHead.subtitle ? `<p data-cms-path="homeSections.categoriesHeading.subtitle" data-cms-label="Featured Carousel Subtitle">${escapeHtml(catHead.subtitle)}</p>` : ""}
         </div>
 
         <div class="ts-lime-carousel-wrap">
@@ -337,8 +337,8 @@ async function initHomePage() {
               <div class="ts-trust-card ${idx % 2 === 1 ? "ts-trust-card--white" : ""}">
                 <div class="ts-trust-card__icon">${renderPillarIcon(item.icon)}</div>
                 <div class="ts-trust-card__body">
-                  <h3>${escapeHtml(item.title)}</h3>
-                  <p>${escapeHtml(item.description)}</p>
+                  <h3 data-cms-path="homeSections.trustPillars.items.${idx}.title" data-cms-label="Trust Pillar ${idx + 1} Title">${escapeHtml(item.title)}</h3>
+                  <p data-cms-path="homeSections.trustPillars.items.${idx}.description" data-cms-label="Trust Pillar ${idx + 1} Description">${escapeHtml(item.description)}</p>
                 </div>
               </div>`
             )
@@ -352,9 +352,9 @@ async function initHomePage() {
       <div class="container-page">
         <div class="ts-need-video-grid">
           <div class="ts-need-copy">
-            ${midCta.eyebrow ? `<p class="ts-need-eyebrow">${escapeHtml(midCta.eyebrow)}</p>` : ""}
-            <h2 class="ts-need-heading">${formatHighlightHeading(midCta.heading || "We do what you Need?")}</h2>
-            ${midCta.body ? `<p class="ts-need-body">${escapeHtml(midCta.body)}</p>` : ""}
+            ${midCta.eyebrow ? `<p class="ts-need-eyebrow" data-cms-path="homeSections.midPageCtaBanner.eyebrow" data-cms-label="Mid-Page Eyebrow">${escapeHtml(midCta.eyebrow)}</p>` : ""}
+            <h2 class="ts-need-heading" data-cms-path="homeSections.midPageCtaBanner.heading" data-cms-label="Mid-Page Heading">${formatHighlightHeading(midCta.heading || "We do what you Need?")}</h2>
+            ${midCta.body ? `<p class="ts-need-body" data-cms-path="homeSections.midPageCtaBanner.body" data-cms-label="Mid-Page Body">${escapeHtml(midCta.body)}</p>` : ""}
             ${
               midCta.ctaLabel
                 ? `<div class="ts-need-actions">
@@ -374,7 +374,7 @@ async function initHomePage() {
                 return `<div class="ts-need-video-frame"><iframe src="${escapeHtml(embedUrl)}" title="${escapeHtml(midCta.heading || "Workshop Video")}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
               }
               if (midCta.backgroundImageUrl) {
-                return `<img class="ts-need-img" src="${escapeHtml(resolveAssetUrl(midCta.backgroundImageUrl))}" alt="${escapeHtml(midCta.backgroundImageAlt || midCta.heading || "")}" loading="lazy" />`;
+                return `<img class="ts-need-img" data-cms-path="homeSections.midPageCtaBanner.backgroundImageUrl" data-cms-type="image" data-cms-label="Mid-Page Right Image" src="${escapeHtml(resolveAssetUrl(midCta.backgroundImageUrl))}" alt="${escapeHtml(midCta.backgroundImageAlt || midCta.heading || "")}" loading="lazy" />`;
               }
               return "";
             })()}
