@@ -1498,6 +1498,117 @@
 }
 
 /* ==========================================================================
+   Shop / Category Archive — tshirt.lk Collage Banner & Sky-Blue Filter Box
+   ========================================================================== */
+.ts-shop-collage-strip {
+  width: 100%;
+  overflow: hidden;
+  border-bottom: 4px solid var(--ts-lime, #B3D236);
+  background: var(--ts-gray-surface, #F0F0F0);
+}
+
+.ts-shop-collage-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  height: 110px;
+}
+
+@media (min-width: 768px) {
+  .ts-shop-collage-grid {
+    grid-template-columns: repeat(7, 1fr);
+    height: 155px;
+  }
+}
+
+.ts-shop-collage-tile {
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+}
+
+.ts-shop-collage-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ts-shop-cat-box {
+  background: var(--ts-sky-filter, #BCE6FA);
+  border: 1px solid var(--ts-sky-border, #B7DFED);
+  border-radius: 3px;
+  padding: 20px 18px;
+}
+
+.ts-shop-cat-box__title {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ts-blue-heading, #51A1C7);
+}
+
+.ts-shop-cat-box__divider {
+  height: 1px;
+  background: var(--ts-blue-heading, #51A1C7);
+  opacity: 0.55;
+  margin: 12px 0 14px;
+}
+
+.ts-shop-cat-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ts-shop-cat-check {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 2px;
+  border: 0;
+  background: transparent;
+  color: var(--ts-blue-link, #3687AE);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ts-shop-cat-check:hover,
+.ts-shop-cat-check.is-checked {
+  color: var(--ts-black, #000000);
+  font-weight: 700;
+}
+
+.ts-shop-checkbox {
+  width: 15px;
+  height: 15px;
+  border-radius: 2px;
+  border: 1px solid var(--ts-blue-link, #3687AE);
+  background: var(--ts-white, #FFFFFF);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  line-height: 1;
+  color: var(--ts-black, #000000);
+  flex-shrink: 0;
+}
+
+.ts-shop-cat-check.is-checked .ts-shop-checkbox {
+  background: var(--ts-lime, #B3D236);
+  border-color: var(--ts-black, #000000);
+}
+
+/* ==========================================================================
    Browse by Category Grid
    ========================================================================== */
 .ts-cat-grid {

@@ -116,58 +116,60 @@ async function initShopPage() {
 
     document.title = activeCat?.seoTitle || `${heading} | ${cms.siteSettings?.brandName || "Thread & Stitch"}`;
 
+    const collageImages = categories
+      .map((c) => ({ url: c.imageUrl, alt: c.imageAlt || c.name }))
+      .filter((c) => c.url)
+      .slice(0, 8);
+
     main.innerHTML = `
-      <section class="ts-page-hero dark-surface">
-        ${bannerImg ? `<img class="ts-page-hero__bg" src="${escapeHtml(resolveAssetUrl(bannerImg))}" alt="${escapeHtml(activeCat?.imageAlt || heading)}" />` : ""}
-        <div class="container-page ts-page-hero__inner">
-          <nav class="ts-breadcrumbs" aria-label="Breadcrumb">
-            <a href="${escapeHtml(resolveRouteHref("/"))}">Home</a>
-            <span aria-hidden="true">/</span>
-            <a href="${escapeHtml(resolveRouteHref("/shop"))}">Shop</a>
-            ${activeCat ? `<span aria-hidden="true">/</span><span>${escapeHtml(activeCat.name)}</span>` : ""}
-          </nav>
-          <span class="bb-eyebrow-dark">${escapeHtml(cms.homeSections?.categoriesHeading?.eyebrow || "Product Catalog")}</span>
-          <h1 class="heading-h1">${escapeHtml(heading)}</h1>
-          ${description ? `<p>${escapeHtml(description)}</p>` : ""}
+      <!-- Top Horizontal Category Collage Strip (tshirt.lk Parity) -->
+      <section class="ts-shop-collage-strip" aria-label="${escapeHtml(heading)}">
+        <div class="ts-shop-collage-grid">
+          ${collageImages
+            .map(
+              (img) =>
+                `<div class="ts-shop-collage-tile"><img src="${escapeHtml(resolveAssetUrl(img.url))}" alt="${escapeHtml(img.alt)}" loading="lazy" /></div>`
+            )
+            .join("")}
         </div>
       </section>
 
-      <section class="section-pad section-ice">
+      <section class="section-pad section-white">
         <div class="container-page">
           <div class="ts-shop-layout">
-            <!-- Sidebar Filters -->
+            <!-- Sidebar Filters (tshirt.lk Sky-Blue CATEGORY Box) -->
             <aside class="ts-shop-sidebar" aria-label="Catalog Filters">
-              <div class="ts-filter-group">
-                <h3>Search Catalog</h3>
-                <form id="shop-search-form" style="display:flex;gap:6px;">
-                  <input type="search" id="shop-search-input" class="ts-input" value="${escapeHtml(state.q)}" placeholder="Search tees, polos, GSM..." />
-                  <button type="submit" class="btn btn-primary btn-sm">Go</button>
-                </form>
-              </div>
-
-              <div class="ts-filter-group">
-                <h3>Categories</h3>
-                <ul class="ts-filter-list">
+              <div class="ts-shop-cat-box">
+                <h2 class="ts-shop-cat-box__title">CATEGORY</h2>
+                <div class="ts-shop-cat-box__divider" aria-hidden="true"></div>
+                <ul class="ts-shop-cat-list">
                   <li>
-                    <button type="button" class="ts-filter-link ${!state.category ? "is-active" : ""}" data-filter-cat="" style="width:100%;border:0;background:${!state.category ? "var(--bb-ice)" : "transparent"};text-align:left;">
+                    <button type="button" class="ts-shop-cat-check ${!state.category ? "is-checked" : ""}" data-filter-cat="">
+                      <span class="ts-shop-checkbox" aria-hidden="true">${!state.category ? "✓" : ""}</span>
                       <span>All Categories</span>
-                      <span class="font-mono">${allProducts.length}</span>
                     </button>
                   </li>
                   ${categories
                     .map((cat) => {
-                      const count = allProducts.filter((p) => p.categorySlug === cat.slug).length;
                       const active = state.category === cat.slug;
                       return `
                         <li>
-                          <button type="button" class="ts-filter-link ${active ? "is-active" : ""}" data-filter-cat="${escapeHtml(cat.slug)}" style="width:100%;border:0;background:${active ? "var(--bb-ice)" : "transparent"};text-align:left;">
+                          <button type="button" class="ts-shop-cat-check ${active ? "is-checked" : ""}" data-filter-cat="${escapeHtml(cat.slug)}">
+                            <span class="ts-shop-checkbox" aria-hidden="true">${active ? "✓" : ""}</span>
                             <span>${escapeHtml(cat.name)}</span>
-                            <span class="font-mono">${count}</span>
                           </button>
                         </li>`;
                     })
                     .join("")}
                 </ul>
+              </div>
+
+              <div class="ts-filter-group" style="margin-top:18px;">
+                <h3>Search Catalog</h3>
+                <form id="shop-search-form" style="display:flex;gap:6px;">
+                  <input type="search" id="shop-search-input" class="ts-input" value="${escapeHtml(state.q)}" placeholder="Search tees, polos, GSM..." />
+                  <button type="submit" class="btn btn-primary btn-sm">Go</button>
+                </form>
               </div>
 
               ${
