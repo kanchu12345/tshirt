@@ -60,6 +60,7 @@ export async function renderAdminHome(container, ctx) {
     homeSections.welcomeAbout = {
       ...homeSections.welcomeAbout,
       eyebrow: v("hs-wel-eyebrow"),
+      brandHighlight: v("hs-wel-brandHighlight"),
       heading: v("hs-wel-heading"),
       subheading: v("hs-wel-subheading"),
       body: v("hs-wel-body"),
@@ -207,19 +208,20 @@ export async function renderAdminHome(container, ctx) {
           .join("")}
       </div>
 
-      <!-- Welcome / Workshop Split -->
+      <!-- Welcome / Intro 3-Column Section -->
       <div class="admin-panel">
-        <div class="admin-panel__head"><h2>Welcome / Homagama Workshop Split</h2></div>
+        <div class="admin-panel__head"><h2>Welcome Section (Below Hero — Left &amp; Right Images)</h2></div>
         <div class="admin-grid-2">
-          <div class="ts-field"><label class="ts-label" for="hs-wel-eyebrow">Eyebrow</label><input class="ts-input" id="hs-wel-eyebrow" value="${escapeHtml(w.eyebrow || "")}" /></div>
-          <div class="ts-field"><label class="ts-label" for="hs-wel-heading">Heading</label><input class="ts-input" id="hs-wel-heading" value="${escapeHtml(w.heading || "")}" /></div>
-          <div class="ts-field" style="grid-column:1/-1;"><label class="ts-label" for="hs-wel-subheading">Subheading</label><input class="ts-input" id="hs-wel-subheading" value="${escapeHtml(w.subheading || "")}" /></div>
+          <div class="ts-field"><label class="ts-label" for="hs-wel-eyebrow">Script Prefix (e.g. Welcome to)</label><input class="ts-input" id="hs-wel-eyebrow" value="${escapeHtml(w.eyebrow || "")}" /></div>
+          <div class="ts-field"><label class="ts-label" for="hs-wel-brandHighlight">Circled Brand Name (e.g. Thread &amp; Stitch)</label><input class="ts-input" id="hs-wel-brandHighlight" value="${escapeHtml(w.brandHighlight || "")}" /></div>
+          <div class="ts-field"><label class="ts-label" for="hs-wel-heading">Bold Uppercase Heading</label><input class="ts-input" id="hs-wel-heading" value="${escapeHtml(w.heading || "")}" /></div>
+          <div class="ts-field"><label class="ts-label" for="hs-wel-subheading">Tagline (e.g. Let's work together!!!)</label><input class="ts-input" id="hs-wel-subheading" value="${escapeHtml(w.subheading || "")}" /></div>
           <div class="ts-field" style="grid-column:1/-1;"><label class="ts-label" for="hs-wel-body">Body Story</label><textarea class="ts-textarea" id="hs-wel-body">${escapeHtml(w.body || "")}</textarea></div>
-          <div class="ts-field"><label class="ts-label" for="hs-wel-ctaLabel">CTA Label</label><input class="ts-input" id="hs-wel-ctaLabel" value="${escapeHtml(w.ctaLabel || "")}" /></div>
-          <div class="ts-field"><label class="ts-label" for="hs-wel-ctaHref">CTA Href</label><input class="ts-input font-mono" id="hs-wel-ctaHref" value="${escapeHtml(w.ctaHref || "")}" /></div>
-          ${ctx.renderMediaPickerField({ id: "hs-wel-imageUrl", label: "Main Welcome Image (tshirt.lk)", value: w.imageUrl || "" })}
-          ${ctx.renderMediaPickerField({ id: "hs-wel-primaryImageUrl", label: "Fallback Primary Image", value: w.primaryImageUrl || "" })}
-          ${ctx.renderMediaPickerField({ id: "hs-wel-secondaryImageUrl", label: "Secondary Overlapping Image", value: w.secondaryImageUrl || "" })}
+          <div class="ts-field"><label class="ts-label" for="hs-wel-ctaLabel">CTA Button Label (e.g. View More)</label><input class="ts-input" id="hs-wel-ctaLabel" value="${escapeHtml(w.ctaLabel || "")}" /></div>
+          <div class="ts-field"><label class="ts-label" for="hs-wel-ctaHref">CTA Link</label><input class="ts-input font-mono" id="hs-wel-ctaHref" value="${escapeHtml(w.ctaHref || "")}" /></div>
+          ${ctx.renderMediaPickerField({ id: "hs-wel-imageUrl", label: "Left Side Image (Upload / Pick / Clear)", value: w.imageUrl || "" })}
+          ${ctx.renderMediaPickerField({ id: "hs-wel-secondaryImageUrl", label: "Right Side Image (Upload / Pick / Clear)", value: w.secondaryImageUrl || "" })}
+          ${ctx.renderMediaPickerField({ id: "hs-wel-primaryImageUrl", label: "Fallback Left Image", value: w.primaryImageUrl || "" })}
         </div>
       </div>
 

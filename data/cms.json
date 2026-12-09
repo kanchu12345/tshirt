@@ -388,11 +388,12 @@
   ],
   "homeSections": {
     "welcomeAbout": {
-      "eyebrow": "Welcome to Thread & Stitch",
-      "heading": "Dependable Garment Manufacturing & Printing in Homagama",
-      "subheading": "Practical fabrics, consistent sizing, and clean logo finishes under one roof.",
+      "eyebrow": "Welcome to",
+      "brandHighlight": "Thread & Stitch",
+      "heading": "HIGH QUALITY PROMOTIONAL T-SHIRTS",
+      "subheading": "Let's work together!!!",
       "body": "Based on Galwila Road, Homagama, Thread & Stitch manufactures and customizes apparel for corporate teams, schools, retail labels, and community events across Sri Lanka. By managing pattern cutting, sewing, screen printing, DTF transfers, and multi-head embroidery in one facility, we keep quality steady and lead times predictable.",
-      "ctaLabel": "Read Our Story",
+      "ctaLabel": "View More",
       "ctaHref": "/about",
       "primaryImageUrl": "/images/sections/welcome-workshop-sewing.jpg",
       "primaryImageAlt": "Tailoring and garment assembly line at Thread & Stitch Homagama",

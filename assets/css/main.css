@@ -1009,112 +1009,138 @@
 /* ==========================================================================
    Welcome / Workshop Overlapping Split Section
    ========================================================================== */
-.ts-welcome-grid {
+/* ==========================================================================
+   Welcome / Intro 3-Column Section (tshirt.lk Parity)
+   ========================================================================== */
+.ts-welcome-section {
+  padding-block: 48px 56px;
+  background: var(--ts-white, #FFFFFF);
+}
+
+.ts-welcome-trio {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 32px;
+  gap: 28px;
   align-items: center;
 }
 
 @media (min-width: 1024px) {
-  .ts-welcome-grid {
-    grid-template-columns: 1fr 1.05fr;
-    gap: 0;
+  .ts-welcome-trio {
+    grid-template-columns: 1fr 1.25fr 1fr;
+    gap: 32px;
   }
 }
 
-.ts-welcome-media {
-  position: relative;
-  padding: 16px 0 28px 16px;
+.ts-welcome-side {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.ts-welcome-dots {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 140px;
-  height: 140px;
-  opacity: 0.85;
-  z-index: 0;
-}
-
-.ts-welcome-cobalt-block {
-  position: absolute;
-  bottom: 8px;
-  left: 4px;
-  width: 90px;
-  height: 90px;
+.ts-welcome-side__img {
+  width: 100%;
+  max-height: 360px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
   border-radius: var(--radius-sm);
-  background: var(--bb-cobalt);
-  z-index: 0;
+  display: block;
 }
 
-.ts-welcome-img-primary {
-  position: relative;
-  z-index: 1;
-  width: 88%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-card-hover);
-  border: 3px solid var(--bb-white);
+.ts-welcome-center {
+  text-align: center;
+  padding-inline: 8px;
 }
 
-.ts-welcome-img-secondary {
-  position: relative;
-  z-index: 2;
-  width: 52%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: var(--radius-md);
-  border: 4px solid var(--bb-white);
-  box-shadow: var(--shadow-card-hover);
-  margin-left: auto;
-  margin-top: -18%;
-}
-
-.ts-welcome-card {
-  position: relative;
-  z-index: 3;
-  background: var(--bb-navy);
-  color: var(--bb-white);
-  border-left: 4px solid var(--bb-sky);
-  border-radius: var(--radius-md);
-  padding: 28px 24px;
-  box-shadow: var(--shadow-pillar);
-}
-
-@media (min-width: 1024px) {
-  .ts-welcome-card {
-    margin-left: -36px;
-    padding: 40px 38px;
-  }
-}
-
-.ts-welcome-card h2 {
-  margin-top: 12px;
-  color: var(--bb-white);
-}
-
-.ts-welcome-card__sub {
-  margin: 12px 0 0;
-  font-family: var(--font-display);
-  font-weight: 600;
-  color: var(--bb-sky);
-  font-size: 1rem;
-}
-
-.ts-welcome-card__body {
-  margin: 12px 0 0;
-  color: var(--text-on-dark-body);
-  line-height: 1.65;
-}
-
-.ts-welcome-card__actions {
-  margin-top: 24px;
+.ts-welcome-title-line {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.ts-welcome-script {
+  font-family: "Segoe Script", "Brush Script MT", Georgia, cursive;
+  font-style: italic;
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-weight: 400;
+  color: #6E6E6E;
+}
+
+.ts-welcome-brand-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 20px;
+}
+
+.ts-welcome-brand {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 800;
+  color: var(--ts-black, #000000);
+  letter-spacing: -0.02em;
+}
+
+.ts-welcome-oval {
+  position: absolute;
+  inset: -6px -10px;
+  width: calc(100% + 20px);
+  height: calc(100% + 12px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ts-welcome-heading {
+  margin: 8px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--ts-black, #000000);
+}
+
+.ts-welcome-tagline {
+  margin: 6px 0 0;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #333333;
+}
+
+.ts-welcome-body {
+  margin: 18px auto 0;
+  max-width: 460px;
+  font-size: 0.94rem;
+  line-height: 1.7;
+  color: #7A7A7A;
+}
+
+.ts-welcome-actions {
+  margin-top: 24px;
+}
+
+.ts-welcome-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 26px;
+  background: var(--ts-lime, #B3D236);
+  color: var(--ts-black, #000000);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 5px;
+  transition: background-color var(--dur-fast), transform var(--dur-fast);
+}
+
+.ts-welcome-cta:hover {
+  background: var(--ts-sky-hover, #9BE0F4);
+  transform: translateY(-1px);
 }
 
 /* ==========================================================================

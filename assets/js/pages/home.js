@@ -196,38 +196,49 @@ async function initHomePage() {
       </div>
     </section>
 
-    <!-- 2. Welcome / Workshop Overlapping Split -->
-    <section class="section-pad section-white">
+    <!-- 2. Welcome / Intro 3-Column Section (tshirt.lk Parity, 100% CMS-Driven) -->
+    <section class="ts-welcome-section section-white">
       <div class="container-page">
-        <div class="ts-welcome-grid">
-          <div class="ts-welcome-media">
-            <div class="ts-welcome-dots bb-dot-grid" aria-hidden="true"></div>
-            <div class="ts-welcome-cobalt-block" aria-hidden="true"></div>
+        <div class="ts-welcome-trio">
+          <div class="ts-welcome-side ts-welcome-side--left">
             ${
               welcome.imageUrl || welcome.primaryImageUrl
-                ? `<img class="ts-welcome-img-primary" src="${escapeHtml(resolveAssetUrl(welcome.imageUrl || welcome.primaryImageUrl))}" alt="${escapeHtml(welcome.primaryImageAlt || welcome.heading || "")}" loading="lazy" />`
-                : ""
-            }
-            ${
-              welcome.secondaryImageUrl
-                ? `<img class="ts-welcome-img-secondary" src="${escapeHtml(resolveAssetUrl(welcome.secondaryImageUrl))}" alt="${escapeHtml(welcome.secondaryImageAlt || welcome.heading || "")}" loading="lazy" />`
+                ? `<img class="ts-welcome-side__img" src="${escapeHtml(resolveAssetUrl(welcome.imageUrl || welcome.primaryImageUrl))}" alt="${escapeHtml(welcome.primaryImageAlt || welcome.heading || "")}" loading="lazy" />`
                 : ""
             }
           </div>
 
-          <div class="ts-welcome-card dark-surface">
-            ${welcome.eyebrow ? `<span class="bb-eyebrow-dark">${escapeHtml(welcome.eyebrow)}</span>` : ""}
-            <h2 class="heading-h2">${escapeHtml(welcome.heading || "")}</h2>
-            ${welcome.subheading ? `<p class="ts-welcome-card__sub">${escapeHtml(welcome.subheading)}</p>` : ""}
-            ${welcome.body ? `<p class="ts-welcome-card__body">${escapeHtml(welcome.body)}</p>` : ""}
-            <div class="ts-welcome-card__actions">
-              ${
-                welcome.ctaLabel
-                  ? `<a href="${escapeHtml(resolveRouteHref(welcome.ctaHref || "/about"))}" class="btn btn-white">${escapeHtml(welcome.ctaLabel)}</a>`
-                  : ""
-              }
-              <a href="${escapeHtml(resolveRouteHref("/contact"))}" class="btn btn-ghost-light">${escapeHtml(cms.siteSettings?.city ? `Visit ${cms.siteSettings.city}` : "Contact Us")}</a>
+          <div class="ts-welcome-center">
+            <div class="ts-welcome-title-line">
+              <span class="ts-welcome-script">${escapeHtml(welcome.eyebrow || "Welcome to")}</span>
+              <span class="ts-welcome-brand-wrap">
+                <strong class="ts-welcome-brand">${escapeHtml(welcome.brandHighlight || cms.siteSettings?.brandName || "Thread & Stitch")}</strong>
+                <svg class="ts-welcome-oval" viewBox="0 0 260 66" fill="none" aria-hidden="true">
+                  <path d="M22 46C6 32 32 10 132 8C226 6 254 22 246 40C238 56 176 61 118 59C54 57 12 48 28 24" stroke="var(--ts-lime, #B3D236)" stroke-width="4" stroke-linecap="round" />
+                </svg>
+              </span>
             </div>
+            <h2 class="ts-welcome-heading">${escapeHtml(welcome.heading || "HIGH QUALITY PROMOTIONAL T-SHIRTS")}</h2>
+            ${welcome.subheading ? `<p class="ts-welcome-tagline">${escapeHtml(welcome.subheading)}</p>` : ""}
+            ${welcome.body ? `<p class="ts-welcome-body">${escapeHtml(welcome.body)}</p>` : ""}
+            ${
+              welcome.ctaLabel
+                ? `<div class="ts-welcome-actions">
+                    <a href="${escapeHtml(resolveRouteHref(welcome.ctaHref || "/about"))}" class="ts-welcome-cta">
+                      <span>${escapeHtml(welcome.ctaLabel)}</span>
+                      <span aria-hidden="true">&#8250;</span>
+                    </a>
+                  </div>`
+                : ""
+            }
+          </div>
+
+          <div class="ts-welcome-side ts-welcome-side--right">
+            ${
+              welcome.secondaryImageUrl
+                ? `<img class="ts-welcome-side__img" src="${escapeHtml(resolveAssetUrl(welcome.secondaryImageUrl))}" alt="${escapeHtml(welcome.secondaryImageAlt || welcome.heading || "")}" loading="lazy" />`
+                : ""
+            }
           </div>
         </div>
       </div>
