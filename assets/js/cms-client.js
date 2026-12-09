@@ -32,6 +32,7 @@ import { resolvePath } from "./path-utils.js";
 
 const CACHE_STORAGE_KEY = "ts_cms_snapshot_cache_v1";
 const CACHE_TTL_MS = 30 * 1000;
+const FIRESTORE_READ_TIMEOUT_MS = 4000;
 const MAX_UPLOAD_INPUT_BYTES = 10 * 1024 * 1024; // 10 MB pre-compression cap
 const MAX_STORAGE_BYTES = 5 * 1024 * 1024; // 5 MB Firebase Storage / PHP cap
 const MAX_SPARK_DATA_URL_BYTES = 250 * 1024; // 250 KB Firestore doc-safe cap
@@ -301,6 +302,14 @@ async function fetchFirestoreCmsSnapshot() {
  * Loads the full normalized CMS snapshot.
  * Automatically routes to Firebase Firestore, PHP, or ./data/cms.json fallback.
  */
+function withTimeout(promise, ms, message) {
+  let timerId;
+  const timeoutPromise = new Promise((_, reject) => {
+    timerId = setTimeout(() => reject(new Error(message)), ms);
+  });
+  return Promise.race([promise, timeoutPromise]).finally(() => clearTimeout(timerId));
+}
+
 export async function getCmsSnapshot({ forceRefresh = false } = {}) {
   if (!forceRefresh) {
     const cached = readLocalCache();
@@ -313,7 +322,11 @@ export async function getCmsSnapshot({ forceRefresh = false } = {}) {
 
   if (mode === "firebase") {
     try {
-      const { seeded, snapshot } = await fetchFirestoreCmsSnapshot();
+      const { seeded, snapshot } = await withTimeout(
+        fetchFirestoreCmsSnapshot(),
+        FIRESTORE_READ_TIMEOUT_MS,
+        `Firestore read timed out after ${FIRESTORE_READ_TIMEOUT_MS}ms`
+      );
       if (seeded && snapshot) {
         updateStatus({
           mode: "firebase",

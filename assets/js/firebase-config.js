@@ -51,6 +51,7 @@ export const FIREBASE_OPTIONS = {
 let _appPromise = null;
 let _authSdkPromise = null;
 let _firestoreSdkPromise = null;
+let _firestoreDb = null;
 let _storageSdkPromise = null;
 
 /**
@@ -160,8 +161,16 @@ export async function getFirebaseAuth() {
  * Returns the singleton Cloud Firestore instance.
  */
 export async function getFirestoreDb() {
+  if (_firestoreDb) return _firestoreDb;
   const [app, sdk] = await Promise.all([getFirebaseApp(), loadFirebaseFirestoreSdk()]);
-  return sdk.getFirestore(app);
+  try {
+    _firestoreDb = sdk.initializeFirestore(app, {
+      experimentalAutoDetectLongPolling: true
+    });
+  } catch {
+    _firestoreDb = sdk.getFirestore(app);
+  }
+  return _firestoreDb;
 }
 
 /**

@@ -73,40 +73,42 @@ async function initHomePage() {
     );
 
   main.innerHTML = `
-    <!-- 1A. Desktop Hero Slider Carousel -->
-    <section class="ts-hero-desktop dark-surface" aria-label="Featured Promotions">
+    <!-- 1A. Desktop Hero Slider Carousel (tshirt.lk Split-Panel Layout) -->
+    <section class="ts-hero-desktop" aria-label="Featured Promotions">
       <div class="ts-hero-track" id="ts-hero-track">
         ${slides
-          .map(
-            (slide, idx) => `
-            <div class="ts-hero-slide ${idx === 0 ? "is-active" : ""}" data-slide-idx="${idx}">
-              ${
-                slide.imageUrl
-                  ? `<img class="ts-hero-bg" src="${escapeHtml(resolveAssetUrl(slide.imageUrl))}" alt="${escapeHtml(slide.imageAlt || slide.title)}" ${idx === 0 ? "" : 'loading="lazy"'} />`
-                  : ""
-              }
-              <div class="ts-hero-scrim bb-hero-overlay" aria-hidden="true"></div>
-              <div class="container-page">
+          .map((slide, idx) => {
+            const isFlipped = idx % 2 === 1;
+            return `
+            <div class="ts-hero-slide ${idx === 0 ? "is-active" : ""} ${isFlipped ? "ts-hero-slide--flipped" : ""}" data-slide-idx="${idx}">
+              <div class="ts-hero-media">
+                ${
+                  slide.imageUrl
+                    ? `<img class="ts-hero-bg" src="${escapeHtml(resolveAssetUrl(slide.imageUrl))}" alt="${escapeHtml(slide.imageAlt || slide.title)}" ${idx === 0 ? "" : 'loading="lazy"'} />`
+                    : ""
+                }
+              </div>
+              <div class="ts-hero-panel">
                 <div class="ts-hero-content">
-                  ${slide.eyebrow ? `<span class="bb-eyebrow-dark">${escapeHtml(slide.eyebrow)}</span>` : ""}
+                  ${slide.eyebrow ? `<span class="ts-hero-eyebrow">${escapeHtml(slide.eyebrow)}</span>` : ""}
                   ${idx === 0 ? `<h1 class="heading-hero">${escapeHtml(slide.title)}</h1>` : `<h2 class="heading-hero">${escapeHtml(slide.title)}</h2>`}
                   ${slide.subtitle ? `<p>${escapeHtml(slide.subtitle)}</p>` : ""}
                   <div class="ts-hero-actions">
                     ${
                       slide.ctaLabel
-                        ? `<a href="${escapeHtml(resolveRouteHref(slide.ctaHref || "/shop"))}" class="btn btn-white btn-lg">${escapeHtml(slide.ctaLabel)}</a>`
+                        ? `<a href="${escapeHtml(resolveRouteHref(slide.ctaHref || "/shop"))}" class="ts-hero-btn ts-hero-btn--primary">${escapeHtml(slide.ctaLabel)}</a>`
                         : ""
                     }
                     ${
                       slide.secondaryCtaLabel
-                        ? `<a href="${escapeHtml(resolveRouteHref(slide.secondaryCtaHref || "/custom-orders"))}" class="btn btn-ghost-light btn-lg">${escapeHtml(slide.secondaryCtaLabel)}</a>`
+                        ? `<a href="${escapeHtml(resolveRouteHref(slide.secondaryCtaHref || "/custom-orders"))}" class="ts-hero-btn ts-hero-btn--secondary">${escapeHtml(slide.secondaryCtaLabel)}</a>`
                         : ""
                     }
                   </div>
                 </div>
               </div>
-            </div>`
-          )
+            </div>`;
+          })
           .join("")}
       </div>
 

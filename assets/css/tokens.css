@@ -1,42 +1,74 @@
 /* ==========================================================================
-   Thread & Stitch — Business Bay Design System Tokens
+   Thread & Stitch — tshirt.lk Exact Colour Palette & Typography Tokens
+   Source: https://tshirt.lk/ (post-32.css, post-50.css, post-58.css, post-61.css, wp-custom-css)
    ========================================================================== */
 
 :root {
-  /* Business Bay Core Brand Palette */
-  --bb-navy-deep: #06142B;
-  --bb-navy: #002048;
-  --bb-cobalt: #004A99;
-  --bb-cobalt-hover: #003875;
-  --bb-sky: #56B4F9;
-  --bb-silver: #B8C2CC;
-  --bb-ice: #F4F7FA;
-  --bb-white: #FFFFFF;
+  /* tshirt.lk Core Brand Palette */
+  --ts-lime: #B3D236;              /* Primary brand lime: CTA buttons, top bar border/tagline, footer headings & copyright bar, pillar icons */
+  --ts-lime-bright: #B7E721;       /* Header primary CTA button & main nav hover/active */
+  --ts-lime-dropdown: #B4D236;     /* Dropdown menu links, dividers & mobile menu toggle */
+  --ts-lime-pointer: #A7E95F;      /* Main nav hover/active underline pointer */
+  --ts-lime-border: #BFDF66;       /* Featured product card accent border */
+
+  --ts-charcoal: #333333;          /* Top utility bar, mega dropdown, footer main bg, admin sidebar */
+  --ts-charcoal-deep: #272727;     /* Dropdown hover text & elevated dark card bg */
+  --ts-nav-text: #303030;          /* Main header navigation link colour */
+  --ts-toggle-ink: #353535;        /* Mobile menu toggle icon ink */
+  --ts-black: #000000;             /* Headings, prices, CTA button text on lime/sky, copyright text */
+
+  --ts-sky: #BDE6FA;               /* Valued Customers section bg, hero active pagination dot, flip-box accent */
+  --ts-sky-filter: #BCE6FA;        /* Shop filter sidebar bg & dropdown item hover bg */
+  --ts-sky-hover: #9BE0F4;         /* Homepage primary CTA button hover bg */
+  --ts-sky-cta-hover: #9AD9EA;     /* Header CTA button hover bg */
+  --ts-sky-border: #B7DFED;        /* Shop filter box border */
+  --ts-client-border: #AAC3EB;     /* Valued Customers logo frame border */
+  --ts-blue-heading: #51A1C7;      /* Shop filter heading & divider */
+  --ts-blue-link: #3687AE;         /* Shop filter links & accessible accent links on white */
+
+  --ts-white: #FFFFFF;             /* Main canvas, sticky header, cards, text on dark charcoal */
+  --ts-gray-surface: #F0F0F0;      /* Alternating section bg, trust pillar light bg */
+  --ts-gray-hero: #ECECEC;         /* Hero slider bg & secondary outline button surface */
+  --ts-gray-header-border: #EEEEEE;/* Main header bottom divider */
+  --ts-gray-border: #DFDFDF;       /* Card, input & table subtle borders */
+  --ts-gray-footer-text: #CACACA;  /* Footer body & nav link text on #333333 */
+  --ts-gray-text: #54595F;         /* Elementor secondary body text on light */
+  --ts-gray-muted: #636363;        /* Muted captions & helper text */
+
+  /* Compatibility Aliases (mapped 100% to tshirt.lk palette so inline JS var(--bb-*) stays cohesive) */
+  --bb-navy-deep: var(--ts-charcoal);
+  --bb-navy: var(--ts-charcoal-deep);
+  --bb-cobalt: var(--ts-blue-link);
+  --bb-cobalt-hover: var(--ts-black);
+  --bb-sky: var(--ts-lime);
+  --bb-silver: var(--ts-gray-footer-text);
+  --bb-ice: var(--ts-gray-surface);
+  --bb-white: var(--ts-white);
 
   /* Semantic Surface & Text Aliases */
-  --bg-canvas: #FFFFFF;
-  --bg-surface: #FFFFFF;
-  --bg-subtle: #F4F7FA;
-  --bg-ink: #06142B;
-  --bg-ink-elevated: #002048;
+  --bg-canvas: var(--ts-white);
+  --bg-surface: var(--ts-white);
+  --bg-subtle: var(--ts-gray-surface);
+  --bg-ink: var(--ts-charcoal);
+  --bg-ink-elevated: var(--ts-charcoal-deep);
 
-  --text-primary: #06142B;
-  --text-secondary: #334155;
-  --text-muted: #526071;
-  --text-on-ink: #FFFFFF;
-  --text-on-ink-muted: #B8C2CC;
-  --text-on-dark-body: #E2E8F0;
+  --text-primary: var(--ts-black);
+  --text-secondary: var(--ts-gray-text);
+  --text-muted: var(--ts-gray-muted);
+  --text-on-ink: var(--ts-white);
+  --text-on-ink-muted: var(--ts-gray-footer-text);
+  --text-on-dark-body: #E5E5E5;
 
-  --accent-primary: #004A99;
-  --accent-primary-hover: #003875;
-  --accent-sky: #56B4F9;
+  --accent-primary: var(--ts-lime);
+  --accent-primary-hover: var(--ts-sky-hover);
+  --accent-sky: var(--ts-sky);
   --accent-whatsapp: #25D366;
   --accent-whatsapp-hover: #1EBE57;
   --accent-whatsapp-accessible: #128C4A;
 
-  --border-subtle: #DCE3EB;
-  --border-strong: #06142B;
-  --border-dark: rgba(184, 194, 204, 0.24);
+  --border-subtle: var(--ts-gray-border);
+  --border-strong: var(--ts-black);
+  --border-dark: rgba(255, 255, 255, 0.16);
 
   --status-success: #157347;
   --status-success-bg: #E8F6EE;
@@ -44,12 +76,13 @@
   --status-warning-bg: #FEF5E6;
   --status-error: #B42318;
   --status-error-bg: #FEECEB;
-  --status-info: #004A99;
-  --status-info-bg: #EAF3FF;
+  --status-info: var(--ts-blue-link);
+  --status-info-bg: var(--ts-sky-filter);
 
-  /* Typography Families */
-  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Typography Families (tshirt.lk Roboto + Poppins + Roboto Condensed) */
+  --font-display: "Poppins", "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-condensed: "Roboto Condensed", "Roboto", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* Fluid clamp() Typography Scale */
@@ -68,17 +101,17 @@
   --container-max: 1200px;
   --touch-min: 44px;
   --radius-sm: 6px;
-  --radius-md: 12px;
+  --radius-md: 10px;
   --radius-lg: 16px;
   --radius-full: 9999px;
 
-  --shadow-sm: 0 2px 6px rgba(6, 20, 43, 0.05);
-  --shadow-card: 0 4px 16px rgba(6, 20, 43, 0.06);
-  --shadow-card-hover: 0 16px 32px rgba(6, 20, 43, 0.14);
-  --shadow-pillar: 0 24px 48px rgba(6, 20, 43, 0.28);
-  --shadow-sticky: 0 4px 20px rgba(6, 20, 43, 0.1);
-  --shadow-drawer: 0 16px 48px rgba(6, 20, 43, 0.22);
-  --shadow-floating: 0 10px 25px rgba(6, 20, 43, 0.25);
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.06);
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.07);
+  --shadow-card-hover: 0 14px 30px rgba(0, 0, 0, 0.14);
+  --shadow-pillar: 0 18px 40px rgba(0, 0, 0, 0.22);
+  --shadow-sticky: 0 4px 18px rgba(0, 0, 0, 0.12);
+  --shadow-drawer: 0 16px 48px rgba(0, 0, 0, 0.24);
+  --shadow-floating: 0 10px 25px rgba(0, 0, 0, 0.26);
 
   /* Motion */
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
@@ -142,18 +175,18 @@ section[id] {
   scroll-margin-top: 84px;
 }
 
-/* Focus Ring (Business Bay Sky Halo) */
+/* Focus Ring (tshirt.lk Lime & Sky Halo) */
 :focus-visible {
-  outline: 2px solid var(--accent-primary);
+  outline: 2px solid var(--ts-charcoal);
   outline-offset: 2px;
-  box-shadow: 0 0 0 3px rgba(86, 180, 249, 0.45);
+  box-shadow: 0 0 0 3px rgba(179, 210, 54, 0.55);
 }
 
 .dark-surface :focus-visible,
 footer :focus-visible {
-  outline: 2px solid var(--accent-sky);
+  outline: 2px solid var(--ts-lime);
   outline-offset: 2px;
-  box-shadow: 0 0 0 3px rgba(86, 180, 249, 0.55);
+  box-shadow: 0 0 0 3px rgba(189, 230, 250, 0.45);
 }
 
 .sr-only {
@@ -173,8 +206,8 @@ footer :focus-visible {
   top: -100px;
   left: 16px;
   z-index: 999;
-  background: var(--bb-cobalt);
-  color: var(--bb-white);
+  background: var(--ts-lime);
+  color: var(--ts-black);
   padding: 10px 16px;
   border-radius: var(--radius-sm);
   font-family: var(--font-display);
@@ -202,40 +235,42 @@ footer :focus-visible {
   overflow-wrap: anywhere;
 }
 
-/* Signature Business Bay Surfaces */
+/* Signature tshirt.lk Surfaces */
 .bb-hero-overlay {
   background: linear-gradient(
     135deg,
-    rgba(6, 20, 43, 0.92) 0%,
-    rgba(0, 32, 72, 0.8) 55%,
-    rgba(0, 74, 153, 0.56) 100%
+    rgba(0, 0, 0, 0.84) 0%,
+    rgba(51, 51, 51, 0.68) 55%,
+    rgba(51, 51, 51, 0.36) 100%
   );
 }
 
 .bb-pillar-card {
   background: linear-gradient(
     160deg,
-    rgba(0, 32, 72, 0.97) 0%,
-    rgba(6, 20, 43, 0.99) 100%
+    #333333 0%,
+    #272727 100%
   );
-  border: 1px solid rgba(184, 194, 204, 0.25);
-  border-top: 3px solid var(--bb-cobalt);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 4px solid var(--ts-lime);
   box-shadow: var(--shadow-pillar);
   transition: border-top-color var(--dur-fast) var(--ease-out-expo),
     transform var(--dur-fast) var(--ease-out-expo);
 }
 
 .bb-pillar-card:hover {
-  border-top-color: var(--bb-sky);
+  border-top-color: var(--ts-sky);
   transform: translateY(-2px);
 }
 
 .bb-cta-strip {
-  background: linear-gradient(135deg, #06142B 0%, #004A99 100%);
+  background: linear-gradient(135deg, #272727 0%, #333333 100%);
+  border-top: 3px solid var(--ts-lime);
+  border-bottom: 3px solid var(--ts-lime);
 }
 
 .bb-dot-grid {
-  background-image: radial-gradient(#B8C2CC 1.5px, transparent 1.5px);
+  background-image: radial-gradient(#CACACA 1.5px, transparent 1.5px);
   background-size: 14px 14px;
 }
 
@@ -245,9 +280,9 @@ footer :focus-visible {
   gap: 6px;
   padding: 5px 12px;
   border-radius: var(--radius-full);
-  background: rgba(86, 180, 249, 0.14);
-  border: 1px solid rgba(86, 180, 249, 0.42);
-  color: var(--bb-sky);
+  background: rgba(179, 210, 54, 0.16);
+  border: 1px solid rgba(179, 210, 54, 0.55);
+  color: var(--ts-lime);
   font-family: var(--font-display);
   font-size: var(--text-xs);
   font-weight: 700;
@@ -264,10 +299,10 @@ footer :focus-visible {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--bb-cobalt);
+  color: var(--ts-blue-link);
 }
 
-/* Buttons */
+/* Buttons (exact tshirt.lk #B3D236 lime + #000000 ink + #9BE0F4 sky hover) */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -277,9 +312,9 @@ footer :focus-visible {
   padding: 10px 20px;
   border-radius: var(--radius-sm);
   border: 2px solid transparent;
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
   font-size: var(--text-sm);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.02em;
   line-height: 1.2;
   white-space: nowrap;
@@ -312,74 +347,83 @@ footer :focus-visible {
 }
 
 .btn-primary {
-  background: var(--bb-cobalt);
-  color: var(--bb-white);
+  background: var(--ts-lime);
+  color: var(--ts-black);
+  border-color: var(--ts-lime);
   box-shadow: var(--shadow-sm);
 }
 
 .btn-primary:hover {
-  background: var(--bb-cobalt-hover);
+  background: var(--ts-sky-hover);
+  border-color: var(--ts-sky-hover);
+  color: var(--ts-black);
   transform: translateY(-1px);
 }
 
 .btn-white {
-  background: var(--bb-white);
-  color: var(--bb-navy-deep);
+  background: var(--ts-lime);
+  color: var(--ts-black);
+  border-color: var(--ts-lime);
   box-shadow: var(--shadow-sm);
 }
 
 .btn-white:hover {
-  background: var(--bb-ice);
+  background: var(--ts-sky-hover);
+  border-color: var(--ts-sky-hover);
+  color: var(--ts-black);
   transform: translateY(-1px);
 }
 
 .btn-ghost-light {
-  background: rgba(255, 255, 255, 0.1);
-  color: var(--bb-white);
-  border-color: rgba(184, 194, 204, 0.65);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--ts-white);
+  border-color: rgba(255, 255, 255, 0.55);
 }
 
 .btn-ghost-light:hover {
-  background: rgba(255, 255, 255, 0.18);
-  border-color: var(--bb-white);
+  background: var(--ts-white);
+  color: var(--ts-black);
+  border-color: var(--ts-white);
 }
 
 .btn-outline-navy {
-  background: transparent;
-  color: var(--bb-navy-deep);
-  border-color: var(--bb-cobalt);
+  background: var(--ts-gray-hero);
+  color: var(--ts-black);
+  border-color: var(--ts-black);
 }
 
 .btn-outline-navy:hover {
-  background: var(--bb-cobalt);
-  color: var(--bb-white);
+  background: var(--ts-charcoal);
+  border-color: var(--ts-charcoal);
+  color: var(--ts-lime);
 }
 
 .btn-subtle {
-  background: var(--bb-ice);
-  color: var(--bb-navy-deep);
-  border-color: var(--border-subtle);
+  background: var(--ts-gray-surface);
+  color: var(--ts-black);
+  border-color: var(--ts-gray-border);
 }
 
 .btn-subtle:hover {
-  border-color: var(--bb-cobalt);
-  background: var(--bb-white);
+  border-color: var(--ts-lime);
+  background: var(--ts-white);
 }
 
 .btn-whatsapp {
   background: var(--accent-whatsapp);
-  color: var(--bb-navy-deep);
+  color: var(--ts-black);
   box-shadow: var(--shadow-sm);
 }
 
 .btn-whatsapp:hover {
   background: var(--accent-whatsapp-hover);
+  color: var(--ts-black);
   transform: translateY(-1px);
 }
 
 .btn-danger {
   background: var(--status-error);
-  color: var(--bb-white);
+  color: var(--ts-white);
 }
 
 .btn-danger:hover {
@@ -396,13 +440,13 @@ footer :focus-visible {
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
   background: transparent;
-  color: var(--bb-navy-deep);
+  color: var(--ts-nav-text);
   transition: background-color var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
 }
 
 .btn-icon:hover {
-  background: var(--bb-ice);
-  color: var(--bb-cobalt);
+  background: var(--ts-gray-surface);
+  color: var(--ts-black);
 }
 
 @media (prefers-reduced-motion: reduce) {

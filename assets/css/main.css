@@ -519,12 +519,12 @@
 }
 
 /* ==========================================================================
-   Homepage — Desktop Hero Carousel & Mobile Promo Cards
+   Homepage — Desktop Hero Carousel (tshirt.lk Split-Panel) & Mobile Promo Cards
    ========================================================================== */
 .ts-hero-desktop {
   display: none;
   position: relative;
-  background: var(--bb-navy-deep);
+  background: var(--ts-gray-hero, #ECECEC);
   overflow: hidden;
 }
 
@@ -536,7 +536,7 @@
 
 .ts-hero-track {
   position: relative;
-  min-height: 560px;
+  height: 500px;
 }
 
 .ts-hero-slide {
@@ -545,15 +545,32 @@
   opacity: 0;
   pointer-events: none;
   transition: opacity 450ms var(--ease-out-expo);
-  display: flex;
-  align-items: center;
+  display: block;
+  height: 500px;
+  overflow: hidden;
+  background: var(--ts-gray-hero, #ECECEC);
 }
 
 .ts-hero-slide.is-active {
   position: relative;
   opacity: 1;
   pointer-events: auto;
-  min-height: 560px;
+}
+
+/* Split-panel photo half */
+.ts-hero-media {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 54%;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.ts-hero-slide--flipped .ts-hero-media {
+  left: auto;
+  right: 0;
 }
 
 .ts-hero-bg {
@@ -565,37 +582,126 @@
   object-position: center;
 }
 
-.ts-hero-scrim {
+/* Split-panel lime-green content half with angled light-blue stripe */
+.ts-hero-panel {
   position: absolute;
-  inset: 0;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 54%;
+  z-index: 2;
+  background: var(--ts-lime, #B3D236);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 72px 56px 104px;
+  clip-path: polygon(11% 0, 100% 0, 100% 100%, 0% 100%);
+}
+
+.ts-hero-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 14%;
+  background: var(--ts-sky, #BDE6FA);
+  clip-path: polygon(78% 0, 100% 0, 22% 100%, 0% 100%);
+  pointer-events: none;
+}
+
+.ts-hero-slide--flipped .ts-hero-panel {
+  right: auto;
+  left: 0;
+  padding: 48px 104px 56px 72px;
+  clip-path: polygon(0 0, 89% 0, 100% 100%, 0% 100%);
+}
+
+.ts-hero-slide--flipped .ts-hero-panel::before {
+  left: auto;
+  right: 0;
+  clip-path: polygon(0 0, 22% 0, 100% 100%, 78% 100%);
 }
 
 .ts-hero-content {
   position: relative;
   z-index: 2;
-  max-width: 680px;
-  padding-block: 64px 80px;
-  color: var(--bb-white);
+  max-width: 520px;
+  text-align: center;
+  color: var(--ts-black, #000000);
 }
 
-.ts-hero-content h1 {
-  margin-top: 14px;
-  color: var(--bb-white);
+.ts-hero-eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ts-black, #000000);
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+}
+
+.ts-hero-content h1,
+.ts-hero-content h2.heading-hero {
+  margin: 12px 0 0;
+  color: var(--ts-black, #000000);
+  font-size: clamp(1.85rem, 2.6vw, 2.5rem);
+  line-height: 1.15;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
 }
 
 .ts-hero-content p {
-  margin: 16px 0 0;
-  color: var(--text-on-dark-body);
-  font-size: var(--text-body-lg);
-  line-height: 1.65;
-  max-width: 580px;
+  margin: 14px auto 0;
+  color: rgba(0, 0, 0, 0.82);
+  font-size: 1rem;
+  line-height: 1.55;
+  max-width: 460px;
 }
 
 .ts-hero-actions {
-  margin-top: 26px;
+  margin-top: 24px;
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 12px;
+}
+
+.ts-hero-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 24px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: background-color var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
+}
+
+.ts-hero-btn--primary {
+  background: transparent;
+  color: var(--ts-black, #000000);
+  border: 1.5px solid var(--ts-black, #000000);
+}
+
+.ts-hero-btn--primary:hover {
+  background: var(--ts-black, #000000);
+  color: var(--ts-white, #FFFFFF);
+}
+
+.ts-hero-btn--secondary {
+  background: rgba(0, 0, 0, 0.08);
+  color: var(--ts-black, #000000);
+  border: 1.5px solid rgba(0, 0, 0, 0.25);
+}
+
+.ts-hero-btn--secondary:hover {
+  background: var(--ts-sky, #BDE6FA);
+  border-color: var(--ts-black, #000000);
 }
 
 .ts-hero-arrow {
@@ -603,34 +709,35 @@
   top: 50%;
   transform: translateY(-50%);
   z-index: 5;
-  width: 46px;
-  height: 46px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
-  border: 1px solid rgba(184, 194, 204, 0.45);
-  background: rgba(6, 20, 43, 0.72);
-  color: var(--bb-white);
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--ts-black, #000000);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background-color var(--dur-fast), border-color var(--dur-fast);
+  transition: background-color var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
 }
 
 .ts-hero-arrow:hover {
-  background: var(--bb-cobalt);
-  border-color: var(--bb-sky);
+  background: var(--ts-black, #000000);
+  color: var(--ts-white, #FFFFFF);
+  border-color: var(--ts-black, #000000);
 }
 
 .ts-hero-arrow--prev {
-  left: 20px;
+  left: 16px;
 }
 
 .ts-hero-arrow--next {
-  right: 20px;
+  right: 16px;
 }
 
 .ts-hero-dots {
   position: absolute;
-  bottom: 22px;
+  bottom: 18px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 5;
@@ -640,18 +747,19 @@
 }
 
 .ts-hero-dot {
-  width: 10px;
-  height: 10px;
+  width: 9px;
+  height: 9px;
   padding: 0;
   border-radius: var(--radius-full);
   border: 0;
-  background: rgba(255, 255, 255, 0.4);
+  background: rgba(0, 0, 0, 0.55);
   transition: width var(--dur-fast), background-color var(--dur-fast);
 }
 
 .ts-hero-dot.is-active {
-  width: 28px;
-  background: var(--bb-sky);
+  width: 24px;
+  background: var(--ts-sky, #BDE6FA);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
 }
 
 /* Mobile Hero + Promo Cards (<1024px) */
