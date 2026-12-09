@@ -33,7 +33,14 @@ function injectEditorStyles() {
   const style = document.createElement("style");
   style.id = "ts-ve-styles";
   style.textContent = `
-    body.ts-ve-active { padding-top: 52px !important; }
+    body.ts-ve-active { padding-top: 52px !important; min-width: 1120px; overflow-x: auto; }
+    body.ts-ve-active .ts-hero-desktop { display: block !important; }
+    body.ts-ve-active .ts-hero-mobile { display: none !important; }
+    body.ts-ve-active .ts-cat-nav-bar { display: block !important; }
+    body.ts-ve-active .ts-menu-toggle { display: none !important; }
+    body.ts-ve-active .ts-welcome-trio { grid-template-columns: 1fr 1.25fr 1fr !important; }
+    body.ts-ve-active .ts-trust-grid { grid-template-columns: repeat(3, 1fr) !important; }
+    body.ts-ve-active .ts-need-video-grid { grid-template-columns: 1fr 1.15fr !important; }
     .ts-ve-bar {
       position: fixed; top: 0; left: 0; right: 0; height: 52px; z-index: 9999;
       background: #1A1A1A; color: #FFFFFF; display: flex; align-items: center;
