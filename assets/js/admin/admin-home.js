@@ -105,6 +105,7 @@ export async function renderAdminHome(container, ctx) {
       ctaHref: v("hs-mid-ctaHref"),
       secondaryCtaLabel: v("hs-mid-secLabel"),
       secondaryCtaHref: v("hs-mid-secHref"),
+      videoUrl: v("hs-mid-videoUrl"),
       backgroundImageUrl: v("hs-mid-bgImg")
     };
 
@@ -297,7 +298,8 @@ export async function renderAdminHome(container, ctx) {
           <div class="ts-field"><label class="ts-label" for="hs-mid-ctaHref">Primary CTA Href</label><input class="ts-input font-mono" id="hs-mid-ctaHref" value="${escapeHtml(mid.ctaHref || "")}" /></div>
           <div class="ts-field"><label class="ts-label" for="hs-mid-secLabel">Secondary CTA Label</label><input class="ts-input" id="hs-mid-secLabel" value="${escapeHtml(mid.secondaryCtaLabel || "")}" /></div>
           <div class="ts-field"><label class="ts-label" for="hs-mid-secHref">Secondary CTA Href</label><input class="ts-input font-mono" id="hs-mid-secHref" value="${escapeHtml(mid.secondaryCtaHref || "")}" /></div>
-          ${ctx.renderMediaPickerField({ id: "hs-mid-bgImg", label: "Mid-Page Background Image", value: mid.backgroundImageUrl || "" })}
+          <div class="ts-field" style="grid-column:1/-1;"><label class="ts-label" for="hs-mid-videoUrl">YouTube Video URL (optional — replaces image on right)</label><input class="ts-input font-mono" id="hs-mid-videoUrl" placeholder="https://www.youtube.com/watch?v=..." value="${escapeHtml(mid.videoUrl || "")}" /></div>
+          ${ctx.renderMediaPickerField({ id: "hs-mid-bgImg", label: "Right Side Workshop Image (Fallback if no YouTube URL)", value: mid.backgroundImageUrl || "" })}
         </div>
 
         <h3 style="margin:0 0 12px;font-size:0.95rem;">Bottom Quote Banner</h3>

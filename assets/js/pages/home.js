@@ -28,6 +28,37 @@ function renderStars(count = 5) {
     .join("");
 }
 
+function toYouTubeEmbedUrl(rawUrl) {
+  if (!rawUrl || typeof rawUrl !== "string") return "";
+  const trimmed = rawUrl.trim();
+  if (!trimmed) return "";
+  try {
+    const u = new URL(trimmed);
+    if (u.hostname.includes("youtu.be")) {
+      const id = u.pathname.replace(/^\/+/, "").split("/")[0];
+      return id ? `https://www.youtube.com/embed/${id}` : "";
+    }
+    if (u.hostname.includes("youtube.com")) {
+      if (u.pathname.startsWith("/embed/")) return trimmed;
+      const v = u.searchParams.get("v");
+      if (v) return `https://www.youtube.com/embed/${v}`;
+    }
+  } catch {
+    return "";
+  }
+  return "";
+}
+
+function formatHighlightHeading(heading) {
+  const clean = String(heading || "We do what you Need?").trim();
+  const parts = clean.split(/\s+/);
+  if (parts.length <= 1) {
+    return `<span class="ts-need-highlight">${escapeHtml(clean)}</span>`;
+  }
+  const last = parts.pop();
+  return `${escapeHtml(parts.join(" "))} <span class="ts-need-highlight">${escapeHtml(last)}</span>`;
+}
+
 async function initHomePage() {
   const { cms } = await initStorefrontShell({ activePage: "home" });
   const main = document.getElementById("main-content");
@@ -296,44 +327,19 @@ async function initHomePage() {
       </div>
     </section>
 
-    <!-- 4. Featured Products with Interactive Per-Color Swatches -->
-    <section class="section-pad section-white" id="featured-products">
+    <!-- 4. 3-Column Light Trust Pillars (tshirt.lk Parity, 100% Admin-Managed) -->
+    <section class="ts-trust-strip section-white" aria-label="Service Guarantees">
       <div class="container-page">
-        <div class="section-header-row">
-          <div class="section-header" style="margin-bottom:0;">
-            ${featHead.eyebrow ? `<span class="bb-eyebrow-light">${escapeHtml(featHead.eyebrow)}</span>` : ""}
-            <h2 class="heading-h2" style="margin-top:6px;">${escapeHtml(featHead.heading || "")}</h2>
-            ${featHead.subtitle ? `<p>${escapeHtml(featHead.subtitle)}</p>` : ""}
-          </div>
-          ${
-            featHead.ctaLabel
-              ? `<a href="${escapeHtml(resolveRouteHref(featHead.ctaHref || "/shop"))}" class="btn btn-primary btn-sm">${escapeHtml(featHead.ctaLabel)}</a>`
-              : ""
-          }
-        </div>
-
-        <div class="ts-product-grid" id="home-featured-grid">
-          ${displayProducts.map((p) => renderProductCard(p, cms)).join("")}
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. 3 Navy Trust Pillars -->
-    <section class="section-pad section-ice">
-      <div class="container-page">
-        <div class="section-header section-header--center">
-          ${pillars.eyebrow ? `<span class="bb-eyebrow-light">${escapeHtml(pillars.eyebrow)}</span>` : ""}
-          <h2 class="heading-h2" style="margin-top:6px;">${escapeHtml(pillars.heading || "")}</h2>
-        </div>
-
-        <div class="ts-pillars-grid">
+        <div class="ts-trust-grid">
           ${(pillars.items || [])
             .map(
-              (item) => `
-              <div class="ts-pillar bb-pillar-card dark-surface">
-                <div class="ts-pillar__icon">${renderPillarIcon(item.icon)}</div>
-                <h3 class="heading-h3">${escapeHtml(item.title)}</h3>
-                <p>${escapeHtml(item.description)}</p>
+              (item, idx) => `
+              <div class="ts-trust-card ${idx % 2 === 1 ? "ts-trust-card--white" : ""}">
+                <div class="ts-trust-card__icon">${renderPillarIcon(item.icon)}</div>
+                <div class="ts-trust-card__body">
+                  <h3>${escapeHtml(item.title)}</h3>
+                  <p>${escapeHtml(item.description)}</p>
+                </div>
               </div>`
             )
             .join("")}
@@ -341,39 +347,47 @@ async function initHomePage() {
       </div>
     </section>
 
-    <!-- 6. Mid-Page Promo CTA Banner -->
-    <section class="ts-banner-cta bb-cta-strip dark-surface">
-      ${
-        midCta.backgroundImageUrl
-          ? `<img class="ts-banner-cta__bg" src="${escapeHtml(resolveAssetUrl(midCta.backgroundImageUrl))}" alt="${escapeHtml(midCta.backgroundImageAlt || "")}" loading="lazy" />`
-          : ""
-      }
-      <div class="container-page ts-banner-cta__inner">
-        <div class="ts-banner-cta__copy">
-          ${midCta.eyebrow ? `<span class="bb-eyebrow-dark">${escapeHtml(midCta.eyebrow)}</span>` : ""}
-          <h2 class="heading-h2">${escapeHtml(midCta.heading || "")}</h2>
-          ${midCta.body ? `<p>${escapeHtml(midCta.body)}</p>` : ""}
-        </div>
-        <div class="ts-banner-cta__actions">
-          ${
-            midCta.ctaLabel
-              ? `<a href="${escapeHtml(resolveRouteHref(midCta.ctaHref || "/custom-orders"))}" class="btn btn-white btn-lg">${escapeHtml(midCta.ctaLabel)}</a>`
-              : ""
-          }
-          ${
-            midCta.secondaryCtaLabel
-              ? `<a href="${escapeHtml(resolveRouteHref(midCta.secondaryCtaHref || "/gallery"))}" class="btn btn-ghost-light btn-lg">${escapeHtml(midCta.secondaryCtaLabel)}</a>`
-              : ""
-          }
+    <!-- 5. "We do what you Need?" + Video / Workshop Showcase Split (tshirt.lk Parity) -->
+    <section class="ts-need-video-section section-white">
+      <div class="container-page">
+        <div class="ts-need-video-grid">
+          <div class="ts-need-copy">
+            ${midCta.eyebrow ? `<p class="ts-need-eyebrow">${escapeHtml(midCta.eyebrow)}</p>` : ""}
+            <h2 class="ts-need-heading">${formatHighlightHeading(midCta.heading || "We do what you Need?")}</h2>
+            ${midCta.body ? `<p class="ts-need-body">${escapeHtml(midCta.body)}</p>` : ""}
+            ${
+              midCta.ctaLabel
+                ? `<div class="ts-need-actions">
+                    <a href="${escapeHtml(resolveRouteHref(midCta.ctaHref || "/custom-orders"))}" class="ts-welcome-cta">
+                      <span>${escapeHtml(midCta.ctaLabel)}</span>
+                      <span aria-hidden="true">&#8250;</span>
+                    </a>
+                  </div>`
+                : ""
+            }
+          </div>
+
+          <div class="ts-need-media">
+            ${(() => {
+              const embedUrl = toYouTubeEmbedUrl(midCta.videoUrl);
+              if (embedUrl) {
+                return `<div class="ts-need-video-frame"><iframe src="${escapeHtml(embedUrl)}" title="${escapeHtml(midCta.heading || "Workshop Video")}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
+              }
+              if (midCta.backgroundImageUrl) {
+                return `<img class="ts-need-img" src="${escapeHtml(resolveAssetUrl(midCta.backgroundImageUrl))}" alt="${escapeHtml(midCta.backgroundImageAlt || midCta.heading || "")}" loading="lazy" />`;
+              }
+              return "";
+            })()}
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 7. Valued Customers Logo Grid -->
+    <!-- 6. Valued Customers Logo Strip (Above Footer) -->
     ${
       clientLogos.length > 0
         ? `
-        <section class="section-pad section-white" style="border-bottom:1px solid var(--border-subtle);">
+        <section class="section-pad section-white" style="border-top:1px solid var(--border-subtle);">
           <div class="container-page">
             <div class="section-header section-header--center">
               ${clientsHead.eyebrow ? `<span class="bb-eyebrow-light">${escapeHtml(clientsHead.eyebrow)}</span>` : ""}
@@ -400,101 +414,6 @@ async function initHomePage() {
         </section>`
         : ""
     }
-
-    <!-- 8. Client Testimonials -->
-    ${
-      testimonials.length > 0
-        ? `
-        <section class="section-pad section-ice">
-          <div class="container-page">
-            <div class="section-header section-header--center">
-              ${testHead.eyebrow ? `<span class="bb-eyebrow-light">${escapeHtml(testHead.eyebrow)}</span>` : ""}
-              <h2 class="heading-h2" style="margin-top:6px;">${escapeHtml(testHead.heading || "")}</h2>
-              ${testHead.subheading ? `<p>${escapeHtml(testHead.subheading)}</p>` : ""}
-            </div>
-            <div class="ts-testimonials-grid">
-              ${testimonials
-                .map(
-                  (t) => `
-                  <article class="ts-testimonial-card">
-                    <div class="ts-stars" aria-label="${escapeHtml(t.rating || 5)} out of 5 stars">${renderStars(t.rating)}</div>
-                    <h3>${escapeHtml(t.headline || "")}</h3>
-                    <blockquote>“${escapeHtml(t.quote || "")}”</blockquote>
-                    <div class="ts-testimonial-author">
-                      ${
-                        t.avatarUrl
-                          ? `<img class="ts-testimonial-avatar" src="${escapeHtml(resolveAssetUrl(t.avatarUrl))}" alt="${escapeHtml(t.authorName)}" loading="lazy" />`
-                          : ""
-                      }
-                      <div>
-                        <div class="ts-testimonial-name">${escapeHtml(t.authorName)}</div>
-                        <div class="ts-testimonial-role">${escapeHtml([t.role, t.company, t.location].filter(Boolean).join(" · "))}</div>
-                      </div>
-                    </div>
-                  </article>`
-                )
-                .join("")}
-            </div>
-          </div>
-        </section>`
-        : ""
-    }
-
-    <!-- 9. Homepage FAQ Preview -->
-    ${
-      homeFaqs.length > 0
-        ? `
-        <section class="section-pad section-white">
-          <div class="container-page">
-            <div class="section-header section-header--center">
-              ${cms.pages?.faq?.eyebrow ? `<span class="bb-eyebrow-light">${escapeHtml(cms.pages.faq.eyebrow)}</span>` : ""}
-              <h2 class="heading-h2" style="margin-top:6px;">${escapeHtml(cms.pages?.faq?.heading || "Frequently Asked Questions")}</h2>
-            </div>
-            <div class="ts-faq-list" id="home-faq-list">
-              ${homeFaqs
-                .map(
-                  (f, idx) => `
-                  <div class="ts-faq-item ${idx === 0 ? "is-open" : ""}">
-                    <button type="button" class="ts-faq-trigger" aria-expanded="${idx === 0 ? "true" : "false"}">
-                      <span>${escapeHtml(f.question)}</span>
-                      <svg class="ts-faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-                    </button>
-                    <div class="ts-faq-body">${escapeHtml(f.answer)}</div>
-                  </div>`
-                )
-                .join("")}
-            </div>
-            <div style="text-align:center;margin-top:24px;">
-              <a href="${escapeHtml(resolveRouteHref("/faq"))}" class="btn btn-outline-navy btn-sm">View All FAQs →</a>
-            </div>
-          </div>
-        </section>`
-        : ""
-    }
-
-    <!-- 10. Bottom Quote Banner -->
-    <section class="ts-banner-cta bb-cta-strip dark-surface">
-      ${
-        quoteBanner.backgroundImageUrl
-          ? `<img class="ts-banner-cta__bg" src="${escapeHtml(resolveAssetUrl(quoteBanner.backgroundImageUrl))}" alt="${escapeHtml(quoteBanner.backgroundImageAlt || "")}" loading="lazy" />`
-          : ""
-      }
-      <div class="container-page ts-banner-cta__inner">
-        <div class="ts-banner-cta__copy">
-          ${quoteBanner.eyebrow ? `<span class="bb-eyebrow-dark">${escapeHtml(quoteBanner.eyebrow)}</span>` : ""}
-          <h2 class="heading-h2">${escapeHtml(quoteBanner.heading || "")}</h2>
-          ${quoteBanner.body ? `<p>${escapeHtml(quoteBanner.body)}</p>` : ""}
-        </div>
-        <div class="ts-banner-cta__actions">
-          ${
-            quoteBanner.ctaLabel
-              ? `<a href="${escapeHtml(resolveRouteHref(quoteBanner.ctaHref || "/get-a-quote"))}" class="btn btn-white btn-lg">${escapeHtml(quoteBanner.ctaLabel)}</a>`
-              : ""
-          }
-          <a href="${escapeHtml(waHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg">${escapeHtml(quoteBanner.whatsappCtaLabel || `WhatsApp ${cms.siteSettings?.whatsapp || ""}`)}</a>
-        </div>
-      </div>
-    </section>
   `;
 
   // Bind featured product cards (swatches, Quick View, Quick Add)
