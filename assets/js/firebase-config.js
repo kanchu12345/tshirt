@@ -160,15 +160,19 @@ export async function getFirebaseAuth() {
 /**
  * Returns the singleton Cloud Firestore instance.
  */
+export const FIRESTORE_DATABASE_ID = "default";
+
 export async function getFirestoreDb() {
   if (_firestoreDb) return _firestoreDb;
   const [app, sdk] = await Promise.all([getFirebaseApp(), loadFirebaseFirestoreSdk()]);
   try {
-    _firestoreDb = sdk.initializeFirestore(app, {
-      experimentalAutoDetectLongPolling: true
-    });
+    _firestoreDb = sdk.initializeFirestore(
+      app,
+      { experimentalAutoDetectLongPolling: true },
+      FIRESTORE_DATABASE_ID
+    );
   } catch {
-    _firestoreDb = sdk.getFirestore(app);
+    _firestoreDb = sdk.getFirestore(app, FIRESTORE_DATABASE_ID);
   }
   return _firestoreDb;
 }
