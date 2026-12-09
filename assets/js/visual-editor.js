@@ -6,10 +6,21 @@
  * auto-publishes straight to Firebase Firestore.
  */
 
-import { saveCmsSection, uploadMediaFile } from "./cms-client.js";
+import { deriveWhatsAppFields, saveCmsSection, uploadMediaFile } from "./cms-client.js";
 import { FIREBASE_CONFIG, getFirebaseAuth, isAdminEmailAllowed } from "./firebase-config.js";
 import { resolveAssetUrl, resolveRouteHref } from "./path-utils.js";
 import { escapeHtml, showToast } from "./store.js";
+
+const EDITABLE_PAGES = [
+  { label: "🏠 Home Page", href: "/?edit=1" },
+  { label: "🛍️ Shop / Catalog", href: "/shop?edit=1" },
+  { label: "🏢 About Us", href: "/about?edit=1" },
+  { label: "📋 Custom Orders & Quote", href: "/custom-orders?edit=1" },
+  { label: "🖼️ Portfolio Gallery", href: "/gallery?edit=1" },
+  { label: "📏 Size Guide", href: "/size-guide?edit=1" },
+  { label: "📞 Contact Us", href: "/contact?edit=1" },
+  { label: "❓ FAQ Page", href: "/faq?edit=1" }
+];
 
 const FIRESTORE_RULES_SNIPPET = `rules_version = '2';
 service cloud.firestore {
@@ -209,20 +220,44 @@ export async function initVisualEditor(cms) {
   const draft = structuredClone(cms);
   const dirtySections = new Set();
 
+  const isEmbed = new URLSearchParams(window.location.search).get("embed") === "1";
+  const curPath = window.location.pathname.toLowerCase();
+  const pageOptionsHtml = EDITABLE_PAGES.map((p) => {
+    const targetUrl = resolveRouteHref(isEmbed ? `${p.href}&embed=1` : p.href);
+    const pageFile = p.href.split("?")[0] === "/" ? "index.html" : `${p.href.split("?")[0].slice(1)}.html`;
+    const isSel =
+      curPath.endsWith(`/${pageFile}`) ||
+      (pageFile === "index.html" && (curPath.endsWith("/") || curPath.endsWith("/tshirt")));
+    return `<option value="${escapeHtml(targetUrl)}" ${isSel ? "selected" : ""}>${escapeHtml(p.label)}</option>`;
+  }).join("");
+
   const bar = document.createElement("div");
   bar.className = "ts-ve-bar";
   bar.innerHTML = `
     <div class="ts-ve-bar__left">
-      <span class="ts-ve-badge">VISUAL EDIT MODE</span>
-      <span>Click any text or image on the page to edit, upload, or delete</span>
+      <span class="ts-ve-badge">LIVE EDITOR</span>
+      <select id="ts-ve-page-select" style="background:#2A2A2A;color:#fff;border:1px solid #444;border-radius:5px;padding:5px 10px;font-size:0.82rem;font-weight:700;cursor:pointer;">
+        ${pageOptionsHtml}
+      </select>
+      <span style="font-weight:500;opacity:0.9;">Click any dashed text or image to change it</span>
     </div>
     <div class="ts-ve-bar__actions">
       <button type="button" class="ts-ve-btn ts-ve-btn--save" id="ts-ve-save">Save &amp; Publish</button>
-      <a href="${escapeHtml(resolveRouteHref("/admin"))}" class="ts-ve-btn ts-ve-btn--ghost">Full Admin</a>
-      <button type="button" class="ts-ve-btn ts-ve-btn--ghost" id="ts-ve-exit">Exit</button>
+      ${
+        isEmbed
+          ? ""
+          : `<a href="${escapeHtml(resolveRouteHref("/admin"))}" class="ts-ve-btn ts-ve-btn--ghost">Admin Panel</a>
+             <button type="button" class="ts-ve-btn ts-ve-btn--ghost" id="ts-ve-exit">Exit</button>`
+      }
     </div>
   `;
   document.body.prepend(bar);
+
+  bar.querySelector("#ts-ve-page-select")?.addEventListener("change", (e) => {
+    if (e.target?.value) {
+      window.location.href = e.target.value;
+    }
+  });
 
   const saveBtn = bar.querySelector("#ts-ve-save");
   const updateSaveLabel = () => {
@@ -371,18 +406,44 @@ export async function initVisualEditor(cms) {
 
     const applyValue = async (nextVal) => {
       setByPath(draft, path, nextVal);
+
+      // Keep linked fields synced when edited visually
+      if (path === "siteSettings.whatsapp" || path === "siteSettings.phone") {
+        const wa = deriveWhatsAppFields(draft.siteSettings?.whatsapp || draft.siteSettings?.phone);
+        if (wa) {
+          Object.assign(draft.siteSettings, wa);
+        }
+      }
+      if (path === "siteSettings.headerCtaText" && draft.navigation?.ctaButton) {
+        draft.navigation.ctaButton.label = nextVal;
+      }
+      if (path === "homeSections.welcomeAbout.imageUrl") {
+        draft.homeSections.welcomeAbout.primaryImageUrl = nextVal;
+      }
+      if (path.startsWith("pages.customOrders.") && draft.pages?.getAQuote) {
+        const subKey = path.slice("pages.customOrders.".length);
+        if (!subKey.includes(".")) {
+          draft.pages.getAQuote[subKey] = nextVal;
+        }
+      }
+
       dirtySections.add(section);
       updateSaveLabel();
-      if (type === "image") {
-        if (el.tagName === "IMG") {
-          el.src = nextVal ? resolveAssetUrl(nextVal) : "";
-          el.style.opacity = nextVal ? "1" : "0.15";
+
+      // Update ALL elements on the current page sharing the same data-cms-path!
+      document.querySelectorAll(`[data-cms-path="${CSS.escape(path)}"]`).forEach((node) => {
+        if (type === "image") {
+          if (node.tagName === "IMG") {
+            node.src = nextVal ? resolveAssetUrl(nextVal) : "";
+            node.style.opacity = nextVal ? "1" : "0.15";
+          }
+        } else if (node.classList.contains("ts-need-heading")) {
+          node.innerHTML = formatHighlightHeadingHtml(nextVal);
+        } else {
+          node.textContent = nextVal;
         }
-      } else if (el.classList.contains("ts-need-heading")) {
-        el.innerHTML = formatHighlightHeadingHtml(nextVal);
-      } else {
-        el.textContent = nextVal;
-      }
+      });
+
       closeModal();
       await publishDirtySections(section);
     };

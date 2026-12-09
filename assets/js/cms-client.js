@@ -26,7 +26,8 @@ import {
   isValidSriLankaMobile,
   makeId,
   normalizeSriLankaPhone,
-  sanitizeFilename
+  sanitizeFilename,
+  slugify
 } from "./format.js";
 import { resolvePath } from "./path-utils.js";
 
@@ -166,6 +167,186 @@ function stripUndefined(value) {
   return value;
 }
 
+export function deriveWhatsAppFields(rawWhatsappOrPhone) {
+  const digits = String(rawWhatsappOrPhone || "").replace(/\D/g, "");
+  if (!digits) {
+    return null;
+  }
+  let localDigits = digits;
+  let intlDigits = digits;
+  if (digits.startsWith("94") && digits.length === 11) {
+    localDigits = `0${digits.slice(2)}`;
+    intlDigits = digits;
+  } else if (digits.startsWith("0") && digits.length === 10) {
+    localDigits = digits;
+    intlDigits = `94${digits.slice(1)}`;
+  } else if (digits.length === 9) {
+    localDigits = `0${digits}`;
+    intlDigits = `94${digits}`;
+  }
+  const prettyLocal =
+    localDigits.length === 10
+      ? `${localDigits.slice(0, 3)} ${localDigits.slice(3, 6)} ${localDigits.slice(6)}`
+      : String(rawWhatsappOrPhone || "").trim();
+  return {
+    whatsapp: prettyLocal,
+    whatsappRaw: localDigits,
+    whatsappInternational: intlDigits,
+    whatsappUrl: `https://wa.me/${intlDigits}`
+  };
+}
+
+function unifyLinkedSnapshotFields(s) {
+  const settings = s.siteSettings || {};
+
+  // 1. Single source of truth for WhatsApp & Phone formats
+  const waSource = settings.whatsapp || settings.whatsappRaw || settings.phone || "";
+  const derivedWa = deriveWhatsAppFields(waSource);
+  if (derivedWa) {
+    settings.whatsapp = settings.whatsapp || derivedWa.whatsapp;
+    settings.whatsappRaw = derivedWa.whatsappRaw;
+    settings.whatsappInternational = derivedWa.whatsappInternational;
+    settings.whatsappUrl = derivedWa.whatsappUrl;
+    if (settings.socialLinks && typeof settings.socialLinks === "object") {
+      settings.socialLinks.whatsapp = derivedWa.whatsappUrl;
+    }
+  }
+
+  // 2. Single source of truth for Header CTA button (siteSettings <-> navigation.ctaButton)
+  if (s.navigation) {
+    if (settings.headerCtaText) {
+      s.navigation.ctaButton = {
+        label: settings.headerCtaText,
+        href: settings.headerCtaHref || s.navigation.ctaButton?.href || "/custom-orders"
+      };
+    } else if (s.navigation.ctaButton?.label) {
+      settings.headerCtaText = s.navigation.ctaButton.label;
+      settings.headerCtaHref = s.navigation.ctaButton.href || "/custom-orders";
+    }
+
+    // Mobile drawer quick WhatsApp CTA always uses current WhatsApp number
+    if (settings.whatsappUrl) {
+      s.navigation.mobileQuickCta = {
+        label: `WhatsApp ${settings.whatsapp || ""}`.trim(),
+        href: settings.whatsappUrl
+      };
+    }
+  }
+
+  // 3. Single source of truth for Categories -> Top Header Dropdowns & Footer Category Links
+  const activeCats = [...(s.categories || [])]
+    .filter((c) => c && c.slug && c.isVisible !== false)
+    .sort((a, b) => (Number(a.displayOrder) || 99) - (Number(b.displayOrder) || 99));
+
+  if (activeCats.length > 0 && s.navigation) {
+    const existingNavCats = Array.isArray(s.navigation.mainCategories)
+      ? s.navigation.mainCategories
+      : [];
+
+    s.navigation.mainCategories = activeCats.map((cat) => {
+      const prevNav = existingNavCats.find((m) => m.slug === cat.slug);
+      const catSubs = Array.isArray(cat.subcategories) ? cat.subcategories.filter(Boolean) : [];
+      let subcategories = [];
+      if (catSubs.length > 0) {
+        subcategories = catSubs.map((subLabel) => {
+          const sSlug = slugify(subLabel);
+          const existingSub = (prevNav?.subcategories || []).find(
+            (ps) => ps.slug === sSlug || ps.label === subLabel
+          );
+          return {
+            label: subLabel,
+            slug: sSlug,
+            href: existingSub?.href || `/shop/${cat.slug}?style=${sSlug}`
+          };
+        });
+      } else if (Array.isArray(prevNav?.subcategories)) {
+        subcategories = prevNav.subcategories;
+      }
+      return {
+        id: cat.id || prevNav?.id || `cat-${cat.slug}`,
+        label: cat.name,
+        slug: cat.slug,
+        href: `/shop/${cat.slug}`,
+        isVisible: cat.isVisible !== false,
+        subcategories
+      };
+    });
+
+    // Keep Footer "Find It Fast" / category column automatically synced with active categories
+    if (Array.isArray(s.navigation.footerColumns)) {
+      s.navigation.footerColumns = s.navigation.footerColumns.map((col, idx) => {
+        const isCatCol =
+          /find it fast|categor|products|apparel/i.test(String(col?.title || "")) ||
+          (Array.isArray(col?.links) &&
+            col.links.length > 0 &&
+            col.links.every((l) => String(l?.href || "").startsWith("/shop/")));
+        if (isCatCol) {
+          return {
+            ...col,
+            links: activeCats.map((c) => ({
+              label: c.name,
+              href: `/shop/${c.slug}`
+            }))
+          };
+        }
+        // Sync first footer column title with Brand Name if it holds brand links
+        if (idx === 0 && settings.brandName) {
+          return {
+            ...col,
+            title: settings.brandName
+          };
+        }
+        return col;
+      });
+    }
+  }
+
+  // 4. Sync Welcome left photo (imageUrl <-> primaryImageUrl) & Phone Trust Pillar
+  if (s.homeSections) {
+    const w = s.homeSections.welcomeAbout;
+    if (w && typeof w === "object") {
+      const leftImg = w.imageUrl || w.primaryImageUrl || "";
+      w.imageUrl = leftImg;
+      w.primaryImageUrl = leftImg;
+    }
+    const items = s.homeSections.trustPillars?.items;
+    if (Array.isArray(items) && settings.phone) {
+      items.forEach((item) => {
+        if (
+          item &&
+          String(item.icon || "").toLowerCase() === "phone" &&
+          /^\+?\d[\d\s-]{7,}$/.test(String(item.description || "").trim())
+        ) {
+          item.description = settings.phone;
+        }
+      });
+    }
+  }
+
+  // 5. Sync Address, Hours & Custom Orders <-> Get a Quote across inner pages
+  if (s.pages && typeof s.pages === "object") {
+    if (s.pages.about?.locationHighlight) {
+      if (settings.address) s.pages.about.locationHighlight.address = settings.address;
+      if (settings.openingHours) s.pages.about.locationHighlight.hours = settings.openingHours;
+    }
+    if (s.pages.customOrders) {
+      const co = s.pages.customOrders;
+      s.pages.getAQuote = {
+        ...(s.pages.getAQuote || {}),
+        eyebrow: co.eyebrow || s.pages.getAQuote?.eyebrow || "Custom & Bulk Orders",
+        heading: co.heading || s.pages.getAQuote?.heading || "Custom Apparel & Bulk Quote",
+        subtitle: co.subtitle || s.pages.getAQuote?.subtitle || "",
+        bannerImageUrl: co.bannerImageUrl || s.pages.getAQuote?.bannerImageUrl || "",
+        formHeading: co.formHeading || s.pages.getAQuote?.formHeading || "Request a Free Quotation",
+        formSubheading: co.formSubheading || s.pages.getAQuote?.formSubheading || "",
+        submitLabel: co.submitLabel || s.pages.getAQuote?.submitLabel || "Get Instant Estimate & Send Quote"
+      };
+    }
+  }
+
+  return s;
+}
+
 function normalizeSnapshot(raw) {
   const s = raw && typeof raw === "object" ? { ...raw } : {};
   if (!s.schemaVersion) s.schemaVersion = "1.0.0";
@@ -190,7 +371,7 @@ function normalizeSnapshot(raw) {
   if (!s.pages) s.pages = {};
   if (!Array.isArray(s.mediaLibrary)) s.mediaLibrary = [];
   if (!s.updatedAt) s.updatedAt = new Date().toISOString();
-  return s;
+  return unifyLinkedSnapshotFields(s);
 }
 
 async function fetchStaticCmsJson() {

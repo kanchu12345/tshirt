@@ -27,11 +27,13 @@ async function initContactPage() {
   const telHref = `tel:${String(s.phone || "").replace(/[^\d+]/g, "")}`;
   const topics = Array.isArray(contact.topicOptions) ? contact.topicOptions : [];
 
+  const mapQuery = s.address || contact.mapEmbedQuery || "Homagama, Sri Lanka";
+
   main.innerHTML = `
     <section class="ts-page-hero dark-surface">
       ${
         contact.bannerImageUrl
-          ? `<img class="ts-page-hero__bg" src="${escapeHtml(resolveAssetUrl(contact.bannerImageUrl))}" alt="${escapeHtml(contact.bannerImageAlt || contact.heading || "")}" />`
+          ? `<img class="ts-page-hero__bg" data-cms-path="pages.contact.bannerImageUrl" data-cms-type="image" data-cms-label="Contact Page Top Banner" src="${escapeHtml(resolveAssetUrl(contact.bannerImageUrl))}" alt="${escapeHtml(contact.bannerImageAlt || contact.heading || "")}" />`
           : ""
       }
       <div class="container-page ts-page-hero__inner">
@@ -40,9 +42,9 @@ async function initContactPage() {
           <span aria-hidden="true">/</span>
           <span>Contact Us</span>
         </nav>
-        ${contact.eyebrow ? `<span class="bb-eyebrow-dark">${escapeHtml(contact.eyebrow)}</span>` : ""}
-        <h1 class="heading-h1">${escapeHtml(contact.heading || "")}</h1>
-        ${contact.subtitle ? `<p>${escapeHtml(contact.subtitle)}</p>` : ""}
+        ${contact.eyebrow ? `<span class="bb-eyebrow-dark" data-cms-path="pages.contact.eyebrow" data-cms-label="Contact Top Small Label">${escapeHtml(contact.eyebrow)}</span>` : ""}
+        <h1 class="heading-h1" data-cms-path="pages.contact.heading" data-cms-label="Contact Main Heading">${escapeHtml(contact.heading || "")}</h1>
+        ${contact.subtitle ? `<p data-cms-path="pages.contact.subtitle" data-cms-label="Contact Subtitle">${escapeHtml(contact.subtitle)}</p>` : ""}
       </div>
     </section>
 
@@ -52,14 +54,14 @@ async function initContactPage() {
           <!-- Left: Workshop Details -->
           <div style="display:flex;flex-direction:column;gap:20px;">
             <div class="ts-card ts-card--navy dark-surface">
-              <span class="bb-eyebrow-dark">Homagama Workshop</span>
-              <h2 class="heading-h3" style="color:#fff;margin-top:10px;">${escapeHtml(contact.contactDetailsHeading || "Workshop & Direct Channels")}</h2>
+              <span class="bb-eyebrow-dark">${escapeHtml(s.city || "Workshop")}</span>
+              <h2 class="heading-h3" style="color:#fff;margin-top:10px;" data-cms-path="pages.contact.contactDetailsHeading" data-cms-label="Contact Card Heading">${escapeHtml(contact.contactDetailsHeading || "Workshop & Direct Channels")}</h2>
               <div style="margin-top:16px;display:flex;flex-direction:column;gap:12px;font-size:0.9rem;color:var(--text-on-dark-body);">
-                <div><strong style="color:#fff;">Address:</strong><br/>${escapeHtml(s.address || "")}</div>
-                <div><strong style="color:#fff;">Phone / WhatsApp:</strong><br/><a href="${escapeHtml(telHref)}" class="font-mono" style="color:var(--bb-sky);">${escapeHtml(s.phone || "")}</a> (${escapeHtml(s.whatsapp || "")})</div>
-                <div><strong style="color:#fff;">Email:</strong><br/><a href="mailto:${escapeHtml(s.email || "")}" style="color:var(--bb-sky);">${escapeHtml(s.email || "")}</a></div>
-                <div><strong style="color:#fff;">Hours:</strong><br/>${escapeHtml(s.openingHours || "")}</div>
-                ${s.pickupNote ? `<div style="font-size:0.82rem;color:var(--bb-silver);">${escapeHtml(s.pickupNote)}</div>` : ""}
+                <div><strong style="color:#fff;">Address:</strong><br/><span data-cms-path="siteSettings.address" data-cms-label="Workshop Address (Auto-updates All Pages)">${escapeHtml(s.address || "")}</span></div>
+                <div><strong style="color:#fff;">Phone / WhatsApp:</strong><br/><a href="${escapeHtml(telHref)}" class="font-mono" style="color:var(--bb-sky);" data-cms-path="siteSettings.phone" data-cms-label="Phone Number (Auto-updates All Pages)">${escapeHtml(s.phone || "")}</a> (<span data-cms-path="siteSettings.whatsapp" data-cms-label="WhatsApp Number (Auto-updates All Pages)">${escapeHtml(s.whatsapp || "")}</span>)</div>
+                <div><strong style="color:#fff;">Email:</strong><br/><a href="mailto:${escapeHtml(s.email || "")}" style="color:var(--bb-sky);" data-cms-path="siteSettings.email" data-cms-label="Contact Email (Auto-updates All Pages)">${escapeHtml(s.email || "")}</a></div>
+                <div><strong style="color:#fff;">Hours:</strong><br/><span data-cms-path="siteSettings.openingHours" data-cms-label="Opening Hours (Auto-updates All Pages)">${escapeHtml(s.openingHours || "")}</span></div>
+                ${s.pickupNote ? `<div style="font-size:0.82rem;color:var(--bb-silver);" data-cms-path="siteSettings.pickupNote" data-cms-label="Workshop Pickup Note">${escapeHtml(s.pickupNote)}</div>` : ""}
               </div>
               <div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;">
                 <a href="${escapeHtml(waHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">WhatsApp Now</a>
@@ -72,12 +74,12 @@ async function initContactPage() {
             </div>
 
             ${
-              contact.mapEmbedQuery
+              mapQuery
                 ? `
                 <div class="ts-card" style="padding:0;overflow:hidden;">
                   <iframe
-                    title="Thread &amp; Stitch Homagama Workshop Map"
-                    src="https://maps.google.com/maps?q=${encodeURIComponent(contact.mapEmbedQuery.replace(/\+/g, " "))}&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                    title="${escapeHtml(s.brandName || "Thread & Stitch")} Workshop Map"
+                    src="https://maps.google.com/maps?q=${encodeURIComponent(mapQuery.replace(/\+/g, " "))}&t=&z=14&ie=UTF8&iwloc=&output=embed"
                     style="width:100%;height:260px;border:0;display:block;"
                     loading="lazy"
                     referrerpolicy="no-referrer-when-downgrade"
@@ -89,8 +91,8 @@ async function initContactPage() {
 
           <!-- Right: Contact Form -->
           <div class="ts-card">
-            <h2 class="heading-h2">${escapeHtml(contact.formHeading || "Send Us a Message")}</h2>
-            <p class="text-secondary" style="margin:6px 0 20px;">${escapeHtml(contact.formSubheading || "")}</p>
+            <h2 class="heading-h2" data-cms-path="pages.contact.formHeading" data-cms-label="Contact Form Heading">${escapeHtml(contact.formHeading || "Send Us a Message")}</h2>
+            <p class="text-secondary" style="margin:6px 0 20px;" data-cms-path="pages.contact.formSubheading" data-cms-label="Contact Form Subheading">${escapeHtml(contact.formSubheading || "")}</p>
             <div id="contact-feedback" aria-live="polite" style="margin-bottom:14px;"></div>
 
             <form id="ts-contact-form" class="ts-form-grid" novalidate>

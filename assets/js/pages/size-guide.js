@@ -32,9 +32,9 @@ async function initSizeGuidePage() {
             <span aria-hidden="true">/</span>
             <span>Size Guide</span>
           </nav>
-          ${sg.eyebrow ? `<span class="bb-eyebrow-dark">${escapeHtml(sg.eyebrow)}</span>` : ""}
-          <h1 class="heading-h1">${escapeHtml(sg.heading || "Size Guide")}</h1>
-          ${sg.subtitle ? `<p>${escapeHtml(sg.subtitle)}</p>` : ""}
+          ${sg.eyebrow ? `<span class="bb-eyebrow-dark" data-cms-path="pages.sizeGuide.eyebrow" data-cms-label="Size Guide Small Label">${escapeHtml(sg.eyebrow)}</span>` : ""}
+          <h1 class="heading-h1" data-cms-path="pages.sizeGuide.heading" data-cms-label="Size Guide Main Heading">${escapeHtml(sg.heading || "Size Guide")}</h1>
+          ${sg.subtitle ? `<p data-cms-path="pages.sizeGuide.subtitle" data-cms-label="Size Guide Subtitle">${escapeHtml(sg.subtitle)}</p>` : ""}
         </div>
       </section>
 
@@ -43,7 +43,7 @@ async function initSizeGuidePage() {
           <div class="ts-card" style="margin-bottom:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">
             <div style="max-width:560px;">
               <strong style="font-family:var(--font-display);color:var(--bb-navy-deep);">How to Measure Flat-Lay</strong>
-              <p class="text-secondary" style="margin:4px 0 0;font-size:0.875rem;">${escapeHtml(sg.flatLayTip || "")}</p>
+              <p class="text-secondary" style="margin:4px 0 0;font-size:0.875rem;" data-cms-path="pages.sizeGuide.flatLayTip" data-cms-label="How to Measure Tip">${escapeHtml(sg.flatLayTip || "")}</p>
             </div>
             <div class="ts-pills-row" style="margin:0;">
               <button type="button" class="ts-pill-btn ${unit === "cm" ? "is-active" : ""}" data-unit="cm">Centimeters (cm)</button>
@@ -91,14 +91,14 @@ async function initSizeGuidePage() {
             })
             .join("")}
 
-          <div class="ts-alert ts-alert--info" style="margin-bottom:20px;">
+          <div class="ts-alert ts-alert--info" style="margin-bottom:20px;" data-cms-path="pages.sizeGuide.garmentVsBodyNote" data-cms-label="Measurement Tolerance Note">
             ${escapeHtml(sg.garmentVsBodyNote || "")}
           </div>
 
           <div class="ts-card ts-card--navy dark-surface" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;">
             <div style="max-width:580px;">
               <h3 class="heading-h3" style="color:#fff;">Need a Physical Size Set?</h3>
-              <p style="margin:6px 0 0;color:var(--text-on-dark-body);font-size:0.9rem;">${escapeHtml(sg.exchangeReassurance || "")}</p>
+              <p style="margin:6px 0 0;color:var(--text-on-dark-body);font-size:0.9rem;" data-cms-path="pages.sizeGuide.exchangeReassurance" data-cms-label="Physical Sample Size Set Note">${escapeHtml(sg.exchangeReassurance || "")}</p>
             </div>
             <a href="${escapeHtml(waHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">WhatsApp ${escapeHtml(s.whatsapp || "")}</a>
           </div>

@@ -61,6 +61,22 @@ export async function renderAdminOverview(container, ctx) {
     const selected = inquiries.find((i) => i.id === selectedId) || null;
 
     container.innerHTML = `
+      <!-- Quick Action Guide Cards -->
+      <div class="admin-grid-3" style="margin-bottom:20px;">
+        <a href="#catalog" class="admin-panel" style="margin:0;text-decoration:none;border-left:4px solid #B3D236;display:block;transition:transform 120ms ease;">
+          <div style="font-weight:800;font-size:0.98rem;color:var(--bb-navy-deep);">👕 T-Shirts &amp; Categories</div>
+          <p class="text-secondary" style="margin:6px 0 0;font-size:0.82rem;">Add T-shirts, colour photos, prices &amp; menu categories (${(cms.products || []).length} products, ${(cms.categories || []).length} categories).</p>
+        </a>
+        <a href="#pages" class="admin-panel" style="margin:0;text-decoration:none;border-left:4px solid var(--bb-cobalt);display:block;transition:transform 120ms ease;">
+          <div style="font-weight:800;font-size:0.98rem;color:var(--bb-navy-deep);">🎨 Edit Website Pages Visually</div>
+          <p class="text-secondary" style="margin:6px 0 0;font-size:0.82rem;">See any page live (Home, About, Size Guide, Gallery, Contact) and click text or photos to edit.</p>
+        </a>
+        <a href="#settings" class="admin-panel" style="margin:0;text-decoration:none;border-left:4px solid #10B981;display:block;transition:transform 120ms ease;">
+          <div style="font-weight:800;font-size:0.98rem;color:var(--bb-navy-deep);">⚙️ Logo, Phone &amp; Address</div>
+          <p class="text-secondary" style="margin:6px 0 0;font-size:0.82rem;">Change once &rarr; automatically updates Header, Footer, Contact Page, Map &amp; WhatsApp buttons.</p>
+        </a>
+      </div>
+
       <div class="admin-kpi-grid">
         <div class="admin-kpi-card">
           <div class="admin-kpi-card__label">Active Products</div>

@@ -31,10 +31,10 @@ function renderBrandLogo(siteSettings, surface = "light", className = "ts-brand-
   const brandName = siteSettings?.brandName || "Thread & Stitch";
 
   if (!resolved) {
-    return `<span style="font-weight:800;">${escapeHtml(brandName)}</span>`;
+    return `<span style="font-weight:800;" data-cms-path="siteSettings.brandName" data-cms-label="Store Brand Name (Updates All Pages)">${escapeHtml(brandName)}</span>`;
   }
   return `
-    <img src="${escapeHtml(resolved)}" alt="${escapeHtml(siteSettings?.logoAlt || brandName)}" class="${escapeHtml(className)}" />
+    <img src="${escapeHtml(resolved)}" alt="${escapeHtml(siteSettings?.logoAlt || brandName)}" class="${escapeHtml(className)}" data-cms-path="siteSettings.logoImageUrl" data-cms-type="image" data-cms-label="Store Logo (Updates Header & Footer)" />
     <span class="sr-only">${escapeHtml(brandName)}</span>
   `;
 }
@@ -82,7 +82,7 @@ function renderAnnouncementBar(cms) {
             }
           </div>
 
-          <div class="ts-utility-center">
+          <div class="ts-utility-center" data-cms-path="siteSettings.announcementBar.primary" data-cms-label="Top Announcement Bar Text">
             ${escapeHtml(s.announcementBar?.primary || s.address || "")}
           </div>
 
@@ -139,7 +139,7 @@ function renderHeader(cms) {
 
           ${
             ctaLabel
-              ? `<a href="${escapeHtml(ctaHref)}" class="btn btn-primary ts-header-cta">${escapeHtml(ctaLabel)}</a>`
+              ? `<a href="${escapeHtml(ctaHref)}" class="btn btn-primary ts-header-cta" data-cms-path="siteSettings.headerCtaText" data-cms-label="Top Right Header Button Text">${escapeHtml(ctaLabel)}</a>`
               : ""
           }
         </div>
@@ -261,7 +261,7 @@ function renderFooter(cms) {
             <a href="${escapeHtml(resolveRouteHref("/"))}" style="display:inline-flex;align-items:center;gap:10px;">
               ${renderBrandLogo(s, "dark", "ts-footer__logo")}
             </a>
-            <p class="ts-footer__desc">${escapeHtml(s.footerDescription || "")}</p>
+            <p class="ts-footer__desc" data-cms-path="siteSettings.footerDescription" data-cms-label="Footer About Text">${escapeHtml(s.footerDescription || "")}</p>
             <div class="ts-footer__actions">
               <a href="${escapeHtml(waHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">
                 <span>WhatsApp ${escapeHtml(s.whatsapp || "")}</span>
@@ -300,7 +300,7 @@ function renderFooter(cms) {
               s.address
                 ? `<div class="ts-footer-contact-item">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-                    <span>${escapeHtml(s.address)}</span>
+                    <span data-cms-path="siteSettings.address" data-cms-label="Workshop Address (Auto-updates All Pages)">${escapeHtml(s.address)}</span>
                   </div>`
                 : ""
             }
@@ -308,7 +308,7 @@ function renderFooter(cms) {
               s.phone
                 ? `<div class="ts-footer-contact-item">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                    <a href="${escapeHtml(telHref)}" class="font-mono" style="color:inherit;">${escapeHtml(s.phone)}</a>
+                    <a href="${escapeHtml(telHref)}" class="font-mono" style="color:inherit;" data-cms-path="siteSettings.phone" data-cms-label="Phone Number (Auto-updates All Pages)">${escapeHtml(s.phone)}</a>
                   </div>`
                 : ""
             }
@@ -316,7 +316,7 @@ function renderFooter(cms) {
               s.email
                 ? `<div class="ts-footer-contact-item">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                    <a href="mailto:${escapeHtml(s.email)}" class="wrap-anywhere" style="color:inherit;">${escapeHtml(s.email)}</a>
+                    <a href="mailto:${escapeHtml(s.email)}" class="wrap-anywhere" style="color:inherit;" data-cms-path="siteSettings.email" data-cms-label="Contact Email (Auto-updates All Pages)">${escapeHtml(s.email)}</a>
                   </div>`
                 : ""
             }
@@ -324,7 +324,7 @@ function renderFooter(cms) {
               s.openingHours
                 ? `<div class="ts-footer-contact-item">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                    <span>${escapeHtml(s.openingHours)}</span>
+                    <span data-cms-path="siteSettings.openingHours" data-cms-label="Opening Hours (Auto-updates All Pages)">${escapeHtml(s.openingHours)}</span>
                   </div>`
                 : ""
             }
@@ -569,7 +569,7 @@ export async function initStorefrontShell({ activePage = "home", seoContext = {}
     const params = new URLSearchParams(window.location.search);
     if (params.get("edit") === "1") {
       setTimeout(() => {
-        import("./visual-editor.js?v=20261209k")
+        import("./visual-editor.js?v=20261209v2")
           .then((mod) => mod.initVisualEditor(cms))
           .catch((err) => console.error("[VisualEditor]", err));
       }, 150);

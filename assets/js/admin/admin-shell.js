@@ -1,5 +1,5 @@
 /**
- * Thread & Stitch — Admin CMS Studio Shell, Router, Seed Utility & Reusable MediaPickerModal
+ * Thread & Stitch — Simplified, Visual-First Admin Studio Shell
  */
 
 import {
@@ -16,23 +16,24 @@ import { escapeHtml, showToast } from "../store.js";
 import { requireAdminAuth, signOutAdmin } from "./admin-auth.js";
 import { renderAdminCatalog } from "./admin-catalog.js";
 import { renderAdminContent } from "./admin-content.js";
-import { renderAdminHome } from "./admin-home.js";
 import { renderAdminMedia } from "./admin-media.js";
-import { renderAdminNavigation } from "./admin-navigation.js";
 import { renderAdminOverview } from "./admin-overview.js";
 import { renderAdminPages } from "./admin-pages.js";
 import { renderAdminSettings } from "./admin-settings.js";
 
 const TABS = [
-  { id: "overview", label: "Overview & Inbox", render: renderAdminOverview },
-  { id: "settings", label: "Site Settings", render: renderAdminSettings },
-  { id: "navigation", label: "Navigation & Footer", render: renderAdminNavigation },
-  { id: "home", label: "Home Page Builder", render: renderAdminHome },
-  { id: "catalog", label: "Products & Categories", render: renderAdminCatalog },
-  { id: "pages", label: "Inner Pages & Gallery", render: renderAdminPages },
-  { id: "content", label: "Clients, Reviews & FAQs", render: renderAdminContent },
-  { id: "media", label: "Media Library", render: renderAdminMedia }
+  { id: "overview", label: "📥 Orders & Messages", render: renderAdminOverview },
+  { id: "catalog", label: "👕 T-Shirts & Categories", render: renderAdminCatalog },
+  { id: "pages", label: "🎨 Edit Website Pages", render: renderAdminPages },
+  { id: "content", label: "⭐ Reviews, Logos & FAQs", render: renderAdminContent },
+  { id: "settings", label: "⚙️ Store Info & Contact", render: renderAdminSettings },
+  { id: "media", label: "🖼️ Uploaded Photos", render: renderAdminMedia }
 ];
+
+const TAB_ALIASES = {
+  home: "pages",
+  navigation: "settings"
+};
 
 let currentCms = null;
 let currentUser = null;
@@ -49,8 +50,8 @@ export function renderMediaPickerField({ id, label, value = "", placeholder = "/
             ? `<img src="${escapeHtml(previewSrc)}" alt="" class="admin-media-thumb" data-media-preview-for="${escapeHtml(id)}" />`
             : `<div class="admin-media-thumb" data-media-preview-for="${escapeHtml(id)}" style="display:flex;align-items:center;justify-content:center;font-size:0.7rem;color:var(--text-muted);">No img</div>`
         }
-        <input class="ts-input" style="flex:1;min-width:180px;" id="${escapeHtml(id)}" name="${escapeHtml(id)}" value="${escapeHtml(value)}" placeholder="${escapeHtml(placeholder)}" />
-        <button type="button" class="btn btn-outline-navy btn-sm" data-open-media-picker="${escapeHtml(id)}">Choose / Upload</button>
+        <input class="ts-input" style="flex:1;min-width:160px;" id="${escapeHtml(id)}" name="${escapeHtml(id)}" value="${escapeHtml(value)}" placeholder="${escapeHtml(placeholder)}" />
+        <button type="button" class="btn btn-primary btn-sm" data-open-media-picker="${escapeHtml(id)}">Upload / Choose Photo</button>
       </div>
     </div>
   `;
@@ -95,7 +96,7 @@ export async function openMediaPickerModal({ currentUrl = "", onSelect } = {}) {
   if (!backdrop || !body) return;
 
   backdrop.classList.add("is-open");
-  body.innerHTML = `<div class="ts-loading-box"><div class="ts-spinner"></div><p>Loading Media Library...</p></div>`;
+  body.innerHTML = `<div class="ts-loading-box"><div class="ts-spinner"></div><p>Loading photos...</p></div>`;
 
   let assets = [];
   let search = "";
@@ -112,6 +113,35 @@ export async function openMediaPickerModal({ currentUrl = "", onSelect } = {}) {
 
   document.getElementById("admin-media-picker-close")?.addEventListener("click", close, { once: true });
 
+  const doUploadAndPick = async (file) => {
+    if (!file) {
+      showToast("Choose an image file first.", "error");
+      return;
+    }
+    const btn = body.querySelector("#picker-upload-btn");
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "Uploading...";
+    }
+    try {
+      const asset = await uploadMediaFile(file);
+      showToast("Photo uploaded & selected!", "success");
+      if (typeof onSelect === "function") onSelect(asset);
+      close();
+      getCmsSnapshot({ forceRefresh: true })
+        .then((snap) => {
+          currentCms = snap;
+        })
+        .catch(() => {});
+    } catch (err) {
+      showToast(err?.message || "Upload failed.", "error");
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = "Upload & Select";
+      }
+    }
+  };
+
   const renderPicker = () => {
     const q = search.trim().toLowerCase();
     const filtered = q
@@ -125,24 +155,24 @@ export async function openMediaPickerModal({ currentUrl = "", onSelect } = {}) {
 
     body.innerHTML = `
       <div class="admin-grid-2" style="margin-bottom:16px;">
-        <div style="padding:12px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);background:var(--bb-ice);">
-          <div style="font-weight:700;font-size:0.82rem;margin-bottom:6px;">Upload New Image (Auto Spark Compression)</div>
+        <div style="padding:14px;border:2px dashed var(--bb-cobalt);border-radius:var(--radius-sm);background:var(--bb-ice);">
+          <div style="font-weight:800;font-size:0.86rem;margin-bottom:6px;color:var(--bb-navy-deep);">📤 Upload New Photo from Computer</div>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
             <input type="file" id="picker-file-input" accept="image/*" style="flex:1;min-width:140px;font-size:0.82rem;" />
             <button type="button" id="picker-upload-btn" class="btn btn-primary btn-sm">Upload &amp; Select</button>
           </div>
         </div>
-        <div style="padding:12px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);background:var(--bb-ice);">
-          <div style="font-weight:700;font-size:0.82rem;margin-bottom:6px;">Add by External or Local URL</div>
+        <div style="padding:14px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);background:var(--bb-ice);">
+          <div style="font-weight:700;font-size:0.82rem;margin-bottom:6px;">🔗 Or Paste Image Link</div>
           <div style="display:flex;gap:8px;">
-            <input type="url" id="picker-ext-url" class="ts-input" style="min-height:38px;font-size:0.85rem;" placeholder="https://... or /images/..." />
-            <button type="button" id="picker-ext-btn" class="btn btn-outline-navy btn-sm">Add</button>
+            <input type="url" id="picker-ext-url" class="ts-input" style="min-height:38px;font-size:0.85rem;" placeholder="https://..." />
+            <button type="button" id="picker-ext-btn" class="btn btn-outline-navy btn-sm">Use Link</button>
           </div>
         </div>
       </div>
 
       <div style="margin-bottom:14px;">
-        <input type="search" id="picker-search" class="ts-input" value="${escapeHtml(search)}" placeholder="Filter library by filename, alt text, or folder (e.g. tshirt-lk, polo, hero)..." />
+        <input type="search" id="picker-search" class="ts-input" value="${escapeHtml(search)}" placeholder="Search existing photos (e.g. polo, navy, cap, banner)..." />
       </div>
 
       <div class="admin-media-grid" style="max-height:50dvh;overflow-y:auto;padding-right:4px;">
@@ -155,7 +185,6 @@ export async function openMediaPickerModal({ currentUrl = "", onSelect } = {}) {
               </div>
               <div class="admin-media-card__body">
                 <strong style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(a.filename || a.id)}</strong>
-                <span class="text-muted" style="font-size:0.7rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(a.url)}</span>
               </div>
             </button>`
           )
@@ -171,51 +200,35 @@ export async function openMediaPickerModal({ currentUrl = "", onSelect } = {}) {
       el?.setSelectionRange(search.length, search.length);
     });
 
-    body.querySelector("#picker-upload-btn")?.addEventListener("click", async () => {
+    // Auto-upload immediately when a file is chosen!
+    body.querySelector("#picker-file-input")?.addEventListener("change", (e) => {
+      const file = e.target?.files?.[0];
+      if (file) doUploadAndPick(file);
+    });
+
+    body.querySelector("#picker-upload-btn")?.addEventListener("click", () => {
       const file = body.querySelector("#picker-file-input")?.files?.[0];
-      if (!file) {
-        showToast("Choose an image file first.", "error");
-        return;
-      }
-      const btn = body.querySelector("#picker-upload-btn");
-      btn.disabled = true;
-      btn.textContent = "Uploading...";
-      try {
-        const asset = await uploadMediaFile(file);
-        showToast("Image uploaded & selected!", "success");
-        if (typeof onSelect === "function") onSelect(asset);
-        close();
-        getCmsSnapshot({ forceRefresh: true })
-          .then((snap) => {
-            currentCms = snap;
-          })
-          .catch(() => {});
-      } catch (err) {
-        showToast(err?.message || "Upload failed.", "error");
-        btn.disabled = false;
-        btn.textContent = "Upload & Select";
-      }
+      doUploadAndPick(file);
     });
 
     body.querySelector("#picker-ext-btn")?.addEventListener("click", async () => {
-      const url = body.querySelector("#picker-ext-url")?.value?.trim() || "";
-      if (!url) return;
+      const urlVal = body.querySelector("#picker-ext-url")?.value?.trim() || "";
+      if (!urlVal) return;
       try {
-        const asset = await registerExternalMediaUrl({ url });
-        showToast("Image URL registered!", "success");
-        currentCms = await getCmsSnapshot({ forceRefresh: true });
+        const asset = await registerExternalMediaUrl({ url: urlVal });
         if (typeof onSelect === "function") onSelect(asset);
         close();
       } catch (err) {
-        showToast(err?.message || "Could not add URL.", "error");
+        showToast(err?.message || "Invalid image URL.", "error");
       }
     });
 
-    body.querySelectorAll("[data-pick-id]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const found = assets.find((a) => a.id === btn.getAttribute("data-pick-id"));
-        if (found && typeof onSelect === "function") {
-          onSelect(found);
+    body.querySelectorAll("[data-pick-id]").forEach((card) => {
+      card.addEventListener("click", () => {
+        const id = card.getAttribute("data-pick-id");
+        const found = assets.find((x) => x.id === id);
+        if (found) {
+          if (typeof onSelect === "function") onSelect(found);
           close();
         }
       });
@@ -227,7 +240,8 @@ export async function openMediaPickerModal({ currentUrl = "", onSelect } = {}) {
 
 function getTabFromHash() {
   const raw = (window.location.hash || "#overview").replace(/^#/, "").trim();
-  return TABS.some((t) => t.id === raw) ? raw : "overview";
+  const mapped = TAB_ALIASES[raw] || raw;
+  return TABS.some((t) => t.id === mapped) ? mapped : "overview";
 }
 
 async function refreshCms() {
@@ -250,49 +264,33 @@ function renderStatusPill() {
   if (host) {
     const isLive = st.source === "firestore" || st.source === "php";
     host.className = `admin-status-pill ${isLive ? "admin-status-pill--live" : "admin-status-pill--warn"}`;
-    host.innerHTML = `<span class="admin-status-dot"></span><span>${escapeHtml(st.label)}</span>`;
+    host.innerHTML = `<span class="admin-status-dot"></span><span>${escapeHtml(isLive ? "Live Sync On" : st.label)}</span>`;
   }
   if (banner) {
-    if (st.firebaseConfigured && st.firestoreSeeded === false) {
-      banner.style.display = "flex";
-    } else {
-      banner.style.display = "none";
-    }
+    banner.style.display = st.firebaseConfigured && st.firestoreSeeded === false ? "flex" : "none";
   }
 }
 
-async function handleSeedFirestore() {
+export async function handleSeedFirestore() {
   const confirmed = window.confirm(
-    "Seed / Reset Cloud Firestore from ./data/cms.json? This will overwrite cms/{site,home,catalog,content,pages} and import all canonical mediaLibrary records."
+    "Reset website data back to default template (data/cms.json)? This will overwrite current edits."
   );
   if (!confirmed) return;
 
-  const btn = document.getElementById("admin-seed-btn");
-  if (btn) {
-    btn.disabled = true;
-    btn.textContent = "Seeding Firestore...";
-  }
   try {
     const res = await seedFirestoreFromJson({
-      seededBy: currentUser?.email || "admin",
-      onProgress: ({ message }) => {
-        if (btn) btn.textContent = message;
-      }
+      seededBy: currentUser?.email || "admin"
     });
-    showToast(`Seeded ${res.sectionsWritten} sections & ${res.mediaCount} media assets!`, "success");
+    showToast(`Reset complete (${res.sectionsWritten} sections synced)!`, "success");
     await refreshCms();
     await renderActiveTab();
   } catch (err) {
-    showToast(err?.message || "Firestore seed failed.", "error", 5000);
-  } finally {
-    if (btn) {
-      btn.disabled = false;
-      btn.textContent = "Seed / Reset Firestore";
-    }
+    showToast(err?.message || "Firestore reset failed.", "error", 5000);
   }
 }
 
 async function renderActiveTab() {
+  const rawHash = (window.location.hash || "").replace(/^#/, "").trim();
   currentTabId = getTabFromHash();
   const tab = TABS.find((t) => t.id === currentTabId) || TABS[0];
 
@@ -305,9 +303,8 @@ async function renderActiveTab() {
 
   const host = document.getElementById("admin-tab-viewport");
   if (!host) return;
-  host.innerHTML = `<div class="ts-loading-box"><div class="ts-spinner"></div><p>Loading ${escapeHtml(tab.label)}...</p></div>`;
+  host.innerHTML = `<div class="ts-loading-box"><div class="ts-spinner"></div><p>Loading...</p></div>`;
 
-  // Close mobile sidebar after navigation
   document.getElementById("admin-sidebar")?.classList.remove("is-open");
   document.getElementById("admin-sidebar-backdrop")?.classList.remove("is-open");
 
@@ -315,9 +312,11 @@ async function renderActiveTab() {
     get cms() {
       return currentCms;
     },
+    rawHash,
     user: currentUser,
     refreshCms,
     saveSection,
+    handleSeedFirestore,
     showToast,
     openMediaPickerModal,
     renderMediaPickerField,
@@ -336,6 +335,8 @@ function renderShellChrome() {
   const root = document.getElementById("admin-app");
   if (!root) return;
 
+  const logoUrl = currentCms?.siteSettings?.logoImageUrl || "/images/brand/thread-and-stitch-logo-light.png";
+
   root.innerHTML = `
     <div class="admin-shell">
       <div class="admin-sidebar-backdrop" id="admin-sidebar-backdrop"></div>
@@ -343,9 +344,9 @@ function renderShellChrome() {
       <aside class="admin-sidebar dark-surface" id="admin-sidebar" aria-label="Admin Navigation">
         <div class="admin-sidebar__brand">
           <a href="#overview" style="display:inline-flex;align-items:center;gap:8px;">
-            <img src="${escapeHtml(resolveAssetUrl("/images/brand/thread-and-stitch-logo-light.png"))}" alt="Thread &amp; Stitch" class="admin-sidebar__logo" />
+            <img src="${escapeHtml(resolveAssetUrl(logoUrl))}" alt="Store Admin" class="admin-sidebar__logo" />
           </a>
-          <span class="admin-badge admin-badge--new">Studio</span>
+          <span class="admin-badge admin-badge--new">Admin</span>
         </div>
 
         <nav class="admin-sidebar__nav">
@@ -358,8 +359,8 @@ function renderShellChrome() {
         </nav>
 
         <div class="admin-sidebar__footer">
-          <div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Signed in: <strong>${escapeHtml(currentUser?.email || "Admin")}</strong></div>
-          <a href="${escapeHtml(resolveRouteHref("/"))}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost-light btn-sm btn-block">View Live Storefront ↗</a>
+          <div style="font-size:0.78rem;opacity:0.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(currentUser?.email || "Admin")}</div>
+          <a href="${escapeHtml(resolveRouteHref("/"))}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost-light btn-sm btn-block">Open Live Website ↗</a>
           <button type="button" id="admin-signout-btn" class="btn btn-danger btn-sm btn-block">Sign Out</button>
         </div>
       </aside>
@@ -370,23 +371,22 @@ function renderShellChrome() {
             <button type="button" class="btn-icon admin-menu-btn" id="admin-mobile-menu-btn" aria-label="Open admin menu">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
             </button>
-            <h1 class="admin-topbar__title" id="admin-topbar-title">Overview &amp; Inbox</h1>
+            <h1 class="admin-topbar__title" id="admin-topbar-title">📥 Orders &amp; Messages</h1>
           </div>
 
           <div class="admin-topbar__right">
             <span id="admin-backend-status-pill" class="admin-status-pill"></span>
-            <a href="${escapeHtml(resolveRouteHref("/"))}?edit=1" class="btn btn-primary btn-sm">Visual Live Editor ✎</a>
-            <button type="button" id="admin-seed-btn" class="btn btn-outline-navy btn-sm">Seed / Reset Firestore</button>
-            <a href="${escapeHtml(resolveRouteHref("/"))}" target="_blank" rel="noopener noreferrer" class="btn btn-subtle btn-sm">View Site ↗</a>
+            <a href="${escapeHtml(resolveRouteHref("/"))}?edit=1" class="btn btn-primary btn-sm">✎ Full-Screen Live Editor</a>
+            <a href="${escapeHtml(resolveRouteHref("/"))}" target="_blank" rel="noopener noreferrer" class="btn btn-subtle btn-sm">View Website ↗</a>
           </div>
         </header>
 
         <div class="admin-content">
           <div id="admin-unseeded-banner" class="ts-alert ts-alert--info" style="display:none;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
             <div>
-              <strong>Firestore is connected but not seeded yet.</strong> Click the button to populate all CMS sections and media records from <code>data/cms.json</code>.
+              <strong>First-time setup:</strong> Click Initialize to load default products &amp; pages into Firebase.
             </div>
-            <button type="button" id="admin-banner-seed-btn" class="btn btn-primary btn-sm">Seed Firestore Now</button>
+            <button type="button" id="admin-banner-seed-btn" class="btn btn-primary btn-sm">Initialize Database</button>
           </div>
 
           <div id="admin-tab-viewport"></div>
@@ -415,7 +415,6 @@ function renderShellChrome() {
     document.getElementById("admin-sidebar-backdrop")?.classList.remove("is-open");
   });
 
-  document.getElementById("admin-seed-btn")?.addEventListener("click", handleSeedFirestore);
   document.getElementById("admin-banner-seed-btn")?.addEventListener("click", handleSeedFirestore);
   document.getElementById("admin-signout-btn")?.addEventListener("click", () => {
     signOutAdmin({ redirectToLogin: true });
@@ -439,6 +438,6 @@ bootAdminStudio().catch((err) => {
   console.error("[AdminStudio]", err);
   const root = document.getElementById("admin-app");
   if (root) {
-    root.innerHTML = `<div class="container-page" style="padding-top:60px;"><div class="ts-alert ts-alert--error">Admin Studio initialization failed: ${escapeHtml(err?.message || "Unknown error")}</div></div>`;
+    root.innerHTML = `<div class="container-page" style="padding-top:60px;"><div class="ts-alert ts-alert--error">Admin initialization failed: ${escapeHtml(err?.message || "Unknown error")}</div></div>`;
   }
 });

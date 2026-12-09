@@ -14,10 +14,7 @@ async function initGalleryPage() {
   const gallery = cms.pages?.gallery || {};
   const s = cms.siteSettings || {};
   const items = Array.isArray(gallery.items) ? gallery.items : [];
-  const tags =
-    Array.isArray(gallery.filterTags) && gallery.filterTags.length
-      ? gallery.filterTags
-      : ["All", ...Array.from(new Set(items.map((i) => i.category).filter(Boolean)))];
+  const tags = ["All", ...Array.from(new Set(items.map((i) => i.category).filter(Boolean)))];
 
   let activeTag = getQueryParam("tag") || "All";
   if (!tags.includes(activeTag)) activeTag = "All";
@@ -70,7 +67,7 @@ async function initGalleryPage() {
       <section class="ts-page-hero dark-surface">
         ${
           gallery.bannerImageUrl
-            ? `<img class="ts-page-hero__bg" src="${escapeHtml(resolveAssetUrl(gallery.bannerImageUrl))}" alt="${escapeHtml(gallery.bannerImageAlt || gallery.heading || "")}" />`
+            ? `<img class="ts-page-hero__bg" data-cms-path="pages.gallery.bannerImageUrl" data-cms-type="image" data-cms-label="Gallery Top Banner" src="${escapeHtml(resolveAssetUrl(gallery.bannerImageUrl))}" alt="${escapeHtml(gallery.bannerImageAlt || gallery.heading || "")}" />`
             : ""
         }
         <div class="container-page ts-page-hero__inner">
@@ -79,9 +76,9 @@ async function initGalleryPage() {
             <span aria-hidden="true">/</span>
             <span>Gallery</span>
           </nav>
-          ${gallery.eyebrow ? `<span class="bb-eyebrow-dark">${escapeHtml(gallery.eyebrow)}</span>` : ""}
-          <h1 class="heading-h1">${escapeHtml(gallery.heading || "Portfolio Gallery")}</h1>
-          ${gallery.subtitle ? `<p>${escapeHtml(gallery.subtitle)}</p>` : ""}
+          ${gallery.eyebrow ? `<span class="bb-eyebrow-dark" data-cms-path="pages.gallery.eyebrow" data-cms-label="Gallery Top Small Label">${escapeHtml(gallery.eyebrow)}</span>` : ""}
+          <h1 class="heading-h1" data-cms-path="pages.gallery.heading" data-cms-label="Gallery Main Heading">${escapeHtml(gallery.heading || "Portfolio Gallery")}</h1>
+          ${gallery.subtitle ? `<p data-cms-path="pages.gallery.subtitle" data-cms-label="Gallery Subtitle">${escapeHtml(gallery.subtitle)}</p>` : ""}
         </div>
       </section>
 

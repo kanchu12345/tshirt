@@ -16,10 +16,7 @@ async function initFaqPage() {
   const faqs = [...(cms.faqs || [])].sort(
     (a, b) => (Number(a.displayOrder) || 99) - (Number(b.displayOrder) || 99)
   );
-  const categories =
-    Array.isArray(faqPage.filterCategories) && faqPage.filterCategories.length
-      ? faqPage.filterCategories
-      : ["All", ...Array.from(new Set(faqs.map((f) => f.category).filter(Boolean)))];
+  const categories = ["All", ...Array.from(new Set(faqs.map((f) => f.category).filter(Boolean)))];
 
   let activeCat = getQueryParam("category") || "All";
   if (!categories.includes(activeCat)) activeCat = "All";
@@ -34,7 +31,7 @@ async function initFaqPage() {
       <section class="ts-page-hero dark-surface">
         ${
           faqPage.bannerImageUrl
-            ? `<img class="ts-page-hero__bg" src="${escapeHtml(resolveAssetUrl(faqPage.bannerImageUrl))}" alt="${escapeHtml(faqPage.bannerImageAlt || faqPage.heading || "")}" />`
+            ? `<img class="ts-page-hero__bg" data-cms-path="pages.faq.bannerImageUrl" data-cms-type="image" data-cms-label="FAQ Top Banner" src="${escapeHtml(resolveAssetUrl(faqPage.bannerImageUrl))}" alt="${escapeHtml(faqPage.bannerImageAlt || faqPage.heading || "")}" />`
             : ""
         }
         <div class="container-page ts-page-hero__inner">
@@ -43,9 +40,9 @@ async function initFaqPage() {
             <span aria-hidden="true">/</span>
             <span>FAQ</span>
           </nav>
-          ${faqPage.eyebrow ? `<span class="bb-eyebrow-dark">${escapeHtml(faqPage.eyebrow)}</span>` : ""}
-          <h1 class="heading-h1">${escapeHtml(faqPage.heading || "Frequently Asked Questions")}</h1>
-          ${faqPage.subtitle ? `<p>${escapeHtml(faqPage.subtitle)}</p>` : ""}
+          ${faqPage.eyebrow ? `<span class="bb-eyebrow-dark" data-cms-path="pages.faq.eyebrow" data-cms-label="FAQ Top Small Label">${escapeHtml(faqPage.eyebrow)}</span>` : ""}
+          <h1 class="heading-h1" data-cms-path="pages.faq.heading" data-cms-label="FAQ Main Heading">${escapeHtml(faqPage.heading || "Frequently Asked Questions")}</h1>
+          ${faqPage.subtitle ? `<p data-cms-path="pages.faq.subtitle" data-cms-label="FAQ Subtitle">${escapeHtml(faqPage.subtitle)}</p>` : ""}
         </div>
       </section>
 

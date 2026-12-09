@@ -54,19 +54,19 @@ export async function mountQuoteExperience({ pageKey = "customOrders", showPrint
   main.innerHTML = `
     <section class="ts-page-hero dark-surface">
       ${
-        quotePage.bannerImageUrl
-          ? `<img class="ts-page-hero__bg" src="${escapeHtml(resolveAssetUrl(quotePage.bannerImageUrl))}" alt="${escapeHtml(quotePage.bannerImageAlt || quotePage.heading || "")}" />`
+        customPage.bannerImageUrl
+          ? `<img class="ts-page-hero__bg" data-cms-path="pages.customOrders.bannerImageUrl" data-cms-type="image" data-cms-label="Custom Orders & Quote Banner" src="${escapeHtml(resolveAssetUrl(customPage.bannerImageUrl))}" alt="${escapeHtml(customPage.bannerImageAlt || customPage.heading || "")}" />`
           : ""
       }
       <div class="container-page ts-page-hero__inner">
         <nav class="ts-breadcrumbs" aria-label="Breadcrumb">
           <a href="${escapeHtml(resolveRouteHref("/"))}">Home</a>
           <span aria-hidden="true">/</span>
-          <span>${escapeHtml(quotePage.eyebrow || "Custom Orders")}</span>
+          <span>${escapeHtml(customPage.eyebrow || "Custom Orders")}</span>
         </nav>
-        ${quotePage.eyebrow ? `<span class="bb-eyebrow-dark">${escapeHtml(quotePage.eyebrow)}</span>` : ""}
-        <h1 class="heading-h1">${escapeHtml(quotePage.heading || "")}</h1>
-        ${quotePage.subtitle ? `<p>${escapeHtml(quotePage.subtitle)}</p>` : ""}
+        ${customPage.eyebrow ? `<span class="bb-eyebrow-dark" data-cms-path="pages.customOrders.eyebrow" data-cms-label="Top Small Label">${escapeHtml(customPage.eyebrow)}</span>` : ""}
+        <h1 class="heading-h1" data-cms-path="pages.customOrders.heading" data-cms-label="Custom Orders & Quote Main Heading">${escapeHtml(customPage.heading || quotePage.heading || "")}</h1>
+        ${customPage.subtitle || quotePage.subtitle ? `<p data-cms-path="pages.customOrders.subtitle" data-cms-label="Custom Orders & Quote Subtitle">${escapeHtml(customPage.subtitle || quotePage.subtitle || "")}</p>` : ""}
       </div>
     </section>
 
@@ -78,26 +78,26 @@ export async function mountQuoteExperience({ pageKey = "customOrders", showPrint
             <div class="section-header">
               <span class="bb-eyebrow-light">In-House Branding Methods</span>
               <h2 class="heading-h2" style="margin-top:6px;">Printing &amp; Embroidery Capabilities</h2>
-              ${customPage.introCopy ? `<p>${escapeHtml(customPage.introCopy)}</p>` : ""}
+              ${customPage.introCopy ? `<p data-cms-path="pages.customOrders.introCopy" data-cms-label="Printing Capabilities Intro">${escapeHtml(customPage.introCopy)}</p>` : ""}
             </div>
             <div class="ts-cat-grid">
               ${printMethods
                 .map(
-                  (pm) => `
+                  (pm, idx) => `
                   <div class="ts-card" style="display:flex;flex-direction:column;gap:8px;border-top:3px solid var(--bb-cobalt);">
                     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-                      <h3 class="heading-h3" style="font-size:1.05rem;">${escapeHtml(pm.name)}</h3>
-                      <span class="admin-badge admin-badge--new font-mono">MOQ ${escapeHtml(pm.moq)}</span>
+                      <h3 class="heading-h3" style="font-size:1.05rem;" data-cms-path="pages.customOrders.printMethodsSummary.${idx}.name" data-cms-label="Print Method ${idx + 1} Name">${escapeHtml(pm.name)}</h3>
+                      <span class="admin-badge admin-badge--new font-mono" data-cms-path="pages.customOrders.printMethodsSummary.${idx}.moq" data-cms-label="Print Method ${idx + 1} MOQ">MOQ ${escapeHtml(pm.moq)}</span>
                     </div>
-                    <p class="text-secondary" style="margin:0;font-size:0.875rem;">${escapeHtml(pm.bestFor)}</p>
-                    <p class="text-muted" style="margin:auto 0 0;font-size:0.8rem;padding-top:8px;border-top:1px solid var(--border-subtle);">${escapeHtml(pm.note)}</p>
+                    <p class="text-secondary" style="margin:0;font-size:0.875rem;" data-cms-path="pages.customOrders.printMethodsSummary.${idx}.bestFor" data-cms-label="Print Method ${idx + 1} Best For">${escapeHtml(pm.bestFor)}</p>
+                    <p class="text-muted" style="margin:auto 0 0;font-size:0.8rem;padding-top:8px;border-top:1px solid var(--border-subtle);" data-cms-path="pages.customOrders.printMethodsSummary.${idx}.note" data-cms-label="Print Method ${idx + 1} Note">${escapeHtml(pm.note)}</p>
                   </div>`
                 )
                 .join("")}
             </div>
             ${
               customPage.bulkTiersNote
-                ? `<div class="ts-alert ts-alert--info" style="margin-top:20px;"><strong>Bulk Discount Tiers:</strong> ${escapeHtml(customPage.bulkTiersNote)}</div>`
+                ? `<div class="ts-alert ts-alert--info" style="margin-top:20px;"><strong>Bulk Discount Tiers:</strong> <span data-cms-path="pages.customOrders.bulkTiersNote" data-cms-label="Bulk Discount Note">${escapeHtml(customPage.bulkTiersNote)}</span></div>`
                 : ""
             }
           </div>
@@ -120,9 +120,9 @@ export async function mountQuoteExperience({ pageKey = "customOrders", showPrint
             </div>
 
             <div class="ts-card">
-              <h3 class="heading-h3">${escapeHtml(quotePage.sidebarHeading || "Direct Homagama Production Desk")}</h3>
+              <h3 class="heading-h3">${escapeHtml(quotePage.sidebarHeading || "Direct Production Desk")}</h3>
               <p class="text-secondary" style="margin:8px 0 14px;font-size:0.875rem;">
-                ${escapeHtml(quotePage.sidebarBody || `${s.address || ""} · ${s.openingHours || ""}`)}
+                <span data-cms-path="siteSettings.address" data-cms-label="Workshop Address (Auto-updates All Pages)">${escapeHtml(s.address || "")}</span> · <span data-cms-path="siteSettings.openingHours" data-cms-label="Opening Hours (Auto-updates All Pages)">${escapeHtml(s.openingHours || "")}</span>
               </p>
               <div style="display:flex;flex-direction:column;gap:8px;">
                 <a href="${escapeHtml(waDirectHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-block">WhatsApp ${escapeHtml(s.whatsapp || "")}</a>
@@ -133,8 +133,8 @@ export async function mountQuoteExperience({ pageKey = "customOrders", showPrint
 
           <!-- Right Quotation Form -->
           <div class="ts-card" id="quote-form-card">
-            <h2 class="heading-h2">${escapeHtml(quotePage.formHeading || "Request a Free Quotation")}</h2>
-            <p class="text-secondary" style="margin:6px 0 20px;">${escapeHtml(quotePage.formSubheading || "")}</p>
+            <h2 class="heading-h2" data-cms-path="pages.customOrders.formHeading" data-cms-label="Quote Form Heading">${escapeHtml(customPage.formHeading || quotePage.formHeading || "Request a Free Quotation")}</h2>
+            <p class="text-secondary" style="margin:6px 0 20px;" data-cms-path="pages.customOrders.formSubheading" data-cms-label="Quote Form Subheading">${escapeHtml(customPage.formSubheading || quotePage.formSubheading || "")}</p>
 
             <div id="quote-form-feedback" aria-live="polite" style="margin-bottom:16px;"></div>
 

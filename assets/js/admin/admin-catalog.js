@@ -262,23 +262,31 @@ export async function renderAdminCatalog(container, ctx) {
     container.innerHTML = `
       <div class="admin-panel">
         <div class="admin-panel__head">
-          <h2>${cat.id ? `Edit Category: ${escapeHtml(cat.name)}` : "Create Category"}</h2>
+          <h2>${cat.id ? `Edit Category: ${escapeHtml(cat.name)}` : "Add New T-Shirt / Product Category"}</h2>
           <button type="button" id="ce-cancel" class="btn btn-subtle btn-sm">← Back to Categories</button>
         </div>
-        <div class="admin-grid-2">
-          <div class="ts-field"><label class="ts-label" for="ce-name">Category Name *</label><input class="ts-input" id="ce-name" value="${escapeHtml(cat.name || "")}" /></div>
-          <div class="ts-field"><label class="ts-label" for="ce-slug">Slug</label><input class="ts-input font-mono" id="ce-slug" value="${escapeHtml(cat.slug || "")}" /></div>
-          <div class="ts-field" style="grid-column:1/-1;"><label class="ts-label" for="ce-desc">Description</label><textarea class="ts-textarea" id="ce-desc">${escapeHtml(cat.description || "")}</textarea></div>
-          ${ctx.renderMediaPickerField({ id: "ce-imageUrl", label: "Cover Image", value: cat.imageUrl || "" })}
-          <div class="ts-field"><label class="ts-label" for="ce-imageAlt">Image Alt Text</label><input class="ts-input" id="ce-imageAlt" value="${escapeHtml(cat.imageAlt || "")}" /></div>
-          <div class="ts-field"><label class="ts-label" for="ce-subs">Subcategories (comma-separated)</label><input class="ts-input" id="ce-subs" value="${escapeHtml((cat.subcategories || []).join(", "))}" /></div>
-          <div class="ts-field"><label class="ts-label" for="ce-order">Display Order</label><input class="ts-input font-mono" type="number" id="ce-order" value="${escapeHtml(cat.displayOrder ?? categories.length + 1)}" /></div>
-          <div class="ts-field"><label class="ts-label" for="ce-seoTitle">SEO Title</label><input class="ts-input" id="ce-seoTitle" value="${escapeHtml(cat.seoTitle || "")}" /></div>
-          <div class="ts-field"><label class="ts-label" for="ce-seoDesc">SEO Description</label><input class="ts-input" id="ce-seoDesc" value="${escapeHtml(cat.seoDescription || "")}" /></div>
+        <div class="ts-alert ts-alert--info" style="margin-bottom:16px;">
+          <strong>✓ Auto-Linked Everywhere:</strong> Saving here automatically updates the <strong>Top Menu Bar</strong>, <strong>Dropdown Subcategories</strong>, <strong>Home Carousel</strong>, <strong>Shop Page</strong>, <strong>Quote Form</strong> &amp; <strong>Footer</strong>!
         </div>
+        <div class="admin-grid-2">
+          <div class="ts-field"><label class="ts-label" for="ce-name">Category Name * (Shown in Top Menu Bar)</label><input class="ts-input" id="ce-name" value="${escapeHtml(cat.name || "")}" placeholder="e.g. Polo Shirts" /></div>
+          <div class="ts-field"><label class="ts-label" for="ce-subs">Dropdown Subcategories (comma-separated)</label><input class="ts-input" id="ce-subs" value="${escapeHtml((cat.subcategories || []).join(", "))}" placeholder="e.g. Cotton Pique, Dry-Fit Polo, Tipping Polo" /></div>
+          ${ctx.renderMediaPickerField({ id: "ce-imageUrl", label: "Category Photo", value: cat.imageUrl || "" })}
+          <div class="ts-field"><label class="ts-label" for="ce-order">Menu Order (1 = First)</label><input class="ts-input font-mono" type="number" id="ce-order" value="${escapeHtml(cat.displayOrder ?? categories.length + 1)}" /></div>
+          <div class="ts-field" style="grid-column:1/-1;"><label class="ts-label" for="ce-desc">Short Description</label><textarea class="ts-textarea" style="min-height:70px;" id="ce-desc">${escapeHtml(cat.description || "")}</textarea></div>
+        </div>
+        <details style="margin-top:14px;">
+          <summary style="cursor:pointer;font-size:0.82rem;font-weight:700;color:var(--text-muted);">Advanced URL Slug &amp; SEO (Optional — auto-generated)</summary>
+          <div class="admin-grid-2" style="margin-top:10px;">
+            <div class="ts-field"><label class="ts-label" for="ce-slug">URL Slug</label><input class="ts-input font-mono" id="ce-slug" value="${escapeHtml(cat.slug || "")}" placeholder="auto-generated" /></div>
+            <div class="ts-field"><label class="ts-label" for="ce-imageAlt">Photo Alt Text</label><input class="ts-input" id="ce-imageAlt" value="${escapeHtml(cat.imageAlt || "")}" /></div>
+            <div class="ts-field"><label class="ts-label" for="ce-seoTitle">SEO Title</label><input class="ts-input" id="ce-seoTitle" value="${escapeHtml(cat.seoTitle || "")}" /></div>
+            <div class="ts-field"><label class="ts-label" for="ce-seoDesc">SEO Description</label><input class="ts-input" id="ce-seoDesc" value="${escapeHtml(cat.seoDescription || "")}" /></div>
+          </div>
+        </details>
         <div style="margin-top:20px;display:flex;justify-content:space-between;gap:12px;">
-          <button type="button" id="ce-delete" class="btn btn-danger btn-sm">Delete Category</button>
-          <button type="button" id="ce-save" class="btn btn-primary btn-lg">Save Category</button>
+          ${cat.id ? `<button type="button" id="ce-delete" class="btn btn-danger btn-sm">Delete Category</button>` : `<span></span>`}
+          <button type="button" id="ce-save" class="btn btn-primary btn-lg">Save Category &amp; Update Menu</button>
         </div>
       </div>
     `;
@@ -360,10 +368,15 @@ export async function renderAdminCatalog(container, ctx) {
     });
 
     container.querySelector("#ce-delete")?.addEventListener("click", async () => {
-      if (!window.confirm(`Delete category "${cat.name}"?`)) return;
+      if (!window.confirm(`Delete category "${cat.name}" from store & menu?`)) return;
       categories = categories.filter((c) => c.id !== cat.id);
       try {
         await saveCatalog("Category deleted.");
+        const nav = structuredClone(ctx.cms?.navigation || {});
+        if (Array.isArray(nav.mainCategories)) {
+          nav.mainCategories = nav.mainCategories.filter((m) => m.slug !== cat.slug);
+          await ctx.saveSection("navigation", nav, "Category removed from store & top menu!");
+        }
         editingCategoryId = null;
         render();
       } catch (err) {
@@ -420,8 +433,8 @@ export async function renderAdminCatalog(container, ctx) {
 
     container.innerHTML = `
       <div class="admin-subtabs">
-        <button type="button" class="admin-subtab ${subtab === "products" ? "is-active" : ""}" data-cat-tab="products">Products (${products.length})</button>
-        <button type="button" class="admin-subtab ${subtab === "categories" ? "is-active" : ""}" data-cat-tab="categories">Categories (${categories.length})</button>
+        <button type="button" class="admin-subtab ${subtab === "products" ? "is-active" : ""}" data-cat-tab="products">👕 T-Shirts &amp; Products (${products.length})</button>
+        <button type="button" class="admin-subtab ${subtab === "categories" ? "is-active" : ""}" data-cat-tab="categories">📂 Categories &amp; Menu Dropdowns (${categories.length})</button>
       </div>
 
       ${
@@ -474,7 +487,10 @@ export async function renderAdminCatalog(container, ctx) {
           : `
           <div class="admin-panel">
             <div class="admin-panel__head">
-              <h2>Product Categories</h2>
+              <div>
+                <h2 style="margin:0;">📂 Categories &amp; Top Menu Dropdowns</h2>
+                <p class="text-muted" style="margin:4px 0 0;font-size:0.82rem;">✓ Auto-linked: Changes here automatically update the Top Menu Bar, Dropdowns, Home Carousel, Shop Page, Quote Form &amp; Footer!</p>
+              </div>
               <button type="button" id="cat-add-cat" class="btn btn-primary btn-sm">+ Add Category</button>
             </div>
             <div class="ts-table-wrap">

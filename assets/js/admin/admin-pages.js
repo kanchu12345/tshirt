@@ -1,120 +1,96 @@
 /**
- * Thread & Stitch Admin — #pages Tab
- * Full editor for About, Contact, Custom Orders, Get a Quote, FAQ Page,
- * Gallery Portfolio Items (Add/Edit/Delete + image picker), and Size Guide Tables.
+ * Thread & Stitch Admin — #pages Tab (🎨 Edit Website Pages Visually)
+ *
+ * Combines a Live Interactive Website Preview (click any text or photo directly
+ * on the real webpage to edit & auto-save!) with clean, visual list managers
+ * for repeating items (Hero Slides, Gallery Photos, Size Chart Rows, Print Methods, About Cards).
  */
 
 import { makeId } from "../format.js";
+import { resolveAssetUrl, resolveRouteHref } from "../path-utils.js";
 import { escapeHtml } from "../store.js";
 
-const PAGE_TABS = [
-  { id: "about", label: "About Page" },
-  { id: "customOrders", label: "Custom Orders" },
-  { id: "getAQuote", label: "Get a Quote" },
-  { id: "contact", label: "Contact Page" },
-  { id: "gallery", label: "Portfolio Gallery" },
-  { id: "sizeGuide", label: "Size Guide" },
-  { id: "faq", label: "FAQ Page" }
+const VISUAL_PAGES = [
+  { id: "home", label: "🏠 Home Page", previewPath: "/?edit=1&embed=1", fullPath: "/?edit=1" },
+  { id: "about", label: "🏢 About Us", previewPath: "/about?edit=1&embed=1", fullPath: "/about?edit=1" },
+  {
+    id: "customOrders",
+    label: "📋 Custom Orders & Quote",
+    previewPath: "/custom-orders?edit=1&embed=1",
+    fullPath: "/custom-orders?edit=1"
+  },
+  { id: "gallery", label: "🖼️ Portfolio Gallery", previewPath: "/gallery?edit=1&embed=1", fullPath: "/gallery?edit=1" },
+  { id: "sizeGuide", label: "📏 Size Guide", previewPath: "/size-guide?edit=1&embed=1", fullPath: "/size-guide?edit=1" },
+  { id: "contact", label: "📞 Contact Us", previewPath: "/contact?edit=1&embed=1", fullPath: "/contact?edit=1" },
+  { id: "faq", label: "❓ FAQ Page", previewPath: "/faq?edit=1&embed=1", fullPath: "/faq?edit=1" }
 ];
 
+function moveItem(arr, idx, dir) {
+  const next = idx + dir;
+  if (next < 0 || next >= arr.length) return;
+  const [item] = arr.splice(idx, 1);
+  arr.splice(next, 0, item);
+}
+
 export async function renderAdminPages(container, ctx) {
+  let heroSlides = structuredClone(ctx.cms?.heroSlides || []);
+  let homeSections = structuredClone(ctx.cms?.homeSections || {});
+  let mobilePromoCards = structuredClone(ctx.cms?.mobilePromoCards || []);
   const pages = structuredClone(ctx.cms?.pages || {});
-  pages.about = pages.about || {};
-  pages.contact = pages.contact || {};
-  pages.customOrders = pages.customOrders || {};
+  pages.about = pages.about || { capabilities: [], processSteps: [] };
+  pages.customOrders = pages.customOrders || { printMethodsSummary: [] };
   pages.getAQuote = pages.getAQuote || {};
+  pages.contact = pages.contact || {};
   pages.faq = pages.faq || {};
-  pages.gallery = pages.gallery || { items: [], filterTags: [] };
+  pages.gallery = pages.gallery || { items: [] };
   pages.sizeGuide = pages.sizeGuide || { tables: [] };
 
-  let activeSub = "about";
+  let activePageId = ctx.rawHash === "home" ? "home" : "home";
 
-  async function persistPages(msg = "Inner pages saved & published!") {
-    await ctx.saveSection("pages", pages, msg);
+  function reloadPreviewFrame() {
+    const frame = container.querySelector("#admin-live-preview-frame");
+    if (frame && frame.contentWindow) {
+      frame.contentWindow.location.reload();
+    }
   }
 
-  function syncActiveSubtab() {
-    const v = (id) => container.querySelector(`#${id}`)?.value?.trim() || "";
+  async function saveHomeSlides(msg = "Home slider saved & updated live!") {
+    await ctx.saveSection("home", { heroSlides, mobilePromoCards, homeSections }, msg);
+    reloadPreviewFrame();
+  }
 
-    if (activeSub === "about") {
-      const a = pages.about;
-      a.eyebrow = v("pg-ab-eyebrow");
-      a.heading = v("pg-ab-heading");
-      a.subtitle = v("pg-ab-subtitle");
-      a.bannerImageUrl = v("pg-ab-banner");
-      a.bannerImageAlt = v("pg-ab-bannerAlt");
-      a.introTitle = v("pg-ab-introTitle");
-      a.introParagraphs = v("pg-ab-paragraphs")
-        .split(/\n\s*\n/)
-        .map((p) => p.trim())
-        .filter(Boolean);
-      a.capabilities = Array.from(container.querySelectorAll("[data-cap-idx]")).map((el) => ({
-        title: el.querySelector("[data-f='title']")?.value?.trim() || "",
-        description: el.querySelector("[data-f='description']")?.value?.trim() || ""
-      }));
-      a.processSteps = Array.from(container.querySelectorAll("[data-step-idx]")).map((el) => ({
-        step: el.querySelector("[data-f='step']")?.value?.trim() || "",
-        title: el.querySelector("[data-f='title']")?.value?.trim() || "",
-        description: el.querySelector("[data-f='description']")?.value?.trim() || ""
-      }));
-      a.locationHighlight = {
-        title: v("pg-ab-locTitle"),
-        address: v("pg-ab-locAddr"),
-        hours: v("pg-ab-locHours"),
-        ctaLabel: v("pg-ab-locCta"),
-        ctaHref: v("pg-ab-locHref")
+  async function savePagesData(msg = "Saved & updated live!") {
+    // Keep customOrders and getAQuote unified automatically
+    if (pages.customOrders) {
+      pages.getAQuote = {
+        ...pages.getAQuote,
+        eyebrow: pages.customOrders.eyebrow || pages.getAQuote.eyebrow,
+        heading: pages.customOrders.heading || pages.getAQuote.heading,
+        subtitle: pages.customOrders.subtitle || pages.getAQuote.subtitle,
+        bannerImageUrl: pages.customOrders.bannerImageUrl || pages.getAQuote.bannerImageUrl,
+        formHeading: pages.customOrders.formHeading || pages.getAQuote.formHeading,
+        formSubheading: pages.customOrders.formSubheading || pages.getAQuote.formSubheading,
+        submitLabel: pages.customOrders.submitLabel || pages.getAQuote.submitLabel
       };
-    } else if (activeSub === "customOrders") {
-      const c = pages.customOrders;
-      c.eyebrow = v("pg-co-eyebrow");
-      c.heading = v("pg-co-heading");
-      c.subtitle = v("pg-co-subtitle");
-      c.bannerImageUrl = v("pg-co-banner");
-      c.introCopy = v("pg-co-intro");
-      c.bulkTiersNote = v("pg-co-tiers");
-      c.formHeading = v("pg-co-formH");
-      c.formSubheading = v("pg-co-formSub");
-      c.submitLabel = v("pg-co-submit");
-      c.printMethodsSummary = Array.from(container.querySelectorAll("[data-pm-idx]")).map((el, i) => ({
-        id: c.printMethodsSummary?.[i]?.id || makeId("pm"),
-        name: el.querySelector("[data-f='name']")?.value?.trim() || "",
-        moq: el.querySelector("[data-f='moq']")?.value?.trim() || "15 pcs",
-        bestFor: el.querySelector("[data-f='bestFor']")?.value?.trim() || "",
-        note: el.querySelector("[data-f='note']")?.value?.trim() || ""
-      }));
-    } else if (activeSub === "getAQuote") {
-      const q = pages.getAQuote;
-      q.eyebrow = v("pg-gq-eyebrow");
-      q.heading = v("pg-gq-heading");
-      q.subtitle = v("pg-gq-subtitle");
-      q.bannerImageUrl = v("pg-gq-banner");
-      q.formHeading = v("pg-gq-formH");
-      q.formSubheading = v("pg-gq-formSub");
-      q.submitLabel = v("pg-gq-submit");
-      q.sidebarHeading = v("pg-gq-sideH");
-      q.sidebarBody = v("pg-gq-sideB");
-    } else if (activeSub === "contact") {
-      const ct = pages.contact;
-      ct.eyebrow = v("pg-ct-eyebrow");
-      ct.heading = v("pg-ct-heading");
-      ct.subtitle = v("pg-ct-subtitle");
-      ct.bannerImageUrl = v("pg-ct-banner");
-      ct.formHeading = v("pg-ct-formH");
-      ct.formSubheading = v("pg-ct-formSub");
-      ct.submitLabel = v("pg-ct-submit");
-      ct.contactDetailsHeading = v("pg-ct-detH");
-      ct.mapDirectionsUrl = v("pg-ct-mapDir");
-      ct.mapEmbedQuery = v("pg-ct-mapQ");
-    } else if (activeSub === "gallery") {
+    }
+    await ctx.saveSection("pages", pages, msg);
+    reloadPreviewFrame();
+  }
+
+  function syncListSectionFromDom() {
+    if (activePageId === "home") {
+      container.querySelectorAll("[data-slide-idx]").forEach((card) => {
+        const i = Number(card.getAttribute("data-slide-idx"));
+        const s = heroSlides[i];
+        if (!s) return;
+        s.title = card.querySelector("[data-f='title']")?.value?.trim() || "";
+        s.subtitle = card.querySelector("[data-f='subtitle']")?.value?.trim() || "";
+        s.ctaLabel = card.querySelector("[data-f='ctaLabel']")?.value?.trim() || "Shop Now";
+        s.ctaHref = card.querySelector("[data-f='ctaHref']")?.value?.trim() || "/shop";
+        s.imageUrl = card.querySelector(`#hero-img-${i}`)?.value?.trim() || "";
+      });
+    } else if (activePageId === "gallery") {
       const g = pages.gallery;
-      g.eyebrow = v("pg-gal-eyebrow");
-      g.heading = v("pg-gal-heading");
-      g.subtitle = v("pg-gal-subtitle");
-      g.bannerImageUrl = v("pg-gal-banner");
-      g.filterTags = v("pg-gal-tags")
-        .split(",")
-        .map((x) => x.trim())
-        .filter(Boolean);
       g.items = Array.from(container.querySelectorAll("[data-gal-idx]")).map((el, i) => ({
         id: g.items?.[i]?.id || makeId("gal"),
         title: el.querySelector("[data-f='title']")?.value?.trim() || "",
@@ -122,333 +98,451 @@ export async function renderAdminPages(container, ctx) {
         printMethod: el.querySelector("[data-f='printMethod']")?.value?.trim() || "",
         clientType: el.querySelector("[data-f='clientType']")?.value?.trim() || "",
         imageUrl: el.querySelector(`#pg-gal-img-${i}`)?.value?.trim() || "",
-        alt: el.querySelector("[data-f='alt']")?.value?.trim() || ""
+        alt: el.querySelector("[data-f='title']")?.value?.trim() || ""
       }));
-    } else if (activeSub === "sizeGuide") {
+      g.filterTags = ["All", ...Array.from(new Set(g.items.map((x) => x.category).filter(Boolean)))];
+    } else if (activePageId === "sizeGuide") {
       const sg = pages.sizeGuide;
-      sg.eyebrow = v("pg-sg-eyebrow");
-      sg.heading = v("pg-sg-heading");
-      sg.subtitle = v("pg-sg-subtitle");
-      sg.flatLayTip = v("pg-sg-tip");
-      sg.garmentVsBodyNote = v("pg-sg-note");
-      sg.exchangeReassurance = v("pg-sg-exch");
-      sg.tables = Array.from(container.querySelectorAll("[data-sgt-idx]")).map((el, i) => {
+      sg.tables = Array.from(container.querySelectorAll("[data-sgt-idx]")).map((tableCard, i) => {
         const existing = sg.tables?.[i] || {};
-        const parseRows = (raw) =>
-          String(raw || "")
-            .split("\n")
-            .map((line) => line.trim())
-            .filter(Boolean)
-            .map((line) => {
-              const [size, chest, length, shoulder] = line.split(",").map((x) => x.trim());
-              return {
-                size: size || "M",
-                chest: Number(chest) || 0,
-                length: Number(length) || 0,
-                shoulder: Number(shoulder) || 0
-              };
-            });
+        const cmRows = Array.from(tableCard.querySelectorAll("[data-sg-row]")).map((tr) => {
+          const size = tr.querySelector("[data-rf='size']")?.value?.trim() || "M";
+          const chest = Number(tr.querySelector("[data-rf='chest']")?.value) || 0;
+          const length = Number(tr.querySelector("[data-rf='length']")?.value) || 0;
+          const shoulder = Number(tr.querySelector("[data-rf='shoulder']")?.value) || 0;
+          return { size, chest, length, shoulder };
+        });
+        // Auto-calculate Inches from CM (1 inch = 2.54 cm, rounded to 0.5) so admin never enters duplicate numbers!
+        const inRows = cmRows.map((r) => ({
+          size: r.size,
+          chest: Number((r.chest / 2.54).toFixed(1)),
+          length: Number((r.length / 2.54).toFixed(1)),
+          shoulder: Number((r.shoulder / 2.54).toFixed(1))
+        }));
         return {
           ...existing,
           id: existing.id || makeId("sg"),
-          title: el.querySelector("[data-f='title']")?.value?.trim() || "",
-          note: el.querySelector("[data-f='note']")?.value?.trim() || "",
-          columns: existing.columns || ["Size", "Chest", "Length", "Shoulder"],
-          cm: parseRows(el.querySelector("[data-f='cm']")?.value),
-          in: parseRows(el.querySelector("[data-f='in']")?.value)
+          title: tableCard.querySelector("[data-f='title']")?.value?.trim() || "Size Chart",
+          note: tableCard.querySelector("[data-f='note']")?.value?.trim() || "",
+          columns: ["Size", "Chest", "Length", "Shoulder"],
+          cm: cmRows,
+          in: inRows
         };
       });
-    } else if (activeSub === "faq") {
-      const f = pages.faq;
-      f.eyebrow = v("pg-fq-eyebrow");
-      f.heading = v("pg-fq-heading");
-      f.subtitle = v("pg-fq-subtitle");
-      f.bannerImageUrl = v("pg-fq-banner");
-      f.filterCategories = v("pg-fq-cats")
-        .split(",")
-        .map((x) => x.trim())
-        .filter(Boolean);
-      f.bottomCtaTitle = v("pg-fq-ctaT");
-      f.bottomCtaBody = v("pg-fq-ctaB");
-      f.bottomCtaLabel = v("pg-fq-ctaL");
-      f.bottomCtaHref = v("pg-fq-ctaH");
+    } else if (activePageId === "customOrders") {
+      const c = pages.customOrders;
+      c.printMethodsSummary = Array.from(container.querySelectorAll("[data-pm-idx]")).map((el, i) => ({
+        id: c.printMethodsSummary?.[i]?.id || makeId("pm"),
+        name: el.querySelector("[data-f='name']")?.value?.trim() || "",
+        moq: el.querySelector("[data-f='moq']")?.value?.trim() || "15 pcs",
+        bestFor: el.querySelector("[data-f='bestFor']")?.value?.trim() || "",
+        note: el.querySelector("[data-f='note']")?.value?.trim() || ""
+      }));
+    } else if (activePageId === "about") {
+      const a = pages.about;
+      a.capabilities = Array.from(container.querySelectorAll("[data-cap-idx]")).map((el) => ({
+        title: el.querySelector("[data-f='title']")?.value?.trim() || "",
+        description: el.querySelector("[data-f='description']")?.value?.trim() || ""
+      }));
     }
   }
 
-  function renderSubBody() {
-    if (activeSub === "about") {
-      const a = pages.about;
+  function renderListManagerBelow() {
+    if (activePageId === "home") {
       return `
-        <div class="admin-grid-2">
-          <div class="ts-field"><label class="ts-label" for="pg-ab-eyebrow">Eyebrow</label><input class="ts-input" id="pg-ab-eyebrow" value="${escapeHtml(a.eyebrow || "")}" /></div>
-          <div class="ts-field"><label class="ts-label" for="pg-ab-heading">Heading</label><input class="ts-input" id="pg-ab-heading" value="${escapeHtml(a.heading || "")}" /></div>
-          <div class="ts-field" style="grid-column:1/-1;"><label class="ts-label" for="pg-ab-subtitle">Subtitle</label><input class="ts-input" id="pg-ab-subtitle" value="${escapeHtml(a.subtitle || "")}" /></div>
-          ${ctx.renderMediaPickerField({ id: "pg-ab-banner", label: "Hero Banner Image", value: a.bannerImageUrl || "" })}
-          <div class="ts-field"><label class="ts-label" for="pg-ab-bannerAlt">Banner Alt</label><input class="ts-input" id="pg-ab-bannerAlt" value="${escapeHtml(a.bannerImageAlt || "")}" /></div>
-          <div class="ts-field" style="grid-column:1/-1;"><label class="ts-label" for="pg-ab-introTitle">Story Title</label><input class="ts-input" id="pg-ab-introTitle" value="${escapeHtml(a.introTitle || "")}" /></div>
-          <div class="ts-field" style="grid-column:1/-1;"><label class="ts-label" for="pg-ab-paragraphs">Story Paragraphs (separate with blank line)</label><textarea class="ts-textarea" style="min-height:140px;" id="pg-ab-paragraphs">${escapeHtml((a.introParagraphs || []).join("\n\n"))}</textarea></div>
-        </div>
-
-        <h3 style="margin:20px 0 10px;">Capabilities</h3>
-        ${(a.capabilities || [])
-          .map(
-            (cap, i) => `
-            <div class="admin-item-card" data-cap-idx="${i}">
-              <div class="admin-grid-2">
-                <input class="ts-input" data-f="title" value="${escapeHtml(cap.title || "")}" placeholder="Capability Title" />
-                <input class="ts-input" data-f="description" value="${escapeHtml(cap.description || "")}" placeholder="Description" />
-              </div>
-            </div>`
-          )
-          .join("")}
-
-        <h3 style="margin:20px 0 10px;">4-Step Process</h3>
-        ${(a.processSteps || [])
-          .map(
-            (st, i) => `
-            <div class="admin-item-card" data-step-idx="${i}">
-              <div class="admin-grid-3">
-                <input class="ts-input font-mono" data-f="step" value="${escapeHtml(st.step || "")}" placeholder="01" />
-                <input class="ts-input" data-f="title" value="${escapeHtml(st.title || "")}" placeholder="Step Title" />
-                <input class="ts-input" data-f="description" value="${escapeHtml(st.description || "")}" placeholder="Step Description" />
-              </div>
-            </div>`
-          )
-          .join("")}
-
-        <h3 style="margin:20px 0 10px;">Location Highlight Card</h3>
-        <div class="admin-grid-2">
-          <div class="ts-field"><label class="ts-label" for="pg-ab-locTitle">Title</label><input class="ts-input" id="pg-ab-locTitle" value="${escapeHtml(a.locationHighlight?.title || "")}" /></div>
-          <div class="ts-field"><label class="ts-label" for="pg-ab-locAddr">Address</label><input class="ts-input" id="pg-ab-locAddr" value="${escapeHtml(a.locationHighlight?.address || "")}" /></div>
-          <div class="ts-field"><label class="ts-label" for="pg-ab-locHours">Hours</label><input class="ts-input" id="pg-ab-locHours" value="${escapeHtml(a.locationHighlight?.hours || "")}" /></div>
-          <div class="ts-field"><label class="ts-label" for="pg-ab-locCta">CTA Label</label><input class="ts-input" id="pg-ab-locCta" value="${escapeHtml(a.locationHighlight?.ctaLabel || "")}" /></div>
-          <div class="ts-field"><label class="ts-label" for="pg-ab-locHref">CTA Href</label><input class="ts-input font-mono" id="pg-ab-locHref" value="${escapeHtml(a.locationHighlight?.ctaHref || "/contact")}" /></div>
-        </div>
-      `;
-    }
-
-    if (activeSub === "customOrders") {
-      const c = pages.customOrders;
-      return `
-        <div class="admin-grid-2">
-          <div class="ts-field"><label class="ts-label" for="pg-co-eyebrow">Eyebrow</label><input class="ts-input" id="pg-co-eyebrow" value="${escapeHtml(c.eyebrow || "")}" /></div>
-          <div class="ts-field"><label class="ts-label" for="pg-co-heading">Heading</label><input class="ts-input" id="pg-co-heading" value="${escapeHtml(c.heading || "")}" /></div>
-          <div class="ts-field" style="grid-column:1/-1;"><label class="ts-label" for="pg-co-subtitle">Subtitle</label><input class="ts-input" id="pg-co-subtitle" value="${escapeHtml(c.subtitle || "")}" /></div>
-          ${ctx.renderMediaPickerField({ id: "pg-co-banner", label: "Banner Image", value: c.bannerImageUrl || "" })}
-          <div class="ts-field"><label class="ts-label" for="pg-co-tiers">Bulk Tiers Note</label><input class="ts-input" id="pg-co-tiers" value="${escapeHtml(c.bulkTiersNote || "")}" /></div>
-          <div class="ts-field" style="grid-column:1/-1;"><label class="ts-label" for="pg-co-intro">Intro Copy</label><textarea class="ts-textarea" style="min-height:70px;" id="pg-co-intro">${escapeHtml(c.introCopy || "")}</textarea></div>
-          <div class="ts-field"><label class="ts-label" for="pg-co-formH">Form Heading</label><input class="ts-input" id="pg-co-formH" value="${escapeHtml(c.formHeading || "")}" /></div>
-          <div class="ts-field"><label class="ts-label" for="pg-co-submit">Submit Button Label</label><input class="ts-input" id="pg-co-submit" value="${escapeHtml(c.submitLabel || "")}" /></div>
-          <div class="ts-field" style="grid-column:1/-1;"><label class="ts-label" for="pg-co-formSub">Form Subheading</label><input class="ts-input" id="pg-co-formSub" value="${escapeHtml(c.formSubheading || "")}" /></div>
-        </div>
-
-        <div style="display:flex;justify-content:space-between;align-items:center;margin:20px 0 10px;">
-          <h3 style="margin:0;">Print Methods Summary (${(c.printMethodsSummary || []).length})</h3>
-          <button type="button" id="pg-add-pm" class="btn btn-outline-navy btn-sm">+ Add Print Method</button>
-        </div>
-        ${(c.printMethodsSummary || [])
-          .map(
-            (pm, i) => `
-            <div class="admin-item-card" data-pm-idx="${i}">
-              <div class="admin-item-card__bar">
-                <strong>${escapeHtml(pm.name || "Print Method")}</strong>
-                <button type="button" class="btn btn-danger btn-sm" data-del-pm="${i}">Delete</button>
-              </div>
-              <div class="admin-grid-2">
-                <input class="ts-input" data-f="name" value="${escapeHtml(pm.name || "")}" placeholder="Method Name" />
-                <input class="ts-input font-mono" data-f="moq" value="${escapeHtml(pm.moq || "")}" placeholder="MOQ (e.g. 20 pcs)" />
-                <input class="ts-input" data-f="bestFor" value="${escapeHtml(pm.bestFor || "")}" placeholder="Best For" />
-                <input class="ts-input" data-f="note" value="${escapeHtml(pm.note || "")}" placeholder="Short Note" />
-              </div>
-            </div>`
-          )
-          .join("")}
-      `;
-    }
-
-    if (activeSub === "getAQuote") {
-      const q = pages.getAQuote;
-      return `
-        <div class="admin-grid-2">
-          <div class="ts-field"><label class="ts-label" for="pg-gq-eyebrow">Eyebrow</label><input class="ts-input" id="pg-gq-eyebrow" value="${escapeHtml(q.eyebrow || "")}" /></div>
-          <div class="ts-field"><label class="ts-label" for="pg-gq-heading">Heading</label><input class="ts-input" id="pg-gq-heading" value="${escapeHtml(q.heading || "")}" /></div>
-          <div class="ts-field" style="grid-column:1/-1;"><label class="ts-label" for="pg-gq-subtitle">Subtitle</label><input class="ts-input" id="pg-gq-subtitle" value="${escapeHtml(q.subtitle || "")}" /></div>
-          ${ctx.renderMediaPickerField({ id: "pg-gq-banner", label: "Banner Image", value: q.bannerImageUrl || "" })}
-          <div class="ts-field"><label class="ts-label" for="pg-gq-submit">Submit Label</label><input class="ts-input" id="pg-gq-submit" value="${escapeHtml(q.submitLabel || "")}" /></div>
-          <div class="ts-field"><label class="ts-label" for="pg-gq-formH">Form Heading</label><input class="ts-input" id="pg-gq-formH" value="${escapeHtml(q.formHeading || "")}" /></div>
-          <div class="ts-field"><label class="ts-label" for="pg-gq-sideH">Sidebar Heading</label><input class="ts-input" id="pg-gq-sideH" value="${escapeHtml(q.sidebarHeading || "")}" /></div>
-          <div class="ts-field" style="grid-column:1/-1;"><label class="ts-label" for="pg-gq-formSub">Form Subheading</label><input class="ts-input" id="pg-gq-formSub" value="${escapeHtml(q.formSubheading || "")}" /></div>
-          <div class="ts-field" style="grid-column:1/-1;"><label class="ts-label" for="pg-gq-sideB">Sidebar Body</label><textarea class="ts-textarea" style="min-height:70px;" id="pg-gq-sideB">${escapeHtml(q.sidebarBody || "")}</textarea></div>
-        </div>
-      `;
-    }
-
-    if (activeSub === "contact") {
-      const ct = pages.contact;
-      return `
-        <div class="admin-grid-2">
-          <div class="ts-field"><label class="ts-label" for="pg-ct-eyebrow">Eyebrow</label><input class="ts-input" id="pg-ct-eyebrow" value="${escapeHtml(ct.eyebrow || "")}" /></div>
-          <div class="ts-field"><label class="ts-label" for="pg-ct-heading">Heading</label><input class="ts-input" id="pg-ct-heading" value="${escapeHtml(ct.heading || "")}" /></div>
-          <div class="ts-field" style="grid-column:1/-1;"><label class="ts-label" for="pg-ct-subtitle">Subtitle</label><input class="ts-input" id="pg-ct-subtitle" value="${escapeHtml(ct.subtitle || "")}" /></div>
-          ${ctx.renderMediaPickerField({ id: "pg-ct-banner", label: "Banner Image", value: ct.bannerImageUrl || "" })}
-          <div class="ts-field"><label class="ts-label" for="pg-ct-detH">Workshop Details Heading</label><input class="ts-input" id="pg-ct-detH" value="${escapeHtml(ct.contactDetailsHeading || "")}" /></div>
-          <div class="ts-field"><label class="ts-label" for="pg-ct-formH">Form Heading</label><input class="ts-input" id="pg-ct-formH" value="${escapeHtml(ct.formHeading || "")}" /></div>
-          <div class="ts-field"><label class="ts-label" for="pg-ct-submit">Submit Label</label><input class="ts-input" id="pg-ct-submit" value="${escapeHtml(ct.submitLabel || "")}" /></div>
-          <div class="ts-field" style="grid-column:1/-1;"><label class="ts-label" for="pg-ct-formSub">Form Subheading</label><input class="ts-input" id="pg-ct-formSub" value="${escapeHtml(ct.formSubheading || "")}" /></div>
-          <div class="ts-field"><label class="ts-label" for="pg-ct-mapDir">Google Maps Directions URL</label><input class="ts-input" id="pg-ct-mapDir" value="${escapeHtml(ct.mapDirectionsUrl || "")}" /></div>
-          <div class="ts-field"><label class="ts-label" for="pg-ct-mapQ">Map Embed Query</label><input class="ts-input" id="pg-ct-mapQ" value="${escapeHtml(ct.mapEmbedQuery || "")}" /></div>
-        </div>
-      `;
-    }
-
-    if (activeSub === "gallery") {
-      const g = pages.gallery;
-      return `
-        <div class="admin-grid-2">
-          <div class="ts-field"><label class="ts-label" for="pg-gal-eyebrow">Eyebrow</label><input class="ts-input" id="pg-gal-eyebrow" value="${escapeHtml(g.eyebrow || "")}" /></div>
-          <div class="ts-field"><label class="ts-label" for="pg-gal-heading">Heading</label><input class="ts-input" id="pg-gal-heading" value="${escapeHtml(g.heading || "")}" /></div>
-          <div class="ts-field" style="grid-column:1/-1;"><label class="ts-label" for="pg-gal-subtitle">Subtitle</label><input class="ts-input" id="pg-gal-subtitle" value="${escapeHtml(g.subtitle || "")}" /></div>
-          ${ctx.renderMediaPickerField({ id: "pg-gal-banner", label: "Banner Image", value: g.bannerImageUrl || "" })}
-          <div class="ts-field"><label class="ts-label" for="pg-gal-tags">Filter Tags (comma-separated)</label><input class="ts-input" id="pg-gal-tags" value="${escapeHtml((g.filterTags || []).join(", "))}" /></div>
-        </div>
-
-        <div style="display:flex;justify-content:space-between;align-items:center;margin:20px 0 12px;">
-          <h3 style="margin:0;">Portfolio Gallery Items (${(g.items || []).length})</h3>
-          <button type="button" id="pg-add-gal-item" class="btn btn-outline-navy btn-sm">+ Add Portfolio Item</button>
-        </div>
-
-        ${(g.items || [])
-          .map(
-            (item, i) => `
-            <div class="admin-item-card" data-gal-idx="${i}">
-              <div class="admin-item-card__bar">
-                <strong>${escapeHtml(item.title || `Item ${i + 1}`)}</strong>
-                <button type="button" class="btn btn-danger btn-sm" data-del-gal-item="${i}">Delete Item</button>
-              </div>
-              <div class="admin-grid-2">
-                <div class="ts-field"><label class="ts-label">Title</label><input class="ts-input" data-f="title" value="${escapeHtml(item.title || "")}" /></div>
-                <div class="ts-field"><label class="ts-label">Category Tag</label><input class="ts-input" data-f="category" value="${escapeHtml(item.category || "")}" /></div>
-                <div class="ts-field"><label class="ts-label">Print Method</label><input class="ts-input" data-f="printMethod" value="${escapeHtml(item.printMethod || "")}" /></div>
-                <div class="ts-field"><label class="ts-label">Client Type &amp; Qty</label><input class="ts-input" data-f="clientType" value="${escapeHtml(item.clientType || "")}" /></div>
-                ${ctx.renderMediaPickerField({ id: `pg-gal-img-${i}`, label: "Portfolio Photo", value: item.imageUrl || "" })}
-                <div class="ts-field"><label class="ts-label">Alt Text</label><input class="ts-input" data-f="alt" value="${escapeHtml(item.alt || "")}" /></div>
-              </div>
-            </div>`
-          )
-          .join("")}
-      `;
-    }
-
-    if (activeSub === "sizeGuide") {
-      const sg = pages.sizeGuide;
-      const fmtRows = (rows) =>
-        (rows || []).map((r) => `${r.size}, ${r.chest}, ${r.length}, ${r.shoulder}`).join("\n");
-      return `
-        <div class="admin-grid-2">
-          <div class="ts-field"><label class="ts-label" for="pg-sg-eyebrow">Eyebrow</label><input class="ts-input" id="pg-sg-eyebrow" value="${escapeHtml(sg.eyebrow || "")}" /></div>
-          <div class="ts-field"><label class="ts-label" for="pg-sg-heading">Heading</label><input class="ts-input" id="pg-sg-heading" value="${escapeHtml(sg.heading || "")}" /></div>
-          <div class="ts-field" style="grid-column:1/-1;"><label class="ts-label" for="pg-sg-subtitle">Subtitle</label><input class="ts-input" id="pg-sg-subtitle" value="${escapeHtml(sg.subtitle || "")}" /></div>
-          <div class="ts-field" style="grid-column:1/-1;"><label class="ts-label" for="pg-sg-tip">Flat-Lay Tip</label><input class="ts-input" id="pg-sg-tip" value="${escapeHtml(sg.flatLayTip || "")}" /></div>
-          <div class="ts-field" style="grid-column:1/-1;"><label class="ts-label" for="pg-sg-note">Garment vs Body Note</label><input class="ts-input" id="pg-sg-note" value="${escapeHtml(sg.garmentVsBodyNote || "")}" /></div>
-          <div class="ts-field" style="grid-column:1/-1;"><label class="ts-label" for="pg-sg-exch">Exchange / Size Set Note</label><input class="ts-input" id="pg-sg-exch" value="${escapeHtml(sg.exchangeReassurance || "")}" /></div>
-        </div>
-
-        <div style="display:flex;justify-content:space-between;align-items:center;margin:20px 0 10px;">
-          <h3 style="margin:0;">Size Tables (${(sg.tables || []).length})</h3>
-          <button type="button" id="pg-add-sg-table" class="btn btn-outline-navy btn-sm">+ Add Size Table</button>
-        </div>
-
-        ${(sg.tables || [])
-          .map(
-            (t, i) => `
-            <div class="admin-item-card" data-sgt-idx="${i}">
-              <div class="admin-item-card__bar">
-                <strong>${escapeHtml(t.title || `Table ${i + 1}`)}</strong>
-                <button type="button" class="btn btn-danger btn-sm" data-del-sg-table="${i}">Delete Table</button>
-              </div>
-              <div class="admin-grid-2">
-                <div class="ts-field"><label class="ts-label">Table Title</label><input class="ts-input" data-f="title" value="${escapeHtml(t.title || "")}" /></div>
-                <div class="ts-field"><label class="ts-label">Fit Note</label><input class="ts-input" data-f="note" value="${escapeHtml(t.note || "")}" /></div>
-                <div class="ts-field">
-                  <label class="ts-label">CM Rows (Size, Chest, Length, Shoulder)</label>
-                  <textarea class="ts-textarea font-mono" style="min-height:130px;font-size:0.82rem;" data-f="cm">${escapeHtml(fmtRows(t.cm))}</textarea>
+        <div class="admin-panel">
+          <div class="admin-panel__head">
+            <div>
+              <h2 style="margin:0;">🖼️ Home Top Slider Banners (${heroSlides.length} Slides)</h2>
+              <p class="text-muted" style="margin:4px 0 0;font-size:0.82rem;">Add, reorder, or remove top rotating banners. (Slide 1 also updates the Mobile Home Banner automatically!)</p>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button type="button" id="ve-add-slide" class="btn btn-outline-navy btn-sm">+ Add Banner Slide</button>
+              <button type="button" id="ve-save-slides" class="btn btn-primary btn-sm">Save Slider Banners</button>
+            </div>
+          </div>
+          ${heroSlides
+            .map(
+              (s, i) => `
+              <div class="admin-item-card" data-slide-idx="${i}">
+                <div class="admin-item-card__bar">
+                  <strong>Banner Slide #${i + 1}: ${escapeHtml(s.title || "New Slide")}</strong>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="btn btn-subtle btn-sm" data-slide-up="${i}">↑</button>
+                    <button type="button" class="btn btn-subtle btn-sm" data-slide-down="${i}">↓</button>
+                    <button type="button" class="btn btn-danger btn-sm" data-slide-del="${i}">Delete</button>
+                  </div>
                 </div>
-                <div class="ts-field">
-                  <label class="ts-label">Inches Rows (Size, Chest, Length, Shoulder)</label>
-                  <textarea class="ts-textarea font-mono" style="min-height:130px;font-size:0.82rem;" data-f="in">${escapeHtml(fmtRows(t.in))}</textarea>
+                <div class="admin-grid-2">
+                  ${ctx.renderMediaPickerField({ id: `hero-img-${i}`, label: "Banner Photo", value: s.imageUrl || "" })}
+                  <div class="ts-field"><label class="ts-label">Main Heading</label><input class="ts-input" data-f="title" value="${escapeHtml(s.title || "")}" /></div>
+                  <div class="ts-field" style="grid-column:1/-1;"><label class="ts-label">Short Description</label><input class="ts-input" data-f="subtitle" value="${escapeHtml(s.subtitle || "")}" /></div>
+                  <div class="ts-field"><label class="ts-label">Button Text</label><input class="ts-input" data-f="ctaLabel" value="${escapeHtml(s.ctaLabel || "Shop Now")}" /></div>
+                  <div class="ts-field"><label class="ts-label">Button Opens Page</label><input class="ts-input font-mono" data-f="ctaHref" value="${escapeHtml(s.ctaHref || "/shop")}" /></div>
                 </div>
-              </div>
-            </div>`
-          )
-          .join("")}
+              </div>`
+            )
+            .join("")}
+        </div>
       `;
     }
 
-    const f = pages.faq;
+    if (activePageId === "gallery") {
+      const items = pages.gallery.items || [];
+      const catNames = (ctx.cms?.categories || []).map((c) => c.name).filter(Boolean);
+      return `
+        <div class="admin-panel">
+          <div class="admin-panel__head">
+            <div>
+              <h2 style="margin:0;">📸 Portfolio Gallery Photos (${items.length})</h2>
+              <p class="text-muted" style="margin:4px 0 0;font-size:0.82rem;">Add or remove past project photos. Filter buttons on the Gallery page update automatically from the Category you pick!</p>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button type="button" id="ve-add-gal" class="btn btn-outline-navy btn-sm">+ Add Project Photo</button>
+              <button type="button" id="ve-save-pages" class="btn btn-primary btn-sm">Save Gallery</button>
+            </div>
+          </div>
+          <div class="admin-grid-2">
+            ${items
+              .map(
+                (item, i) => `
+                <div class="admin-item-card" data-gal-idx="${i}" style="margin:0;">
+                  <div class="admin-item-card__bar">
+                    <strong>#${i + 1}: ${escapeHtml(item.title || "Photo")}</strong>
+                    <button type="button" class="btn btn-danger btn-sm" data-del-gal="${i}">Delete</button>
+                  </div>
+                  ${ctx.renderMediaPickerField({ id: `pg-gal-img-${i}`, label: "Photo", value: item.imageUrl || "" })}
+                  <div class="admin-grid-2" style="margin-top:10px;">
+                    <div class="ts-field"><label class="ts-label">Project Title</label><input class="ts-input" data-f="title" value="${escapeHtml(item.title || "")}" placeholder="e.g. Corporate Navy Polos" /></div>
+                    <div class="ts-field">
+                      <label class="ts-label">Category Tab</label>
+                      <input class="ts-input" list="gal-cat-suggestions" data-f="category" value="${escapeHtml(item.category || "T-Shirts")}" />
+                    </div>
+                    <div class="ts-field"><label class="ts-label">Print / Embroidery Type</label><input class="ts-input" data-f="printMethod" value="${escapeHtml(item.printMethod || "")}" placeholder="e.g. Embroidery, Screen Print" /></div>
+                    <div class="ts-field"><label class="ts-label">Client / Event Note</label><input class="ts-input" data-f="clientType" value="${escapeHtml(item.clientType || "")}" placeholder="Optional" /></div>
+                  </div>
+                </div>`
+              )
+              .join("")}
+          </div>
+          <datalist id="gal-cat-suggestions">
+            ${catNames.map((n) => `<option value="${escapeHtml(n)}"></option>`).join("")}
+          </datalist>
+        </div>
+      `;
+    }
+
+    if (activePageId === "sizeGuide") {
+      const tables = pages.sizeGuide.tables || [];
+      return `
+        <div class="admin-panel">
+          <div class="admin-panel__head">
+            <div>
+              <h2 style="margin:0;">📏 Size Chart Tables (${tables.length})</h2>
+              <p class="text-muted" style="margin:4px 0 0;font-size:0.82rem;">Edit measurements in <strong>Centimeters (cm)</strong> — <strong>Inches (in)</strong> are calculated automatically! Updates both the Size Guide page &amp; Product Size popup.</p>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button type="button" id="ve-add-sgt" class="btn btn-outline-navy btn-sm">+ Add Size Table</button>
+              <button type="button" id="ve-save-pages" class="btn btn-primary btn-sm">Save Size Charts</button>
+            </div>
+          </div>
+          ${tables
+            .map(
+              (t, tIdx) => `
+              <div class="admin-item-card" data-sgt-idx="${tIdx}">
+                <div class="admin-item-card__bar">
+                  <strong>Size Table #${tIdx + 1}</strong>
+                  <button type="button" class="btn btn-danger btn-sm" data-del-sgt="${tIdx}">Delete Table</button>
+                </div>
+                <div class="admin-grid-2" style="margin-bottom:12px;">
+                  <div class="ts-field"><label class="ts-label">Table Name (e.g. Crew Neck &amp; Polo Regular Fit)</label><input class="ts-input" data-f="title" value="${escapeHtml(t.title || "")}" /></div>
+                  <div class="ts-field"><label class="ts-label">Short Fit Note</label><input class="ts-input" data-f="note" value="${escapeHtml(t.note || "")}" /></div>
+                </div>
+                <div class="ts-table-wrap">
+                  <table class="ts-table">
+                    <thead>
+                      <tr><th>Size Label</th><th>Chest (cm)</th><th>Length (cm)</th><th>Shoulder (cm)</th><th></th></tr>
+                    </thead>
+                    <tbody>
+                      ${(t.cm || [])
+                        .map(
+                          (r, rIdx) => `
+                          <tr data-sg-row="${rIdx}">
+                            <td><input class="ts-input font-mono" style="min-height:36px;width:90px;font-weight:700;" data-rf="size" value="${escapeHtml(r.size)}" /></td>
+                            <td><input class="ts-input font-mono" type="number" step="0.5" style="min-height:36px;width:100px;" data-rf="chest" value="${escapeHtml(r.chest)}" /></td>
+                            <td><input class="ts-input font-mono" type="number" step="0.5" style="min-height:36px;width:100px;" data-rf="length" value="${escapeHtml(r.length)}" /></td>
+                            <td><input class="ts-input font-mono" type="number" step="0.5" style="min-height:36px;width:100px;" data-rf="shoulder" value="${escapeHtml(r.shoulder)}" /></td>
+                            <td><button type="button" class="btn btn-danger btn-sm" data-del-sgrow="${tIdx}:${rIdx}">✕</button></td>
+                          </tr>`
+                        )
+                        .join("")}
+                    </tbody>
+                  </table>
+                </div>
+                <div style="margin-top:10px;">
+                  <button type="button" class="btn btn-subtle btn-sm" data-add-sgrow="${tIdx}">+ Add Size Row (e.g. 3XL)</button>
+                </div>
+              </div>`
+            )
+            .join("")}
+        </div>
+      `;
+    }
+
+    if (activePageId === "customOrders") {
+      const pms = pages.customOrders.printMethodsSummary || [];
+      return `
+        <div class="admin-panel">
+          <div class="admin-panel__head">
+            <div>
+              <h2 style="margin:0;">🖨️ Printing &amp; Embroidery Method Cards (${pms.length})</h2>
+              <p class="text-muted" style="margin:4px 0 0;font-size:0.82rem;">✓ Auto-linked: Changes here update BOTH <strong>Custom Orders</strong> and <strong>Get a Quote</strong> pages automatically!</p>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button type="button" id="ve-add-pm" class="btn btn-outline-navy btn-sm">+ Add Print Method</button>
+              <button type="button" id="ve-save-pages" class="btn btn-primary btn-sm">Save Print Methods</button>
+            </div>
+          </div>
+          <div class="admin-grid-2">
+            ${pms
+              .map(
+                (pm, i) => `
+                <div class="admin-item-card" data-pm-idx="${i}" style="margin:0;">
+                  <div class="admin-item-card__bar">
+                    <strong>${escapeHtml(pm.name || "Print Method")}</strong>
+                    <button type="button" class="btn btn-danger btn-sm" data-del-pm="${i}">Delete</button>
+                  </div>
+                  <div class="admin-grid-2">
+                    <div class="ts-field"><label class="ts-label">Method Name</label><input class="ts-input" data-f="name" value="${escapeHtml(pm.name || "")}" /></div>
+                    <div class="ts-field"><label class="ts-label">Minimum Qty (MOQ)</label><input class="ts-input font-mono" data-f="moq" value="${escapeHtml(pm.moq || "15 pcs")}" /></div>
+                    <div class="ts-field" style="grid-column:1/-1;"><label class="ts-label">Best For</label><input class="ts-input" data-f="bestFor" value="${escapeHtml(pm.bestFor || "")}" /></div>
+                    <div class="ts-field" style="grid-column:1/-1;"><label class="ts-label">Extra Note</label><input class="ts-input" data-f="note" value="${escapeHtml(pm.note || "")}" /></div>
+                  </div>
+                </div>`
+              )
+              .join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    if (activePageId === "about") {
+      const caps = pages.about.capabilities || [];
+      return `
+        <div class="admin-panel">
+          <div class="admin-panel__head">
+            <div>
+              <h2 style="margin:0;">🏭 Workshop Capabilities Cards (${caps.length})</h2>
+              <p class="text-muted" style="margin:4px 0 0;font-size:0.82rem;">Add or remove capability boxes on the About Us page. (Texts can also be clicked directly in the preview above!)</p>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button type="button" id="ve-add-cap" class="btn btn-outline-navy btn-sm">+ Add Card</button>
+              <button type="button" id="ve-save-pages" class="btn btn-primary btn-sm">Save Cards</button>
+            </div>
+          </div>
+          <div class="admin-grid-2">
+            ${caps
+              .map(
+                (cap, i) => `
+                <div class="admin-item-card" data-cap-idx="${i}" style="margin:0;">
+                  <div class="admin-item-card__bar">
+                    <strong>Card #${i + 1}</strong>
+                    <button type="button" class="btn btn-danger btn-sm" data-del-cap="${i}">Delete</button>
+                  </div>
+                  <div class="ts-field" style="margin-bottom:8px;"><label class="ts-label">Title</label><input class="ts-input" data-f="title" value="${escapeHtml(cap.title || "")}" /></div>
+                  <div class="ts-field"><label class="ts-label">Description</label><input class="ts-input" data-f="description" value="${escapeHtml(cap.description || "")}" /></div>
+                </div>`
+              )
+              .join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    if (activePageId === "faq") {
+      return `
+        <div class="ts-alert ts-alert--info">
+          <strong>Want to add or remove FAQ questions?</strong> Go to <a href="#content" style="font-weight:800;text-decoration:underline;">⭐ Reviews, Logos &amp; FAQs</a> — any FAQ you add there updates both this FAQ Page and the Contact Page automatically!
+        </div>
+      `;
+    }
+
     return `
-      <div class="admin-grid-2">
-        <div class="ts-field"><label class="ts-label" for="pg-fq-eyebrow">Eyebrow</label><input class="ts-input" id="pg-fq-eyebrow" value="${escapeHtml(f.eyebrow || "")}" /></div>
-        <div class="ts-field"><label class="ts-label" for="pg-fq-heading">Heading</label><input class="ts-input" id="pg-fq-heading" value="${escapeHtml(f.heading || "")}" /></div>
-        <div class="ts-field" style="grid-column:1/-1;"><label class="ts-label" for="pg-fq-subtitle">Subtitle</label><input class="ts-input" id="pg-fq-subtitle" value="${escapeHtml(f.subtitle || "")}" /></div>
-        ${ctx.renderMediaPickerField({ id: "pg-fq-banner", label: "Banner Image", value: f.bannerImageUrl || "" })}
-        <div class="ts-field"><label class="ts-label" for="pg-fq-cats">Filter Categories (comma-separated)</label><input class="ts-input" id="pg-fq-cats" value="${escapeHtml((f.filterCategories || []).join(", "))}" /></div>
-        <div class="ts-field"><label class="ts-label" for="pg-fq-ctaT">Bottom CTA Title</label><input class="ts-input" id="pg-fq-ctaT" value="${escapeHtml(f.bottomCtaTitle || "")}" /></div>
-        <div class="ts-field"><label class="ts-label" for="pg-fq-ctaL">Bottom CTA Label</label><input class="ts-input" id="pg-fq-ctaL" value="${escapeHtml(f.bottomCtaLabel || "")}" /></div>
-        <div class="ts-field"><label class="ts-label" for="pg-fq-ctaH">Bottom CTA Href</label><input class="ts-input font-mono" id="pg-fq-ctaH" value="${escapeHtml(f.bottomCtaHref || "/contact")}" /></div>
-        <div class="ts-field"><label class="ts-label" for="pg-fq-ctaB">Bottom CTA Body</label><input class="ts-input" id="pg-fq-ctaB" value="${escapeHtml(f.bottomCtaBody || "")}" /></div>
+      <div class="ts-alert ts-alert--info">
+        <strong>✓ Auto-Linked Contact Details:</strong> Your Phone, WhatsApp, Email, Address, Opening Hours &amp; Google Map automatically sync from <a href="#settings" style="font-weight:800;text-decoration:underline;">⚙️ Store Info &amp; Contact</a> (or click them directly in the live preview above!).
       </div>
     `;
   }
 
   function render() {
+    const activePage = VISUAL_PAGES.find((p) => p.id === activePageId) || VISUAL_PAGES[0];
+    const previewSrc = resolveRouteHref(activePage.previewPath);
+    const fullEditorSrc = resolveRouteHref(activePage.fullPath);
+
     container.innerHTML = `
-      <div class="admin-subtabs">
-        ${PAGE_TABS.map(
-          (t) =>
-            `<button type="button" class="admin-subtab ${activeSub === t.id ? "is-active" : ""}" data-pg-tab="${t.id}">${escapeHtml(t.label)}</button>`
+      <!-- 1. Choose Page Bar -->
+      <div class="admin-subtabs" style="margin-bottom:14px;">
+        ${VISUAL_PAGES.map(
+          (p) =>
+            `<button type="button" class="admin-subtab ${p.id === activePageId ? "is-active" : ""}" data-vpage="${escapeHtml(p.id)}">${escapeHtml(p.label)}</button>`
         ).join("")}
       </div>
 
-      <div class="admin-panel">
-        <div class="admin-panel__head">
-          <h2>${escapeHtml(PAGE_TABS.find((t) => t.id === activeSub)?.label || "Page Editor")}</h2>
-          <button type="button" id="pg-save-btn" class="btn btn-primary btn-sm">Save All Pages</button>
+      <!-- 2. Live Interactive Visual Webpage Preview -->
+      <div class="admin-panel" style="padding:0;overflow:hidden;border:2px solid var(--bb-cobalt);">
+        <div style="background:#1A1A1A;color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+          <div style="display:flex;align-items:center;gap:10px;font-size:0.86rem;">
+            <span style="background:#B3D236;color:#000;padding:3px 10px;border-radius:999px;font-weight:800;font-size:0.74rem;">CLICK TO EDIT</span>
+            <span><strong>${escapeHtml(activePage.label)}</strong> — Click any green-dashed heading, text, or photo below to change it!</span>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button type="button" id="ve-reload-frame" class="btn btn-subtle btn-sm" style="min-height:32px;padding:4px 10px;">↻ Refresh Preview</button>
+            <a href="${escapeHtml(fullEditorSrc)}" class="btn btn-primary btn-sm" style="min-height:32px;padding:4px 12px;">⛶ Open Full Screen</a>
+          </div>
         </div>
-        ${renderSubBody()}
-        <div style="margin-top:20px;display:flex;justify-content:flex-end;">
-          <button type="button" id="pg-save-bottom" class="btn btn-primary btn-lg">Save &amp; Publish Inner Pages</button>
-        </div>
+        <iframe
+          id="admin-live-preview-frame"
+          src="${escapeHtml(previewSrc)}"
+          title="Live Visual Editor — ${escapeHtml(activePage.label)}"
+          style="width:100%;height:560px;border:0;display:block;background:#fff;"
+        ></iframe>
       </div>
+
+      <!-- 3. Simple Add/Remove List Manager for This Page -->
+      ${renderListManagerBelow()}
     `;
 
     ctx.bindMediaPickerButtons(container);
 
-    container.querySelectorAll("[data-pg-tab]").forEach((btn) => {
+    container.querySelectorAll("[data-vpage]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        syncActiveSubtab();
-        activeSub = btn.getAttribute("data-pg-tab");
+        syncListSectionFromDom();
+        activePageId = btn.getAttribute("data-vpage");
         render();
       });
     });
 
-    const doSave = async () => {
-      syncActiveSubtab();
-      try {
-        await persistPages("Inner pages saved & published!");
-      } catch (err) {
-        ctx.showToast(err?.message || "Failed to save pages.", "error");
-      }
-    };
-    container.querySelector("#pg-save-btn")?.addEventListener("click", doSave);
-    container.querySelector("#pg-save-bottom")?.addEventListener("click", doSave);
+    container.querySelector("#ve-reload-frame")?.addEventListener("click", reloadPreviewFrame);
 
-    container.querySelector("#pg-add-pm")?.addEventListener("click", () => {
-      syncActiveSubtab();
-      pages.customOrders.printMethodsSummary = pages.customOrders.printMethodsSummary || [];
+    // Home slider events
+    container.querySelector("#ve-save-slides")?.addEventListener("click", async () => {
+      syncListSectionFromDom();
+      await saveHomeSlides();
+    });
+    container.querySelector("#ve-add-slide")?.addEventListener("click", () => {
+      syncListSectionFromDom();
+      heroSlides.push({
+        id: makeId("hero"),
+        eyebrow: "Custom Apparel",
+        title: "New Banner Heading",
+        subtitle: "Describe your offer or T-shirt line here.",
+        ctaLabel: "Shop Now",
+        ctaHref: "/shop",
+        imageUrl: "/images/tshirt-lk/hero-banner-1.webp",
+        isVisible: true
+      });
+      render();
+    });
+    container.querySelectorAll("[data-slide-up]").forEach((b) =>
+      b.addEventListener("click", () => {
+        syncListSectionFromDom();
+        moveItem(heroSlides, Number(b.getAttribute("data-slide-up")), -1);
+        render();
+      })
+    );
+    container.querySelectorAll("[data-slide-down]").forEach((b) =>
+      b.addEventListener("click", () => {
+        syncListSectionFromDom();
+        moveItem(heroSlides, Number(b.getAttribute("data-slide-down")), 1);
+        render();
+      })
+    );
+    container.querySelectorAll("[data-slide-del]").forEach((b) =>
+      b.addEventListener("click", () => {
+        syncListSectionFromDom();
+        heroSlides.splice(Number(b.getAttribute("data-slide-del")), 1);
+        render();
+      })
+    );
+
+    // Save Pages button (Gallery / Size Guide / Print Methods / About Cards)
+    container.querySelector("#ve-save-pages")?.addEventListener("click", async () => {
+      syncListSectionFromDom();
+      await savePagesData();
+      render();
+    });
+
+    // Gallery events
+    container.querySelector("#ve-add-gal")?.addEventListener("click", () => {
+      syncListSectionFromDom();
+      pages.gallery.items.unshift({
+        id: makeId("gal"),
+        title: "New Custom Order",
+        category: "T-Shirts",
+        printMethod: "Screen Printing",
+        clientType: "",
+        imageUrl: "",
+        alt: ""
+      });
+      render();
+    });
+    container.querySelectorAll("[data-del-gal]").forEach((b) =>
+      b.addEventListener("click", () => {
+        syncListSectionFromDom();
+        pages.gallery.items.splice(Number(b.getAttribute("data-del-gal")), 1);
+        render();
+      })
+    );
+
+    // Size Guide table events
+    container.querySelector("#ve-add-sgt")?.addEventListener("click", () => {
+      syncListSectionFromDom();
+      pages.sizeGuide.tables.push({
+        id: makeId("sg"),
+        title: "New Garment Size Chart",
+        note: "Actual garment measurements (+/- 1 cm).",
+        columns: ["Size", "Chest", "Length", "Shoulder"],
+        cm: [
+          { size: "S", chest: 98, length: 68, shoulder: 44 },
+          { size: "M", chest: 103, length: 71, shoulder: 46 },
+          { size: "L", chest: 108, length: 73, shoulder: 48 },
+          { size: "XL", chest: 113, length: 75, shoulder: 50 }
+        ],
+        in: []
+      });
+      render();
+    });
+    container.querySelectorAll("[data-del-sgt]").forEach((b) =>
+      b.addEventListener("click", () => {
+        syncListSectionFromDom();
+        pages.sizeGuide.tables.splice(Number(b.getAttribute("data-del-sgt")), 1);
+        render();
+      })
+    );
+    container.querySelectorAll("[data-add-sgrow]").forEach((b) =>
+      b.addEventListener("click", () => {
+        syncListSectionFromDom();
+        const tIdx = Number(b.getAttribute("data-add-sgrow"));
+        pages.sizeGuide.tables[tIdx]?.cm?.push({ size: "XXL", chest: 118, length: 77, shoulder: 52 });
+        render();
+      })
+    );
+    container.querySelectorAll("[data-del-sgrow]").forEach((b) =>
+      b.addEventListener("click", () => {
+        syncListSectionFromDom();
+        const [tIdx, rIdx] = b.getAttribute("data-del-sgrow").split(":").map(Number);
+        pages.sizeGuide.tables[tIdx]?.cm?.splice(rIdx, 1);
+        render();
+      })
+    );
+
+    // Print methods events
+    container.querySelector("#ve-add-pm")?.addEventListener("click", () => {
+      syncListSectionFromDom();
       pages.customOrders.printMethodsSummary.push({
         id: makeId("pm"),
         name: "New Print Method",
-        moq: "20 pcs",
+        moq: "15 pcs",
         bestFor: "",
         note: ""
       });
@@ -456,51 +550,22 @@ export async function renderAdminPages(container, ctx) {
     });
     container.querySelectorAll("[data-del-pm]").forEach((b) =>
       b.addEventListener("click", () => {
-        syncActiveSubtab();
+        syncListSectionFromDom();
         pages.customOrders.printMethodsSummary.splice(Number(b.getAttribute("data-del-pm")), 1);
         render();
       })
     );
 
-    container.querySelector("#pg-add-gal-item")?.addEventListener("click", () => {
-      syncActiveSubtab();
-      pages.gallery.items = pages.gallery.items || [];
-      pages.gallery.items.unshift({
-        id: makeId("gal"),
-        title: "New Completed Order",
-        category: "T-Shirts",
-        printMethod: "DTF Printing",
-        clientType: "Corporate Team (50 pcs)",
-        imageUrl: "",
-        alt: ""
-      });
+    // About capabilities events
+    container.querySelector("#ve-add-cap")?.addEventListener("click", () => {
+      syncListSectionFromDom();
+      pages.about.capabilities.push({ title: "New Capability", description: "" });
       render();
     });
-    container.querySelectorAll("[data-del-gal-item]").forEach((b) =>
+    container.querySelectorAll("[data-del-cap]").forEach((b) =>
       b.addEventListener("click", () => {
-        syncActiveSubtab();
-        pages.gallery.items.splice(Number(b.getAttribute("data-del-gal-item")), 1);
-        render();
-      })
-    );
-
-    container.querySelector("#pg-add-sg-table")?.addEventListener("click", () => {
-      syncActiveSubtab();
-      pages.sizeGuide.tables = pages.sizeGuide.tables || [];
-      pages.sizeGuide.tables.push({
-        id: makeId("sg"),
-        title: "New Fit Chart",
-        note: "",
-        columns: ["Size", "Chest", "Length", "Shoulder"],
-        cm: [{ size: "M", chest: 104, length: 71, shoulder: 46 }],
-        in: [{ size: "M", chest: 41, length: 28, shoulder: 18.1 }]
-      });
-      render();
-    });
-    container.querySelectorAll("[data-del-sg-table]").forEach((b) =>
-      b.addEventListener("click", () => {
-        syncActiveSubtab();
-        pages.sizeGuide.tables.splice(Number(b.getAttribute("data-del-sg-table")), 1);
+        syncListSectionFromDom();
+        pages.about.capabilities.splice(Number(b.getAttribute("data-del-cap")), 1);
         render();
       })
     );
