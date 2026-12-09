@@ -382,38 +382,6 @@ async function initHomePage() {
         </div>
       </div>
     </section>
-
-    <!-- 6. Valued Customers Logo Strip (Above Footer) -->
-    ${
-      clientLogos.length > 0
-        ? `
-        <section class="section-pad section-white" style="border-top:1px solid var(--border-subtle);">
-          <div class="container-page">
-            <div class="section-header section-header--center">
-              ${clientsHead.eyebrow ? `<span class="bb-eyebrow-light">${escapeHtml(clientsHead.eyebrow)}</span>` : ""}
-              <h2 class="heading-h2" style="margin-top:6px;">${escapeHtml(clientsHead.heading || "")}</h2>
-              ${clientsHead.subheading ? `<p>${escapeHtml(clientsHead.subheading)}</p>` : ""}
-            </div>
-            <div class="ts-clients-grid">
-              ${clientLogos
-                .map(
-                  (c) => `
-                  <div class="ts-client-card">
-                    ${
-                      c.imageUrl
-                        ? `<img src="${escapeHtml(resolveAssetUrl(c.imageUrl))}" alt="${escapeHtml(c.alt || c.name)}" loading="lazy" />`
-                        : ""
-                    }
-                    <span class="ts-client-card__name">${escapeHtml(c.name)}</span>
-                    ${c.industry ? `<span class="ts-client-card__ind">${escapeHtml(c.industry)}</span>` : ""}
-                  </div>`
-                )
-                .join("")}
-            </div>
-          </div>
-        </section>`
-        : ""
-    }
   `;
 
   // Bind Hero Carousel controls (horizontal 500ms slide + 5000ms autoplay + pause on hover)
