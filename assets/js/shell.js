@@ -363,15 +363,11 @@ function renderOverlays(cms) {
     buildWhatsAppUrl(`Hi ${s.brandName || "Thread & Stitch"}, I would like to discuss a custom apparel order.`, s.whatsappInternational);
 
   host.innerHTML = `
-    <!-- Floating WhatsApp FAB + Scroll To Top -->
+    <!-- Scroll To Top -->
     <div class="ts-fab-stack">
       <button type="button" id="ts-fab-top" class="ts-fab-top" aria-label="Scroll back to top">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
       </button>
-      <a href="${escapeHtml(waHref)}" target="_blank" rel="noopener noreferrer" class="ts-fab-wa" aria-label="WhatsApp ${escapeHtml(s.brandName || "Thread & Stitch")}">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-        <span class="ts-fab-wa__label">WhatsApp ${escapeHtml(s.whatsapp || "")}</span>
-      </a>
     </div>
 
     <!-- Mobile Navigation Drawer -->
