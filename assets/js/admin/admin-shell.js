@@ -182,10 +182,14 @@ export async function openMediaPickerModal({ currentUrl = "", onSelect } = {}) {
       btn.textContent = "Uploading...";
       try {
         const asset = await uploadMediaFile(file);
-        showToast("Image uploaded & added to Media Library!", "success");
-        currentCms = await getCmsSnapshot({ forceRefresh: true });
+        showToast("Image uploaded & selected!", "success");
         if (typeof onSelect === "function") onSelect(asset);
         close();
+        getCmsSnapshot({ forceRefresh: true })
+          .then((snap) => {
+            currentCms = snap;
+          })
+          .catch(() => {});
       } catch (err) {
         showToast(err?.message || "Upload failed.", "error");
         btn.disabled = false;
