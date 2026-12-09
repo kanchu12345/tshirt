@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Allow: /sitemap.xml
+Disallow: /admin/
+Disallow: /php/
+Disallow: /data/
+Disallow: /cart.html
+Disallow: /checkout.html
+Disallow: /*?*q=
+Disallow: /*?*sort=
+
+Sitemap: https://kanchu12345.github.io/tshirt/sitemap.xml

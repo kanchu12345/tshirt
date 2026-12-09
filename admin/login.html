@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="app-root" content="../">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#06142B">
+  <title>Admin Sign In | Thread &amp; Stitch CMS Studio</title>
+  <link rel="icon" href="../assets/images/brand/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="admin-login-body">
+  <div class="admin-login-bg-dots bb-dot-grid" aria-hidden="true"></div>
+
+  <main class="admin-login-card">
+    <img src="../assets/images/brand/thread-and-stitch-logo.png" alt="Thread &amp; Stitch" class="admin-login-logo">
+    <span class="bb-eyebrow-light">Admin CMS Studio</span>
+    <h1 class="heading-h2" style="margin-top:6px;">Sign In to Manage Storefront</h1>
+    <p class="text-secondary" style="margin:6px 0 20px;font-size:0.875rem;">
+      Use your authorized Firebase Email &amp; Password account for <strong>Thread &amp; Stitch</strong>.
+    </p>
+
+    <div id="login-status-pill" style="margin-bottom:16px;"></div>
+    <div id="login-error" aria-live="polite" style="margin-bottom:14px;"></div>
+
+    <form id="admin-login-form" class="ts-form-grid" novalidate>
+      <div class="ts-field">
+        <label class="ts-label" for="admin-email">Admin Email</label>
+        <input class="ts-input" id="admin-email" name="email" type="email" autocomplete="username" required placeholder="admin@threadandstitch.lk">
+      </div>
+
+      <div class="ts-field">
+        <label class="ts-label" for="admin-password">Password</label>
+        <div style="display:flex;gap:6px;">
+          <input class="ts-input" id="admin-password" name="password" type="password" autocomplete="current-password" required placeholder="Enter password">
+          <button type="button" id="toggle-pw-btn" class="btn btn-subtle btn-sm" aria-label="Show password">Show</button>
+        </div>
+      </div>
+
+      <button type="submit" id="login-submit-btn" class="btn btn-primary btn-lg btn-block">
+        Sign In to Studio
+      </button>
+    </form>
+
+    <details class="admin-help-box">
+      <summary>First-time Firebase Setup Help (Project: tshits-d968d)</summary>
+      <ol>
+        <li>Open <strong>Firebase Console</strong> → project <code>tshits-d968d</code> → <strong>Authentication</strong> → <strong>Sign-in method</strong> → enable <strong>Email/Password</strong>.</li>
+        <li>Under <strong>Authentication → Users</strong>, click <strong>Add user</strong> and create your admin email (must match <code>FIREBASE_OPTIONS.adminEmails</code> &amp; <code>firebase/firestore.rules</code>).</li>
+        <li>Deploy or paste <code>firebase/firestore.rules</code> in <strong>Firestore Database → Rules</strong>.</li>
+        <li>After signing in, click <strong>Seed / Reset Firestore from data/cms.json</strong> once inside the Studio top bar to populate all CMS sections and media assets.</li>
+      </ol>
+    </details>
+
+    <div style="margin-top:18px;text-align:center;">
+      <a href="../index.html" style="font-size:0.85rem;font-weight:700;color:var(--bb-cobalt);">← Back to Storefront</a>
+    </div>
+  </main>
+
+  <script type="module">
+    import { redirectIfAuthenticated, signInAdmin } from "../assets/js/admin/admin-auth.js";
+    import { getBackendStatus } from "../assets/js/cms-client.js";
+    import { resolveRouteHref } from "../assets/js/path-utils.js";
+    import { escapeHtml } from "../assets/js/store.js";
+
+    const statusHost = document.getElementById("login-status-pill");
+    const errHost = document.getElementById("login-error");
+    const form = document.getElementById("admin-login-form");
+    const submitBtn = document.getElementById("login-submit-btn");
+    const pwInput = document.getElementById("admin-password");
+    const togglePwBtn = document.getElementById("toggle-pw-btn");
+
+    const st = getBackendStatus();
+    if (statusHost) {
+      const cls = st.firebaseConfigured ? "admin-status-pill admin-status-pill--live" : "admin-status-pill admin-status-pill--warn";
+      statusHost.innerHTML = `<span class="${cls}"><span class="admin-status-dot"></span><span>${escapeHtml(st.label)}</span></span>`;
+    }
+
+    togglePwBtn?.addEventListener("click", () => {
+      const show = pwInput.type === "password";
+      pwInput.type = show ? "text" : "password";
+      togglePwBtn.textContent = show ? "Hide" : "Show";
+    });
+
+    redirectIfAuthenticated("/admin").catch(() => {});
+
+    form?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errHost.innerHTML = "";
+      const email = document.getElementById("admin-email")?.value?.trim() || "";
+      const password = pwInput?.value || "";
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Signing in...";
+
+      try {
+        await signInAdmin(email, password);
+        const params = new URLSearchParams(window.location.search || "");
+        const nextTab = params.get("next");
+        const dest = nextTab
+          ? `${resolveRouteHref("/admin")}#${encodeURIComponent(nextTab)}`
+          : resolveRouteHref("/admin");
+        window.location.replace(dest);
+      } catch (err) {
+        errHost.innerHTML = `<div class="ts-alert ts-alert--error">${escapeHtml(String(err?.message || "Sign in failed."))}</div>`;
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Sign In to Studio";
+      }
+    });
+  </script>
+</body>
+</html>

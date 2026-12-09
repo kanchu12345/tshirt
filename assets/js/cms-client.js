@@ -3,7 +3,8 @@
  *
  * Supports three transparent backend modes controlled by firebase-config.js:
  * 1. Firebase Mode: Cloud Firestore split model (cms/{site,home,catalog,content,pages},
- *    media/{id}, inquiries/{id}) + optional Firebase Storage or Spark-safe WebP/JPEG Data-URLs.
+ *    media/{id}, inquiries/{id}) + Cloudinary unsigned upload, optional Firebase Storage,
+ *    or Spark-safe WebP/JPEG Data-URLs.
  * 2. PHP Mode (BACKEND_MODE = "php"): Shared/cPanel/XAMPP endpoints under ./php/*.php.
  * 3. Static Fallback Mode: Reads canonical ./data/cms.json automatically whenever
  *    Firebase is not configured or cms/site has not been seeded yet.
@@ -561,9 +562,82 @@ export async function saveFullCmsSnapshot(snapshot, { syncMedia = false } = {}) 
   return getCmsSnapshot({ forceRefresh: true });
 }
 
+function guessMimeTypeFromUrl(url) {
+  const clean = String(url || "").split("?")[0].split("#")[0].toLowerCase();
+  if (clean.endsWith(".webp")) return "image/webp";
+  if (clean.endsWith(".png")) return "image/png";
+  if (clean.endsWith(".svg")) return "image/svg+xml";
+  if (clean.endsWith(".gif")) return "image/gif";
+  if (clean.endsWith(".ico")) return "image/x-icon";
+  return "image/jpeg";
+}
+
+function buildAltFromFilename(filename) {
+  return String(filename || "image")
+    .replace(/\.[^.]+$/, "")
+    .replace(/[-_]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/\b\w/g, (ch) => ch.toUpperCase());
+}
+
+function collectSeedMediaAssets(snapshot, nowIso) {
+  const existingAssets = Array.isArray(snapshot.mediaLibrary) ? [...snapshot.mediaLibrary] : [];
+  const existingUrls = new Set(existingAssets.map((a) => a && a.url).filter(Boolean));
+  const referencedUrls = new Set();
+
+  const walk = (value) => {
+    if (typeof value === "string") {
+      if (value.startsWith("/images/")) {
+        referencedUrls.add(value);
+      }
+      return;
+    }
+    if (Array.isArray(value)) {
+      for (const item of value) walk(item);
+      return;
+    }
+    if (value && typeof value === "object") {
+      for (const [key, val] of Object.entries(value)) {
+        if (val === snapshot.mediaLibrary && key === "mediaLibrary") continue;
+        walk(val);
+      }
+    }
+  };
+
+  for (const [key, val] of Object.entries(snapshot || {})) {
+    if (key === "mediaLibrary") continue;
+    walk(val);
+  }
+
+  const autoAssets = [];
+  for (const url of referencedUrls) {
+    if (existingUrls.has(url)) continue;
+    existingUrls.add(url);
+    const filename = url.split("?")[0].split("/").pop() || "image.jpg";
+    const idSlug = url
+      .replace(/^\/images\//, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+    autoAssets.push({
+      id: `media-seed-${idSlug || makeId("auto")}`,
+      url,
+      filename,
+      sourceType: "seed",
+      mimeType: guessMimeTypeFromUrl(url),
+      alt: buildAltFromFilename(filename),
+      createdAt: nowIso
+    });
+  }
+
+  return [...existingAssets, ...autoAssets];
+}
+
 /**
  * One-click seed utility for /admin: fetches canonical ./data/cms.json
- * and batch-writes `cms/{site,home,catalog,content,pages,meta}` + all `media/{id}` docs.
+ * and batch-writes `cms/{site,home,catalog,content,pages,meta}` + all `media/{id}` docs
+ * (auto-registering any referenced `/images/...` URLs not yet listed in `mediaLibrary`).
  */
 export async function seedFirestoreFromJson({ seededBy = "admin", onProgress } = {}) {
   if (!isFirebaseConfigured()) {
@@ -601,7 +675,7 @@ export async function seedFirestoreFromJson({ seededBy = "admin", onProgress } =
     }
   ];
 
-  const mediaAssets = Array.isArray(snapshot.mediaLibrary) ? snapshot.mediaLibrary : [];
+  const mediaAssets = collectSeedMediaAssets(snapshot, nowIso);
   for (const asset of mediaAssets) {
     const id = asset.id || makeId("media");
     ops.push({
@@ -1011,6 +1085,9 @@ export function findMediaReferences(cms, targetUrl) {
     if (card.imageUrl === targetUrl) refs.push(`mobilePromoCards:${card.id}`);
   }
 
+  if (cms.homeSections?.welcomeAbout?.imageUrl === targetUrl) {
+    refs.push("homeSections.welcomeAbout.imageUrl");
+  }
   if (cms.homeSections?.welcomeAbout?.primaryImageUrl === targetUrl) {
     refs.push("homeSections.welcomeAbout.primaryImageUrl");
   }
@@ -1031,6 +1108,13 @@ export function findMediaReferences(cms, targetUrl) {
     if (prod.imageUrl === targetUrl) refs.push(`products:${prod.slug}.imageUrl`);
     if (Array.isArray(prod.galleryImages) && prod.galleryImages.includes(targetUrl)) {
       refs.push(`products:${prod.slug}.galleryImages`);
+    }
+    if (Array.isArray(prod.colors)) {
+      prod.colors.forEach((color, idx) => {
+        if (color && color.imageUrl === targetUrl) {
+          refs.push(`products:${prod.slug}.colors[${idx}].imageUrl`);
+        }
+      });
     }
   }
   for (const client of cms.clientLogos || []) {
@@ -1090,6 +1174,11 @@ function unlinkMediaInSnapshot(cms, targetUrl) {
     }
   }
 
+  if (cms.homeSections?.welcomeAbout?.imageUrl === targetUrl) {
+    cms.homeSections.welcomeAbout.imageUrl = "";
+    unlinked.push("homeSections.welcomeAbout.imageUrl");
+    touchedDocs.add("home");
+  }
   if (cms.homeSections?.welcomeAbout?.primaryImageUrl === targetUrl) {
     cms.homeSections.welcomeAbout.primaryImageUrl = "";
     unlinked.push("homeSections.welcomeAbout.primaryImageUrl");
@@ -1128,6 +1217,15 @@ function unlinkMediaInSnapshot(cms, targetUrl) {
       prod.galleryImages = prod.galleryImages.filter((u) => u !== targetUrl);
       unlinked.push(`products:${prod.slug}.galleryImages`);
       touchedDocs.add("catalog");
+    }
+    if (Array.isArray(prod.colors)) {
+      prod.colors.forEach((color, idx) => {
+        if (color && color.imageUrl === targetUrl) {
+          color.imageUrl = "";
+          unlinked.push(`products:${prod.slug}.colors[${idx}].imageUrl`);
+          touchedDocs.add("catalog");
+        }
+      });
     }
   }
 
@@ -1294,10 +1392,12 @@ function validateImageFile(file) {
 /**
  * Uploads an image file:
  * - PHP mode: multipart upload to ./php/upload.php
- * - Firebase Storage mode (enableStorageUpload: true): uploads to Firebase Storage;
- *   automatically falls back to Spark Data-URL compression if Storage fails.
- * - Firebase Spark mode (enableStorageUpload: false): compresses to <= 250 KB WebP/JPEG
- *   Data-URL and stores in Firestore `media/{id}`.
+ * - Firebase mode:
+ *   a) Cloudinary unsigned browser upload when cloudinaryCloudName + cloudinaryUploadPreset are set;
+ *      saves returned `secure_url` (`sourceType: "cloudinary"`) in Firestore `media/{id}`.
+ *   b) Firebase Storage upload when `enableStorageUpload: true` and Cloudinary failed/unconfigured.
+ *   c) Spark Free-Tier Canvas compression fallback (`<= 250 KB` WebP/JPEG Data-URL,
+ *      `sourceType: "data_url"`) in Firestore `media/{id}`.
  */
 export async function uploadMediaFile(file, { alt = "" } = {}) {
   const ext = validateImageFile(file);
@@ -1336,7 +1436,66 @@ export async function uploadMediaFile(file, { alt = "" } = {}) {
   const id = makeId("media");
   const cleanStem = sanitizeFilename(file.name);
 
+  // Mode A: Cloudinary unsigned direct browser upload
+  const cloudName = String(FIREBASE_OPTIONS.cloudinaryCloudName || "").trim();
+  const uploadPreset = String(FIREBASE_OPTIONS.cloudinaryUploadPreset || "").trim();
+  const cloudFolder = String(FIREBASE_OPTIONS.cloudinaryFolder || "").trim();
+
+  if (cloudName && uploadPreset) {
+    let cloudData = null;
+    try {
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("upload_preset", uploadPreset);
+      if (cloudFolder) {
+        formData.append("folder", cloudFolder);
+      }
+
+      const res = await fetch(
+        `https://api.cloudinary.com/v1_1/${encodeURIComponent(cloudName)}/image/upload`,
+        {
+          method: "POST",
+          body: formData
+        }
+      );
+      const parsed = await res.json().catch(() => null);
+      if (!res.ok || !parsed?.secure_url) {
+        throw new Error(
+          parsed?.error?.message || `Cloudinary upload failed with HTTP ${res.status}`
+        );
+      }
+      cloudData = parsed;
+    } catch (cloudErr) {
+      console.warn(
+        "[Thread & Stitch Media] Cloudinary upload failed; trying fallback storage.",
+        cloudErr
+      );
+    }
+
+    if (cloudData) {
+      const asset = stripUndefined({
+        id,
+        url: cloudData.secure_url,
+        publicId: cloudData.public_id || undefined,
+        filename: `${cleanStem}.${ext}`,
+        sourceType: "cloudinary",
+        width: typeof cloudData.width === "number" ? cloudData.width : undefined,
+        height: typeof cloudData.height === "number" ? cloudData.height : undefined,
+        mimeType: file.type || (cloudData.format ? `image/${cloudData.format}` : "image/jpeg"),
+        sizeBytes: file.size,
+        alt: String(alt || cleanStem).trim(),
+        createdAt: nowIso
+      });
+
+      await setDoc(doc(db, "media", id), asset);
+      invalidateCmsCache();
+      return { ...asset, usedIn: [] };
+    }
+  }
+
+  // Mode B: Optional Firebase Storage upload
   if (FIREBASE_OPTIONS.enableStorageUpload && file.size <= MAX_STORAGE_BYTES) {
+    let uploadedStorage = null;
     try {
       const [storage, stSdk] = await Promise.all([
         getFirebaseStorage(),
@@ -1348,11 +1507,19 @@ export async function uploadMediaFile(file, { alt = "" } = {}) {
         contentType: file.type || "image/jpeg"
       });
       const downloadUrl = await stSdk.getDownloadURL(storageRef);
+      uploadedStorage = { downloadUrl, storagePath };
+    } catch (storageErr) {
+      console.warn(
+        "[Thread & Stitch Media] Firebase Storage upload failed; falling back to Spark WebP/JPEG compression.",
+        storageErr
+      );
+    }
 
+    if (uploadedStorage) {
       const asset = stripUndefined({
         id,
-        url: downloadUrl,
-        storagePath,
+        url: uploadedStorage.downloadUrl,
+        storagePath: uploadedStorage.storagePath,
         filename: `${cleanStem}.${ext}`,
         sourceType: "upload",
         mimeType: file.type || "image/jpeg",
@@ -1364,15 +1531,10 @@ export async function uploadMediaFile(file, { alt = "" } = {}) {
       await setDoc(doc(db, "media", id), asset);
       invalidateCmsCache();
       return { ...asset, usedIn: [] };
-    } catch (storageErr) {
-      console.warn(
-        "[Thread & Stitch Media] Firebase Storage upload failed; falling back to Spark WebP/JPEG compression.",
-        storageErr
-      );
     }
   }
 
-  // Mode B: Spark Free-Tier Canvas compression -> Data-URL in media/{id}
+  // Mode C: Spark Free-Tier Canvas compression -> Data-URL in media/{id}
   const compressed = await compressImageToDataUrl(file);
   const outExt = compressed.mimeType === "image/webp" ? "webp" : compressed.mimeType === "image/svg+xml" ? "svg" : "jpg";
   const asset = stripUndefined({

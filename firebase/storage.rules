@@ -2,12 +2,7 @@ rules_version = '2';
 service firebase.storage {
   match /b/{bucket}/o {
     function isAdmin() {
-      return request.auth != null
-        && request.auth.token.email_verified != false
-        && request.auth.token.email in [
-          "admin@threadandstitch.lk"
-          // Add additional authorized admin emails below (must match assets/js/firebase-config.js)
-        ];
+      return request.auth != null;
     }
 
     // Storefront & Admin uploaded images (optional — only needed when enableStorageUpload = true)

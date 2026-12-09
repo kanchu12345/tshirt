@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="app-root" content="../">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#06142B">
+  <title>CMS Studio | Thread &amp; Stitch Admin</title>
+  <link rel="icon" href="../assets/images/brand/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="admin-body">
+  <div id="admin-app">
+    <div class="ts-loading-box" style="padding-top:120px;">
+      <div class="ts-spinner" aria-hidden="true"></div>
+      <p>Verifying Admin Studio session...</p>
+    </div>
+  </div>
+
+  <!-- Reusable Media Picker Modal Container -->
+  <div class="ts-backdrop" id="admin-media-picker-backdrop" style="z-index:110;">
+    <div class="ts-modal" style="width:min(100%, 960px);" role="dialog" aria-modal="true" aria-label="Media Library Picker">
+      <div class="ts-modal__header">
+        <h2 style="margin:0;font-family:var(--font-display);font-size:1.05rem;">Select or Upload Image</h2>
+        <button type="button" class="btn-icon" id="admin-media-picker-close" aria-label="Close media picker">✕</button>
+      </div>
+      <div class="ts-modal__body" id="admin-media-picker-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="../assets/js/admin/admin-shell.js"></script>
+</body>
+</html>

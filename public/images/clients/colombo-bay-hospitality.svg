@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 76" width="260" height="76" role="img" aria-label="COLOMBO BAY HOSPITALITY">
-  <rect x="1" y="1" width="258" height="74" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
-  <circle cx="36" cy="38" r="22" fill="#002048"/>
-               <path d="M24 44 C24 31, 48 31, 48 44" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
-               <path d="M21 48 Q36 42 51 48" fill="none" stroke="#56B4F9" stroke-width="2.6" stroke-linecap="round"/>
-               <circle cx="36" cy="27" r="3" fill="#56B4F9"/>
-  <text x="72" y="36" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="14.5" font-weight="800" letter-spacing="0.4" fill="#06142B">COLOMBO BAY</text>
-  <text x="72" y="53" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" letter-spacing="1.6" fill="#004A99">HOSPITALITY</text>
-</svg>

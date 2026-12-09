@@ -1,0 +1,561 @@
+/**
+ * Thread & Stitch — Shared Storefront Shell (100% CMS-Driven)
+ *
+ * Renders Top Utility Bar, Sticky 2-Tier Header + Category Mega Menu,
+ * Mobile Nav Drawer, 4-Column Dark Footer with Infinite Web Design Credit,
+ * Floating WhatsApp FAB + Admin Studio Shortcut, Cart Drawer, Quick View & Size Guide Modals.
+ */
+
+import { getCmsSnapshot } from "./cms-client.js";
+import { buildWhatsAppUrl, formatLkr } from "./format.js";
+import { resolveAssetUrl, resolveRouteHref } from "./path-utils.js";
+import {
+  closeAllModals,
+  escapeHtml,
+  getCartItems,
+  getCartTotals,
+  openCartDrawer,
+  removeCartItem,
+  renderCartDrawerContent,
+  subscribeCart,
+  updateCartItemQty
+} from "./store.js";
+
+const LIGHT_LOGO_PATH = "/images/brand/thread-and-stitch-logo.png";
+const DARK_LOGO_PATH = "/images/brand/thread-and-stitch-logo-light.png";
+
+function renderBrandLogo(siteSettings, surface = "light", className = "ts-brand-logo") {
+  const raw = String(siteSettings?.logoImageUrl || "").trim();
+  const effectiveRaw = surface === "dark" && raw === LIGHT_LOGO_PATH ? DARK_LOGO_PATH : raw;
+  const resolved = resolveAssetUrl(effectiveRaw);
+  const brandName = siteSettings?.brandName || "Thread & Stitch";
+
+  if (!resolved) {
+    return `<span style="font-weight:800;">${escapeHtml(brandName)}</span>`;
+  }
+  return `
+    <img src="${escapeHtml(resolved)}" alt="${escapeHtml(siteSettings?.logoAlt || brandName)}" class="${escapeHtml(className)}" />
+    <span class="sr-only">${escapeHtml(brandName)}</span>
+  `;
+}
+
+function renderAnnouncementBar(cms) {
+  const host = document.getElementById("ts-announcement");
+  if (!host) return;
+  const s = cms.siteSettings || {};
+  const nav = cms.navigation || {};
+  const utilityLinks = Array.isArray(nav.utilityLinks) ? nav.utilityLinks : [];
+  const telHref = `tel:${String(s.phone || "").replace(/[^\d+]/g, "")}`;
+  const waHref =
+    s.whatsappUrl ||
+    buildWhatsAppUrl(`Hi ${s.brandName || "Thread & Stitch"}, I would like a quote.`, s.whatsappInternational);
+
+  host.innerHTML = `
+    <div class="ts-utility-bar dark-surface">
+      <div class="container-page">
+        <!-- Mobile Compact Bar -->
+        <div class="ts-utility-bar__mobile">
+          <span class="ts-utility-bar__mobile-text">${escapeHtml(s.announcementBar?.mobileCompact || s.announcementBar?.primary || s.address || "")}</span>
+          <a href="${escapeHtml(waHref)}" target="_blank" rel="noopener noreferrer" class="ts-utility-bar__mobile-link">
+            <span>${escapeHtml(s.whatsapp || s.phone || "")}</span>
+          </a>
+        </div>
+
+        <!-- Desktop Utility Bar -->
+        <div class="ts-utility-bar__desktop">
+          <div class="ts-utility-group">
+            ${
+              s.phone
+                ? `<a href="${escapeHtml(telHref)}" class="ts-utility-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    <span class="font-mono">${escapeHtml(s.phone)}</span>
+                  </a>`
+                : ""
+            }
+            ${
+              s.email
+                ? `<a href="mailto:${escapeHtml(s.email)}" class="ts-utility-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                    <span>${escapeHtml(s.email)}</span>
+                  </a>`
+                : ""
+            }
+          </div>
+
+          <div class="ts-utility-center">
+            ${escapeHtml(s.announcementBar?.primary || s.address || "")}
+          </div>
+
+          <div class="ts-utility-group">
+            ${utilityLinks
+              .map(
+                (link) =>
+                  `<a href="${escapeHtml(resolveRouteHref(link.href))}" class="ts-utility-link">${escapeHtml(link.label)}</a>`
+              )
+              .join("")}
+            <span class="ts-utility-divider" aria-hidden="true"></span>
+            <a href="${escapeHtml(resolveRouteHref("/admin/login"))}" class="ts-utility-link" title="Admin CMS Studio">Admin</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderHeader(cms) {
+  const host = document.getElementById("ts-header");
+  if (!host) return;
+  const s = cms.siteSettings || {};
+  const nav = cms.navigation || {};
+  const mainCategories = (nav.mainCategories || []).filter((c) => c.isVisible !== false);
+  const ctaLabel = nav.ctaButton?.label || s.headerCtaText || "";
+  const ctaHref = resolveRouteHref(nav.ctaButton?.href || s.headerCtaHref || "/custom-orders");
+  const { count, subtotalLkr } = getCartTotals();
+  const symbol = s.currencySymbol || "Rs.";
+
+  host.innerHTML = `
+    <header class="ts-header" id="ts-site-header">
+      <div class="container-page ts-header__inner">
+        <div class="ts-header__left">
+          <button type="button" class="btn-icon ts-menu-toggle" id="ts-open-mobile-nav" aria-label="Open navigation menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+
+          <a href="${escapeHtml(resolveRouteHref("/"))}" class="ts-brand-link">
+            ${renderBrandLogo(s, "light", "ts-brand-logo")}
+          </a>
+        </div>
+
+        <nav class="ts-desktop-nav" aria-label="Primary Categories">
+          ${mainCategories
+            .map((cat) => {
+              const subs = Array.isArray(cat.subcategories) ? cat.subcategories : [];
+              const catHref = resolveRouteHref(cat.href || `/shop/${cat.slug}`);
+              return `
+                <div class="ts-nav-item" data-nav-cat="${escapeHtml(cat.id || cat.slug)}">
+                  <a href="${escapeHtml(catHref)}" class="ts-nav-trigger">
+                    <span>${escapeHtml(cat.label)}</span>
+                    ${
+                      subs.length > 0
+                        ? `<svg class="ts-nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`
+                        : ""
+                    }
+                  </a>
+                  ${
+                    subs.length > 0
+                      ? `
+                      <div class="ts-mega-dropdown">
+                        <a href="${escapeHtml(catHref)}" class="ts-mega-all-link">
+                          <span>All ${escapeHtml(cat.label)}</span>
+                          <span aria-hidden="true">→</span>
+                        </a>
+                        <div class="ts-mega-sep"></div>
+                        <ul class="ts-mega-list">
+                          ${subs
+                            .map(
+                              (sub) => `
+                              <li>
+                                <a href="${escapeHtml(resolveRouteHref(sub.href || `/shop/${cat.slug}?style=${sub.slug}`))}" class="ts-mega-sublink">
+                                  <span class="ts-mega-dot" aria-hidden="true"></span>
+                                  <span>${escapeHtml(sub.label)}</span>
+                                </a>
+                              </li>`
+                            )
+                            .join("")}
+                        </ul>
+                      </div>`
+                      : ""
+                  }
+                </div>
+              `;
+            })
+            .join("")}
+        </nav>
+
+        <div class="ts-header__actions">
+          <button type="button" class="btn-icon" id="ts-search-toggle" aria-label="Search products" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </button>
+
+          <button type="button" class="ts-cart-btn" id="ts-open-cart" aria-label="Open shopping bag">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--bb-cobalt)" stroke-width="2.2" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            <span class="ts-cart-badge tabular-nums" id="ts-header-cart-count">${count}</span>
+            <span class="ts-cart-subtotal tabular-nums" id="ts-header-cart-subtotal" style="${subtotalLkr > 0 ? "" : "display:none;"}">${escapeHtml(formatLkr(subtotalLkr, symbol))}</span>
+          </button>
+
+          ${
+            ctaLabel
+              ? `<a href="${escapeHtml(ctaHref)}" class="btn btn-primary ts-header-cta">${escapeHtml(ctaLabel)}</a>`
+              : ""
+          }
+        </div>
+      </div>
+
+      <div class="ts-search-panel" id="ts-search-panel">
+        <div class="container-page">
+          <form class="ts-search-form" id="ts-header-search-form">
+            <label for="ts-header-search-input" class="sr-only">Search catalog</label>
+            <input type="search" id="ts-header-search-input" class="ts-search-input" placeholder="Search T-shirts, polo shirts, hoodies, caps, uniforms..." />
+            <button type="submit" class="btn btn-primary">Search</button>
+          </form>
+        </div>
+      </div>
+    </header>
+  `;
+
+  // Sticky scroll shadow
+  const headerEl = document.getElementById("ts-site-header");
+  const onScroll = () => {
+    headerEl?.classList.toggle("is-scrolled", window.scrollY > 24);
+    document.getElementById("ts-fab-top")?.classList.toggle("is-visible", window.scrollY > 300);
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  // Search toggle
+  const searchToggle = document.getElementById("ts-search-toggle");
+  const searchPanel = document.getElementById("ts-search-panel");
+  const searchInput = document.getElementById("ts-header-search-input");
+  searchToggle?.addEventListener("click", () => {
+    const isOpen = searchPanel?.classList.toggle("is-open");
+    searchToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    if (isOpen) searchInput?.focus();
+  });
+
+  document.getElementById("ts-header-search-form")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const q = String(searchInput?.value || "").trim();
+    const target = q ? `/shop?q=${encodeURIComponent(q)}` : "/shop";
+    window.location.href = resolveRouteHref(target);
+  });
+
+  document.getElementById("ts-open-cart")?.addEventListener("click", () => openCartDrawer(cms));
+  document.getElementById("ts-open-mobile-nav")?.addEventListener("click", () => {
+    closeAllModals();
+    document.getElementById("ts-mobile-nav-backdrop")?.classList.add("is-open");
+    document.body.style.overflow = "hidden";
+  });
+}
+
+function renderFooter(cms) {
+  const host = document.getElementById("ts-footer");
+  if (!host) return;
+  const s = cms.siteSettings || {};
+  const nav = cms.navigation || {};
+  const columns = Array.isArray(nav.footerColumns) ? nav.footerColumns : [];
+  const telHref = `tel:${String(s.phone || "").replace(/[^\d+]/g, "")}`;
+  const waHref =
+    s.whatsappUrl ||
+    buildWhatsAppUrl(`Hi ${s.brandName || "Thread & Stitch"}! I would like to inquire about custom apparel or bulk orders.`, s.whatsappInternational);
+
+  host.innerHTML = `
+    <footer class="ts-footer dark-surface">
+      <div class="container-page">
+        <div class="ts-footer-grid">
+          <div>
+            <a href="${escapeHtml(resolveRouteHref("/"))}" style="display:inline-flex;align-items:center;gap:10px;">
+              ${renderBrandLogo(s, "dark", "ts-footer__logo")}
+            </a>
+            <p class="ts-footer__desc">${escapeHtml(s.footerDescription || "")}</p>
+            <div class="ts-footer__actions">
+              <a href="${escapeHtml(waHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">
+                <span>WhatsApp ${escapeHtml(s.whatsapp || "")}</span>
+              </a>
+              <a href="${escapeHtml(telHref)}" class="btn btn-ghost-light btn-sm">
+                <span>Call Workshop</span>
+              </a>
+            </div>
+          </div>
+
+          ${columns
+            .map(
+              (col) => `
+              <div>
+                <h2>${escapeHtml(col.title)}</h2>
+                <ul class="ts-footer-list">
+                  ${(col.links || [])
+                    .map(
+                      (link) => `
+                      <li>
+                        <a href="${escapeHtml(resolveRouteHref(link.href))}" class="ts-footer-link">
+                          <span class="ts-footer-bullet" aria-hidden="true"></span>
+                          <span>${escapeHtml(link.label)}</span>
+                        </a>
+                      </li>`
+                    )
+                    .join("")}
+                </ul>
+              </div>`
+            )
+            .join("")}
+
+          <div>
+            <h2>Get In Touch</h2>
+            ${
+              s.address
+                ? `<div class="ts-footer-contact-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span>${escapeHtml(s.address)}</span>
+                  </div>`
+                : ""
+            }
+            ${
+              s.phone
+                ? `<div class="ts-footer-contact-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    <a href="${escapeHtml(telHref)}" class="font-mono" style="color:inherit;">${escapeHtml(s.phone)}</a>
+                  </div>`
+                : ""
+            }
+            ${
+              s.email
+                ? `<div class="ts-footer-contact-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                    <a href="mailto:${escapeHtml(s.email)}" class="wrap-anywhere" style="color:inherit;">${escapeHtml(s.email)}</a>
+                  </div>`
+                : ""
+            }
+            ${
+              s.openingHours
+                ? `<div class="ts-footer-contact-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    <span>${escapeHtml(s.openingHours)}</span>
+                  </div>`
+                : ""
+            }
+          </div>
+        </div>
+
+        <div class="ts-footer-bottom">
+          <p style="margin:0;">${escapeHtml(s.copyrightText || "")}</p>
+          <div class="ts-footer-bottom__right">
+            <a href="${escapeHtml(resolveRouteHref("/admin/login"))}" class="ts-utility-link">Admin Studio</a>
+            ${
+              s.footerCreditText
+                ? `<a href="${escapeHtml(s.footerCreditUrl || "https://infiniteweb.dev/")}" target="_blank" rel="noopener noreferrer" class="infinite-credit-badge">${escapeHtml(s.footerCreditText)}</a>`
+                : ""
+            }
+          </div>
+        </div>
+      </div>
+    </footer>
+  `;
+}
+
+function renderOverlays(cms) {
+  let host = document.getElementById("ts-overlays");
+  if (!host) {
+    host = document.createElement("div");
+    host.id = "ts-overlays";
+    document.body.appendChild(host);
+  }
+  const s = cms.siteSettings || {};
+  const nav = cms.navigation || {};
+  const mainCategories = (nav.mainCategories || []).filter((c) => c.isVisible !== false);
+  const utilityLinks = Array.isArray(nav.utilityLinks) ? nav.utilityLinks : [];
+  const waHref =
+    s.whatsappUrl ||
+    buildWhatsAppUrl(`Hi ${s.brandName || "Thread & Stitch"}, I would like to discuss a custom apparel order.`, s.whatsappInternational);
+
+  host.innerHTML = `
+    <!-- Floating WhatsApp FAB + Scroll To Top -->
+    <div class="ts-fab-stack">
+      <button type="button" id="ts-fab-top" class="ts-fab-top" aria-label="Scroll back to top">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+      </button>
+      <a href="${escapeHtml(waHref)}" target="_blank" rel="noopener noreferrer" class="ts-fab-wa" aria-label="WhatsApp ${escapeHtml(s.brandName || "Thread & Stitch")}">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <span class="ts-fab-wa__label">WhatsApp ${escapeHtml(s.whatsapp || "")}</span>
+      </a>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="ts-drawer-backdrop" id="ts-mobile-nav-backdrop" data-close-backdrop>
+      <aside class="ts-drawer ts-drawer--left" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+        <div class="ts-drawer__header">
+          <div style="display:flex;align-items:center;gap:8px;">
+            ${renderBrandLogo(s, "dark", "ts-brand-logo")}
+          </div>
+          <button type="button" class="btn-icon" data-close-modal aria-label="Close navigation menu">✕</button>
+        </div>
+        <div class="ts-drawer__body">
+          <div style="margin-bottom:16px;">
+            <a href="${escapeHtml(resolveRouteHref(nav.ctaButton?.href || "/custom-orders"))}" class="btn btn-primary btn-block">${escapeHtml(nav.ctaButton?.label || s.headerCtaText || "Get a Quote")}</a>
+          </div>
+          <p style="font-size:0.75rem;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-muted);margin:0 0 8px;">Categories</p>
+          <div style="display:flex;flex-direction:column;gap:4px;margin-bottom:20px;">
+            ${mainCategories
+              .map(
+                (cat) => `
+                <details style="border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 10px;">
+                  <summary style="cursor:pointer;min-height:40px;display:flex;align-items:center;justify-content:space-between;font-family:var(--font-display);font-weight:700;font-size:0.9rem;">
+                    <span>${escapeHtml(cat.label)}</span>
+                    <span style="color:var(--bb-cobalt);">+</span>
+                  </summary>
+                  <div style="padding:4px 0 8px 10px;display:flex;flex-direction:column;gap:4px;">
+                    <a href="${escapeHtml(resolveRouteHref(cat.href || `/shop/${cat.slug}`))}" style="font-size:0.85rem;font-weight:700;color:var(--bb-cobalt);padding:5px 0;">All ${escapeHtml(cat.label)}</a>
+                    ${(cat.subcategories || [])
+                      .map(
+                        (sub) =>
+                          `<a href="${escapeHtml(resolveRouteHref(sub.href))}" style="font-size:0.85rem;color:var(--text-secondary);padding:5px 0;">${escapeHtml(sub.label)}</a>`
+                      )
+                      .join("")}
+                  </div>
+                </details>`
+              )
+              .join("")}
+          </div>
+
+          <p style="font-size:0.75rem;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-muted);margin:0 0 8px;">Pages</p>
+          <div style="display:flex;flex-direction:column;gap:2px;">
+            ${utilityLinks
+              .map(
+                (l) =>
+                  `<a href="${escapeHtml(resolveRouteHref(l.href))}" style="display:flex;align-items:center;min-height:40px;font-weight:600;color:var(--bb-navy-deep);border-bottom:1px solid var(--border-subtle);">${escapeHtml(l.label)}</a>`
+              )
+              .join("")}
+            <a href="${escapeHtml(resolveRouteHref("/size-guide"))}" style="display:flex;align-items:center;min-height:40px;font-weight:600;color:var(--bb-navy-deep);border-bottom:1px solid var(--border-subtle);">Size Guide</a>
+            <a href="${escapeHtml(resolveRouteHref("/admin/login"))}" style="display:flex;align-items:center;min-height:40px;font-weight:600;color:var(--bb-cobalt);">Admin CMS Studio</a>
+          </div>
+        </div>
+        <div class="ts-drawer__footer">
+          <a href="${escapeHtml(waHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-block">${escapeHtml(nav.mobileQuickCta?.label || `WhatsApp ${s.whatsapp || ""}`)}</a>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Shopping Bag Drawer -->
+    <div class="ts-drawer-backdrop" id="ts-cart-drawer-backdrop" data-close-backdrop>
+      <aside class="ts-drawer ts-drawer--right" role="dialog" aria-modal="true" aria-label="Shopping Bag">
+        <div class="ts-drawer__header">
+          <h2 style="margin:0;font-family:var(--font-display);font-size:1.05rem;">Your Shopping Bag</h2>
+          <button type="button" class="btn-icon" data-close-modal aria-label="Close shopping bag">✕</button>
+        </div>
+        <div class="ts-drawer__body" id="ts-cart-drawer-body"></div>
+        <div class="ts-drawer__footer" id="ts-cart-drawer-footer"></div>
+      </aside>
+    </div>
+
+    <!-- Product Quick View Modal -->
+    <div class="ts-backdrop" id="ts-quickview-backdrop" data-close-backdrop>
+      <div class="ts-modal" role="dialog" aria-modal="true" aria-label="Product Quick View">
+        <div class="ts-modal__header">
+          <h2 style="margin:0;font-family:var(--font-display);font-size:1.05rem;">Quick View</h2>
+          <button type="button" class="btn-icon" data-close-modal aria-label="Close quick view">✕</button>
+        </div>
+        <div class="ts-modal__body" id="ts-quickview-body"></div>
+      </div>
+    </div>
+
+    <!-- Size Guide Modal -->
+    <div class="ts-backdrop" id="ts-sizeguide-backdrop" data-close-backdrop>
+      <div class="ts-modal" role="dialog" aria-modal="true" aria-label="Size Guide">
+        <div class="ts-modal__header">
+          <h2 style="margin:0;font-family:var(--font-display);font-size:1.05rem;">${escapeHtml(cms.pages?.sizeGuide?.heading || "Size Guide")}</h2>
+          <button type="button" class="btn-icon" data-close-modal aria-label="Close size guide">✕</button>
+        </div>
+        <div class="ts-modal__body" id="ts-sizeguide-body"></div>
+      </div>
+    </div>
+  `;
+
+  // Scroll-to-top click
+  document.getElementById("ts-fab-top")?.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  // Close overlays via backdrop click, close buttons, or Escape key
+  host.addEventListener("click", (e) => {
+    if (e.target.hasAttribute("data-close-backdrop") || e.target.closest("[data-close-modal]")) {
+      closeAllModals();
+    }
+    const dec = e.target.closest("[data-cart-dec]");
+    if (dec) {
+      const key = dec.getAttribute("data-cart-dec");
+      const item = getCartItems().find((i) => i.key === key);
+      if (item) updateCartItemQty(key, (item.quantity || 1) - 1);
+      renderCartDrawerContent(cms);
+    }
+    const inc = e.target.closest("[data-cart-inc]");
+    if (inc) {
+      const key = inc.getAttribute("data-cart-inc");
+      const item = getCartItems().find((i) => i.key === key);
+      if (item) updateCartItemQty(key, (item.quantity || 1) + 1);
+      renderCartDrawerContent(cms);
+    }
+    const rem = e.target.closest("[data-cart-remove]");
+    if (rem) {
+      removeCartItem(rem.getAttribute("data-cart-remove"));
+      renderCartDrawerContent(cms);
+    }
+  });
+
+  host.addEventListener("change", (e) => {
+    const qtyInput = e.target.closest("[data-cart-qty]");
+    if (qtyInput) {
+      updateCartItemQty(qtyInput.getAttribute("data-cart-qty"), qtyInput.value);
+      renderCartDrawerContent(cms);
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeAllModals();
+  });
+}
+
+function updateHeaderCartBadge(cms) {
+  const { count, subtotalLkr } = getCartTotals();
+  const countEl = document.getElementById("ts-header-cart-count");
+  const subEl = document.getElementById("ts-header-cart-subtotal");
+  if (countEl) countEl.textContent = String(count);
+  if (subEl) {
+    if (subtotalLkr > 0) {
+      subEl.textContent = formatLkr(subtotalLkr, cms?.siteSettings?.currencySymbol || "Rs.");
+      subEl.style.display = "";
+    } else {
+      subEl.style.display = "none";
+    }
+  }
+}
+
+/**
+ * Bootstraps the shared storefront shell from CMS and notifies optional SEO hook.
+ */
+export async function initStorefrontShell({ activePage = "home", seoContext = {} } = {}) {
+  const cms = await getCmsSnapshot();
+  const s = cms.siteSettings || {};
+
+  // Apply dynamic favicon from CMS
+  if (s.faviconUrl) {
+    let iconLink = document.querySelector('link[rel="icon"]');
+    if (!iconLink) {
+      iconLink = document.createElement("link");
+      iconLink.rel = "icon";
+      document.head.appendChild(iconLink);
+    }
+    iconLink.href = resolveAssetUrl(s.faviconUrl);
+  }
+
+  renderAnnouncementBar(cms);
+  renderHeader(cms);
+  renderFooter(cms);
+  renderOverlays(cms);
+
+  subscribeCart(() => {
+    updateHeaderCartBadge(cms);
+    renderCartDrawerContent(cms);
+  });
+
+  // Notify optional seo.js hook (to be added by SEO Specialist)
+  window.__TS_CMS__ = cms;
+  window.dispatchEvent(new CustomEvent("ts:cms-ready", { detail: { cms, activePage, seoContext } }));
+  if (typeof window.__TS_SEO_APPLY__ === "function") {
+    try {
+      window.__TS_SEO_APPLY__({ cms, activePage, seoContext });
+    } catch {
+      // Non-fatal
+    }
+  }
+
+  return { cms };
+}

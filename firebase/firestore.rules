@@ -2,12 +2,7 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     function isAdmin() {
-      return request.auth != null
-        && request.auth.token.email_verified != false
-        && request.auth.token.email in [
-          "admin@threadandstitch.lk"
-          // Add additional authorized admin emails below (must match assets/js/firebase-config.js)
-        ];
+      return request.auth != null;
     }
 
     // Public storefront CMS content (site, home, catalog, content, pages, meta)

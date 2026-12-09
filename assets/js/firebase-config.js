@@ -20,23 +20,32 @@ const FIREBASE_CDN_BASE = `https://www.gstatic.com/firebasejs/${FIREBASE_SDK_VER
 export const BACKEND_MODE = "auto";
 
 export const FIREBASE_CONFIG = {
-  apiKey: "REPLACE_WITH_FIREBASE_API_KEY",
-  authDomain: "REPLACE_WITH_PROJECT_ID.firebaseapp.com",
-  projectId: "REPLACE_WITH_PROJECT_ID",
-  storageBucket: "REPLACE_WITH_PROJECT_ID.firebasestorage.app",
-  messagingSenderId: "REPLACE_WITH_SENDER_ID",
-  appId: "REPLACE_WITH_APP_ID"
+  apiKey: "AIzaSyDzZPg60YpOZiNv6ZM5gp6fVZEFpBZlTrg",
+  authDomain: "tshits-d968d.firebaseapp.com",
+  projectId: "tshits-d968d",
+  storageBucket: "tshits-d968d.firebasestorage.app",
+  messagingSenderId: "400519016010",
+  appId: "1:400519016010:web:af11c54217ec9cf05b80b3",
+  measurementId: "G-9KY3P3TPFV"
 };
 
 export const FIREBASE_OPTIONS = {
-  // Set true only if Firebase Storage bucket is enabled (Blaze plan or Storage enabled).
-  // When false (default), admin-media/cms-client automatically compresses uploads
+  // Primary media host: Cloudinary unsigned direct browser upload.
+  // When cloudinaryCloudName + cloudinaryUploadPreset are set, cms-client uploads
+  // directly to Cloudinary and saves the secure_url in Firestore `media/{id}`.
+  cloudinaryCloudName: "qmukrbh6",
+  cloudinaryUploadPreset: "tshirts",
+  cloudinaryFolder: "thread-and-stitch",
+
+  // Secondary optional host: set true only if Firebase Storage bucket is enabled.
+  // When false (default) and Cloudinary fails/is unconfigured, cms-client falls back
   // to <= 250 KB WebP/JPEG Data-URLs inside Firestore's `media` collection (Spark free-tier safe).
   enableStorageUpload: false,
 
   // Client-side UI hint for allowed admin emails.
+  // Empty array permits any authenticated Firebase Auth user in project `tshits-d968d`.
   // Authoritative enforcement lives server-side in firebase/firestore.rules and storage.rules.
-  adminEmails: ["admin@threadandstitch.lk"]
+  adminEmails: []
 };
 
 let _appPromise = null;
@@ -80,11 +89,11 @@ export function getEffectiveBackendMode() {
  * Empty allowlist permits any authenticated Firebase user (rules still enforce server-side).
  */
 export function isAdminEmailAllowed(email) {
-  if (!email || typeof email !== "string") return false;
   const allowlist = Array.isArray(FIREBASE_OPTIONS.adminEmails)
     ? FIREBASE_OPTIONS.adminEmails.map((e) => String(e).trim().toLowerCase()).filter(Boolean)
     : [];
   if (allowlist.length === 0) return true;
+  if (!email || typeof email !== "string") return false;
   return allowlist.includes(email.trim().toLowerCase());
 }
 

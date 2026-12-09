@@ -1,107 +1,98 @@
-# Thread & Stitch — DevOps & Deployment Runbook (Phase 7)
+# Thread & Stitch — DevOps & Deployment Runbook (Static HTML + Firebase + GitHub Pages)
 
-- **Project:** Thread & Stitch (Corporate & Custom Apparel Storefront + Admin CMS)
+- **Project:** Thread & Stitch (Corporate & Custom Apparel Storefront + Admin CMS Studio)
 - **Location:** Galwila Road, Homagama, Sri Lanka
 - **Workspace:** `H:\web developments\tshrits`
-- **Branch:** `main`
-- **Design Credit:** Infinite Web Design (`https://infiniteweb.dev/`)
+- **Repository:** `https://github.com/kanchu12345/tshirt`
+- **Live Storefront URL:** `https://kanchu12345.github.io/tshirt/`
+- **Live Admin CMS Studio URL:** `https://kanchu12345.github.io/tshirt/admin/login.html`
+- **Firebase Project:** `tshits-d968d` (Auth + Cloud Firestore)
+- **Cloudinary Media:** Cloud `qmukrbh6` / Unsigned Preset `tshirts`
+- **Design Credit:** Infinite Web Design (`https://infiniteweb.dev/`) | Contact: `074 113 4881`
 
 ---
 
-## 1. Local Run & Production Build
+## 1. Repository Branching & Architecture
 
-### Prerequisites
-- **Node.js** 20 LTS or 22 LTS
-- **npm** (uses `package-lock.json`)
+| Branch | Purpose |
+| :--- | :--- |
+| `main` | **Production zero-build static site** (12 HTML5 pages, `/admin` CMS Studio, Business Bay CSS, ES2022 modular JS, Firebase `tshits-d968d`, Cloudinary `qmukrbh6`/`tshirts`, `data/cms.json`, and optional `php/` cPanel fallback). |
+| `nextjs-archive` | **Preserved Next.js 15 baseline** (full pre-migration Next.js commit history through `8cc7647`, including baseline `e78112b`). |
 
-### Local Development
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
-2. Create a local environment file from the committed template (never commit `.env` or `.env.local`):
-   ```bash
-   cp .env.example .env.local
-   ```
-3. Start the development server:
-   ```bash
-   npm run dev
-   ```
-   Open `http://localhost:3000` for the storefront and `http://localhost:3000/admin` for the CMS portal.
+### Key Architectural Guarantees
+- **Zero Build Step:** No Node.js, npm, Webpack, or Next.js build required.
+- **Subpath-Safe Relative Routing:** All HTML pages use `<meta name="app-root" content="./">` (or `../` under `admin/`) and `assets/js/path-utils.js`, so every route and image works identically on `https://kanchu12345.github.io/tshirt/`, localhost, cPanel subfolders, or a root custom domain (`https://threadandstitch.lk/`).
+- **`.nojekyll` Enabled:** Repository root includes `.nojekyll` so GitHub Pages serves static assets directly without Jekyll processing.
 
-### Typecheck, Lint & Production Build
-Run these checks before every release:
-```bash
-npx tsc --noEmit
-npm run lint
-npm run build
-npm run start
+---
+
+## 2. Automated GitHub Pages Deployment
+
+`.github/workflows/deploy.yml` runs automatically on every push to `main` (and via manual **Run workflow** dispatch) in ~20 seconds with zero Node/npm build step:
+
+1. Checks out `main`.
+2. Stages **only public static site files** into `_site/`:
+   - `*.html` (all 12 storefront pages)
+   - `admin/` (`login.html`, `index.html`)
+   - `assets/` (`css/`, `js/`, `images/` including `tshirt-lk/`)
+   - `data/cms.json`
+   - `robots.txt`, `sitemap.xml`, `.nojekyll` (and `CNAME` if present)
+3. Explicitly excludes `.git/`, `.github/`, `php/`, `firebase/`, `docs/`, and `assets/uploads/` from the published Pages artifact.
+4. Deploys via `actions/configure-pages@v5` -> `actions/upload-pages-artifact@v3` -> `actions/deploy-pages@v4`.
+
+### GitHub Repository Settings -> Pages
+This repository works seamlessly under **either** GitHub Pages source mode:
+- **Recommended — GitHub Actions:** `Settings -> Pages -> Build and deployment -> Source: GitHub Actions` (uses `.github/workflows/deploy.yml`, excludes `php/`, `firebase/`, and `docs/` from the public web root).
+- **Alternative — Deploy from a branch:** `Settings -> Pages -> Source: Deploy from a branch -> Branch: main / (root)` (also works immediately thanks to `.nojekyll` and root `index.html`).
+
+---
+
+## 3. Firebase & Cloudinary Production Setup (3 Minutes)
+
+Firebase (`tshits-d968d`) and Cloudinary (`qmukrbh6` / `tshirts`) are already configured in `assets/js/firebase-config.js`. Before first live CMS use, complete the 3-step Firebase Console checklist in [`firebase/SETUP.md`](../firebase/SETUP.md):
+
+1. **Authentication -> Sign-in method:** Enable **Email/Password**, create your admin user under **Users -> Add user**, and add `kanchu12345.github.io` under **Authentication -> Settings -> Authorized domains**.
+2. **Firestore Database -> Rules:** Paste `firebase/firestore.rules` and click **Publish**.
+3. **Seed Once:** Sign into `https://kanchu12345.github.io/tshirt/admin/login.html` and click **"Seed / Reset Firestore from data/cms.json"**.
+
+---
+
+## 4. Custom Domain (`CNAME`) & DNS Setup (When Ready)
+
+To connect a custom domain (for example `threadandstitch.lk`):
+
+1. Add a `CNAME` file at the repository root containing only your domain (e.g. `threadandstitch.lk`), commit, and push to `main`.
+2. Configure DNS at your domain registrar:
+   - **Apex domain (`@`) `A` records** pointing to GitHub Pages:
+     - `185.199.108.153`
+     - `185.199.109.153`
+     - `185.199.110.153`
+     - `185.199.111.153`
+   - **`www` `CNAME` record** pointing to `kanchu12345.github.io`.
+3. In GitHub `Settings -> Pages`, verify the custom domain and enable **Enforce HTTPS**.
+4. In Firebase Console (`tshits-d968d`) -> **Authentication -> Settings -> Authorized domains**, add `threadandstitch.lk` and `www.threadandstitch.lk`.
+5. Update `robots.txt` (`Sitemap:` URL) and `sitemap.xml` (`<loc>` base URLs) from `https://kanchu12345.github.io/tshirt/` to `https://threadandstitch.lk/`.
+
+---
+
+## 5. Local Preview & Optional PHP / cPanel Portability
+
+### Local Static Preview
+Because ES modules (`<script type="module">`) require HTTP(S) rather than `file://`, preview locally with any static server:
+```powershell
+python -m http.server 8080
 ```
-- `npm run build` compiles the Next.js 15 App Router production bundle into `.next/`.
-- `npm run start` launches the production Node.js server (defaults to port `3000`).
+Then open `http://localhost:8080/` (storefront) and `http://localhost:8080/admin/login.html` (Admin CMS).
+
+### Optional Shared / cPanel / XAMPP PHP Mode
+GitHub Pages does not execute PHP. The `php/` directory (`config.php`, `cms.php`, `inquiries.php`, `upload.php`, `.htaccess`) is kept as an optional drop-in backend for Apache/cPanel hosting:
+1. Upload the repository contents to `public_html/`.
+2. Set a strong admin password hash in `php/config.php` and set `BACKEND_MODE = "php"` in `assets/js/firebase-config.js`.
+3. Ensure `data/.htaccess` and `php/.htaccess` are active so `data/inquiries.json` and `php/config.php` cannot be read directly over HTTP.
 
 ---
 
-## 2. Required Production Environment Variables
+## 6. `.gitignore` & Security Hygiene
 
-Configure the following environment variables in your hosting provider (or `.env.local` for local verification). Do **not** commit real secrets to Git.
-
-| Variable | Visibility | Required in Prod | Description |
-| :--- | :--- | :--- | :--- |
-| `ADMIN_USERNAME` | Server-only | Yes | Username for `/admin/login` (`POST /api/admin/login`). Override the dev default (`admin`). |
-| `ADMIN_PASSWORD` | Server-only | Yes | Strong password for `/admin/login`. Override the dev fallback before going live. |
-| `ADMIN_SESSION_SECRET` | Server-only | Yes | Random 32+ character HMAC-SHA256 secret used to sign the `ts_admin_session` HTTP-only cookie (generate with `openssl rand -hex 32`). `src/lib/admin-auth.ts` logs a warning in production if omitted. |
-| `NEXT_PUBLIC_SITE_URL` | Public | Yes | Canonical production URL (e.g. `https://threadandstitch.lk`), used for `robots.txt`, `sitemap.xml`, canonical links, and Open Graph metadata. |
-
-### Additional Recommended Variables (see `.env.example`)
-- `NEXT_PUBLIC_BRAND_NAME`: `"Thread & Stitch"`
-- `NEXT_PUBLIC_WHATSAPP_NUMBER`: `94741134881` (Sri Lanka `0741134881` in international format without `+`)
-- `NEXT_PUBLIC_CURRENCY`: `LKR`
-- `MEDIA_STORAGE_DRIVER`: `local` (writes uploaded assets to `public/uploads/`, served dynamically via `/api/uploads/[filename]`)
-- Optional future integrations defined in `.env.example`: `ORDER_NOTIFY_EMAIL`, `SMTP_*`, `UPLOAD_STORAGE_URL`, `UPLOAD_TOKEN`, and PayHere (`NEXT_PUBLIC_PAYHERE_MERCHANT_ID`, `PAYHERE_MERCHANT_SECRET`, `PAYHERE_SANDBOX`).
-
----
-
-## 3. Hosting Architecture & Persistence Note
-
-- **GitHub + Vercel (or a Node.js host) is required** for live `/admin` CMS authentication (`/api/admin/*`), CMS API routes (`/api/cms/*`), inquiry submissions (`/api/inquiries`), and dynamic media serving via `/api/uploads/[filename]`.
-- **GitHub Pages alone is static-only** and cannot run Next.js server-side Route Handlers, middleware/cookie session checks, or `/admin` CMS mutations.
-- **Filesystem Persistence Note:**
-  - The current CMS (`src/lib/cms.ts`), inquiry store (`src/lib/inquiries.ts`), and media uploader (`src/app/api/cms/media/route.ts` + `src/app/api/uploads/[filename]/route.ts`) read and write JSON/files under `data/` and `public/uploads/`.
-  - On a **Node.js host / VPS / container with a persistent disk**, `data/cms.json`, `data/inquiries.json`, and `public/uploads/` persist across requests and restarts.
-  - On **Vercel serverless**, the storefront, SSR pages, and `/admin` routes run out of the box, but local disk writes to `data/` and `public/uploads/` are ephemeral across deployments/cold instances; for persistent production CMS edits on Vercel, pair with external object/DB storage (e.g., Vercel Blob / S3 + Postgres) or manage content updates via Git commits + redeploy.
-
----
-
-## 4. Repository Tracking & `.gitignore` Policy
-
-Verified `.gitignore` rules for `H:\web developments\tshrits`:
-
-- **Ignored (never committed):**
-  - `node_modules/`, `.pnp`, `.yarn/`
-  - `.next/`, `out/`, `dist/`, `build/`, `.vercel/`, `.turbo/`, `*.tsbuildinfo`, `next-env.d.ts`
-  - `.env`, `.env.*` (except `!.env.example`), `*.pem`, `*.key`
-  - Test & coverage artifacts: `coverage/`, `.nyc_output/`, `playwright-report/`, `test-results/`
-  - Debug logs (`*.log`) and OS/editor files (`.DS_Store`, `Thumbs.db`, `.vscode/*`, `.idea/`)
-- **Tracked in Git:**
-  - `src/` (application pages, components, API routes, and lib modules)
-  - `public/images/` (all storefront static imagery & brand assets)
-  - `public/uploads/.gitkeep` (preserves the upload directory)
-  - `data/` (`cms.json`, `catalog.json`, `contracts.ts`, `inquiries.json`)
-  - `docs/` (specs, seed content, QA report, and this DevOps runbook)
-  - `.env.example`, `package.json`, `package-lock.json`, `next.config.ts`, `tailwind.config.ts`, `tsconfig.json`, `.eslintrc.json`, `postcss.config.mjs`
-
----
-
-## 5. Git Remote & Release Workflow
-
-If no `origin` remote is attached yet, connect your GitHub repository and push `main`:
-```bash
-git remote add origin <your-github-repo-url>
-git push -u origin main
-```
-
-Once connected to Vercel (importing the GitHub repository):
-1. Set the four required environment variables (`ADMIN_USERNAME`, `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET`, `NEXT_PUBLIC_SITE_URL`) in **Project Settings → Environment Variables**.
-2. Leave the default Next.js build settings (`npm run build` / `.next`).
-3. Every push to `main` triggers an automated production deployment.
+- **Ignored (never committed):** `.env`, `.env*`, `*.pem`, `*.key`, `.firebase/`, `.runtimeconfig.json`, `node_modules/`, `.next/`, `out/`, `_site/`, `assets/uploads/*`, `php/uploads/*`, `data/inquiries.json`, `*.log`, OS/editor artifacts (`.DS_Store`, `Thumbs.db`, `.vscode/*`, `.idea/`).
+- **Note on `assets/js/firebase-config.js`:** Firebase Web SDK `apiKey` and `projectId` are public client identifiers by design; access control is enforced server-side by `firebase/firestore.rules` and Firebase Authentication. Never commit service-account private keys or `.env.local` files.

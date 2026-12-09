@@ -1,103 +1,71 @@
-# Thread & Stitch — Firebase Setup Guide (GitHub Pages + Live /admin)
+# Thread & Stitch — Firebase & Cloudinary Setup Guide (GitHub Pages + Live `/admin`)
 
-This guide walks you through connecting **Firebase** (Authentication + Cloud Firestore) to your static **Thread & Stitch** website so you can log in to `/admin`, edit text/products/banners live, upload images, and view customer quotes and orders—all hosted free on **GitHub Pages** (`Spark` free plan, zero Node.js server required).
+Your **Thread & Stitch** static storefront and `/admin` CMS Studio are pre-wired for:
 
----
+- **GitHub Repository:** `https://github.com/kanchu12345/tshirt`
+- **Live Storefront URL:** `https://kanchu12345.github.io/tshirt/`
+- **Live Admin CMS Studio URL:** `https://kanchu12345.github.io/tshirt/admin/login.html`
+- **Firebase Project ID:** `tshits-d968d` (pre-configured in `assets/js/firebase-config.js`)
+- **Cloudinary Media Uploads:** Cloud Name `qmukrbh6` / Unsigned Upload Preset `tshirts` / Folder `thread-and-stitch` (pre-configured in `assets/js/firebase-config.js`)
 
-## Step 1: Create a Firebase Project (Free Spark Plan)
-
-1. Go to [https://console.firebase.google.com/](https://console.firebase.google.com/) and sign in with your Google account.
-2. Click **Create a project** (or **Add project**).
-3. Enter a project name such as `thread-and-stitch-lk`.
-4. You may disable Google Analytics (not required) and click **Create project**.
-5. Wait a few seconds until **Your new project is ready**, then click **Continue**.
+Because this site is pure zero-build HTML5 + CSS + ES2022 JS, it hosts free on **GitHub Pages** and runs on the **Firebase Spark free tier** (no Node.js server and no Firebase Storage billing card required).
 
 ---
 
-## Step 2: Register a Web App & Copy `FIREBASE_CONFIG`
+## 3-Minute Firebase Console Checklist (`tshits-d968d`)
 
-1. On the Firebase Project Overview screen, click the **`</>` (Web)** icon.
-2. Give the app a nickname (e.g., `Thread and Stitch Web`).
-3. Leave **Firebase Hosting** unchecked (we are deploying on GitHub Pages) and click **Register app**.
-4. You will see a `firebaseConfig` JavaScript object looking like:
-   ```js
-   const firebaseConfig = {
-     apiKey: "AIzaSy...",
-     authDomain: "thread-and-stitch-lk.firebaseapp.com",
-     projectId: "thread-and-stitch-lk",
-     storageBucket: "thread-and-stitch-lk.firebasestorage.app",
-     messagingSenderId: "1234567890",
-     appId: "1:1234567890:web:abcdef123456"
-   };
-   ```
-5. Open `assets/js/firebase-config.js` in your repository and replace the placeholder values inside `export const FIREBASE_CONFIG = { ... };` with your real values.
-6. Click **Continue to console**.
+Open the Firebase Console for project **`tshits-d968d`**:
+[https://console.firebase.google.com/project/tshits-d968d/overview](https://console.firebase.google.com/project/tshits-d968d/overview)
 
----
+### 1. Enable Email/Password Admin Login & Authorize GitHub Pages Domain
+1. Go to **Build -> Authentication** (click **Get started** if not initialized yet).
+2. Open the **Sign-in method** tab, select **Email/Password**, toggle **Enable** on, and click **Save**.
+3. Open the **Users** tab and click **Add user** to create your admin login email and strong password (save these securely).
+4. Open **Authentication -> Settings -> Authorized domains**, click **Add domain**, and add:
+   - `kanchu12345.github.io`
+   - *(Optional later)* Your custom domain (e.g. `threadandstitch.lk` and `www.threadandstitch.lk`)
+   - *(Note: `localhost` and `127.0.0.1` are already authorized by default for local testing.)*
 
-## Step 3: Enable Email/Password Admin Login
-
-1. In the left sidebar, go to **Build -> Authentication** and click **Get started**.
-2. Open the **Sign-in method** tab, click **Email/Password**, toggle **Enable** on, and click **Save**.
-3. Open the **Users** tab and click **Add user**:
-   - **Email:** `admin@threadandstitch.lk` (or your preferred admin email)
-   - **Password:** Choose a strong password (save it securely).
-   > **Important:** If you use a different email than `admin@threadandstitch.lk`, update the email list in BOTH:
-   > - `assets/js/firebase-config.js` (`FIREBASE_OPTIONS.adminEmails`)
-   > - `firebase/firestore.rules` (`isAdmin()`)
-   > - `firebase/storage.rules` (`isAdmin()`, if using Storage)
-4. In **Authentication -> Settings -> Authorized domains**, click **Add domain** and add:
-   - Your GitHub Pages domain: `<your-github-username>.github.io`
-   - Your custom domain (if using `CNAME`): e.g. `threadandstitch.lk`
-   (`localhost` and `127.0.0.1` are already authorized by default for local testing.)
-
----
-
-## Step 4: Create the Cloud Firestore Database
-
-1. In the left sidebar, go to **Build -> Firestore Database** and click **Create database**.
-2. Choose **Start in production mode** and click **Next**.
-3. Select a location close to Sri Lanka, such as **`asia-south1` (Mumbai)** or **`asia-southeast1` (Singapore)**, then click **Enable**.
-
----
-
-## Step 5: Publish `firestore.rules`
-
-1. Inside **Firestore Database**, click the **Rules** tab at the top.
-2. Open `firebase/firestore.rules` from this repository, copy its entire contents, and paste them into the Firebase Console Rules editor (replacing the default rules).
-3. Double-check that your admin email from Step 3 is inside the `request.auth.token.email in [...]` list.
+### 2. Publish Cloud Firestore Security Rules
+1. Go to **Build -> Firestore Database**. If the database is not created yet, click **Create database**, choose **Start in production mode**, select **`asia-south1` (Mumbai)** or **`asia-southeast1` (Singapore)**, and click **Enable**.
+2. Click the **Rules** tab at the top of Firestore Database.
+3. Copy the entire contents of `firebase/firestore.rules` from this repository and paste it into the Rules editor (replacing the default rules):
+   - Public storefront visitors can **read** `cms/*` and `media/*`, and **create** validated customer submissions in `inquiries/*`.
+   - Only signed-in Firebase Authentication users in project `tshits-d968d` can **write** CMS content/media or **read/update/delete** inquiries.
+   - *(Optional tightening: If you ever enable public user accounts in this project, restrict `isAdmin()` in `firebase/firestore.rules` and `FIREBASE_OPTIONS.adminEmails` in `assets/js/firebase-config.js` to your specific admin email address.)*
 4. Click **Publish**.
 
----
+### 3. Sign In & Seed Firestore Once (1 Click)
+1. Open **`https://kanchu12345.github.io/tshirt/admin/login.html`** in your browser.
+2. Sign in with the admin Email & Password you created in Step 1.
+3. In the Admin Dashboard (`admin/index.html`), click **"Seed / Reset Firestore from data/cms.json"** once.
+4. Wait a few seconds while all 5 CMS documents (`cms/site`, `cms/home`, `cms/catalog`, `cms/content`, `cms/pages`) and the seeded `media/` library finish importing.
+5. Reload **`https://kanchu12345.github.io/tshirt/`** — 100% of storefront text, categories, products, color variants, banners, FAQs, testimonials, and images can now be added, edited, updated, and deleted live from `/admin`!
 
-## Step 6: Seed Firestore from `data/cms.json` (1 Click)
-
-1. Commit and push your updated `assets/js/firebase-config.js` to GitHub (`main` branch), and wait ~30 seconds for GitHub Pages to publish (or run a local static server).
-2. Open **`admin/login.html`** in your browser and sign in with the Email & Password created in Step 3.
-3. On the Admin Dashboard (`admin/index.html`), click **"Seed Firestore from data/cms.json"** in the top banner / Overview panel.
-4. Wait a few seconds until all 5 CMS documents (`cms/site`, `cms/home`, `cms/catalog`, `cms/content`, `cms/pages`) and all 70 seeded `media/` documents finish importing.
-5. Reload your storefront (`index.html`) — it is now running live from Cloud Firestore!
-
-> **Note:** Before Firestore is seeded (or if `FIREBASE_CONFIG` still has placeholders), the storefront automatically falls back to `./data/cms.json` so your site is never blank.
+> **Automatic Fallback Safety:** Before Firestore is seeded (or if the visitor is temporarily offline), the storefront automatically falls back to `./data/cms.json` so your storefront never renders blank.
 
 ---
 
-## Step 7: Image Uploads (Free Spark Tier vs. Optional Storage)
+## Image Uploads (Cloudinary Primary + Spark Free-Tier Fallback)
 
-### Default Mode (Firebase Spark Free Plan — No Billing Card Needed)
-- By default, `FIREBASE_OPTIONS.enableStorageUpload` in `assets/js/firebase-config.js` is `false`.
-- When you upload an image in `/admin` -> **Media**, the browser automatically resizes and compresses it to a fast WebP/JPEG (`<= 250 KB`) and stores it inside Firestore's `media/{assetId}` collection.
-- You can also register external image URLs (`https://...`) at any time.
+Image uploads in `/admin` -> **Media** (and inside product/banner pickers) work automatically out of the box:
 
-### Optional Mode: Firebase Storage (If You Enable Storage / Blaze Plan)
-1. In Firebase Console -> **Build -> Storage**, click **Get started** and set up your bucket.
-2. Open the **Rules** tab in Storage and paste the contents of `firebase/storage.rules`, then click **Publish**.
-3. In `assets/js/firebase-config.js`, change `enableStorageUpload: false` to `enableStorageUpload: true`.
+1. **Primary Host — Cloudinary Direct Browser Upload (`qmukrbh6` / preset `tshirts`):**
+   - Configured in `assets/js/firebase-config.js` (`cloudinaryCloudName: "qmukrbh6"`, `cloudinaryUploadPreset: "tshirts"`, `cloudinaryFolder: "thread-and-stitch"`).
+   - Uploads go directly from the admin browser to Cloudinary and save the resulting `secure_url` into Firestore `media/{id}`.
+   - Make sure the unsigned upload preset named `tshirts` exists and is set to **Unsigned** in your Cloudinary Dashboard (`Settings -> Upload -> Upload presets`).
+2. **Automatic Free-Tier Fallback (No Billing Card Needed):**
+   - If Cloudinary is unavailable, `assets/js/admin/admin-media.js` automatically compresses uploads client-side into WebP/JPEG (`<= 250 KB`) and stores them in Firestore `media/{id}` (`sourceType: "data_url"`).
+3. **External URLs:**
+   - You can also paste any `https://...` image URL directly into `/admin` -> **Media**.
+4. **Optional Firebase Storage:**
+   - Leave `enableStorageUpload: false` unless you upgrade `tshits-d968d` to Blaze and publish `firebase/storage.rules`.
 
 ---
 
 ## Troubleshooting
 
-- **`auth/unauthorized-domain` on login:** Make sure `<your-github-username>.github.io` (and any custom domain) is added under **Authentication -> Settings -> Authorized domains**.
-- **`permission-denied` when saving in `/admin`:** Verify that the email you signed in with matches the email in `firebase/firestore.rules` AND `FIREBASE_OPTIONS.adminEmails`, and that you clicked **Publish** on the rules.
-- **Storefront shows default content after editing:** Check that `cms/site` exists in Firestore Console -> **Firestore Database -> Data**, and verify `FIREBASE_CONFIG` in `assets/js/firebase-config.js` does not start with `REPLACE_WITH_`.
+- **`auth/unauthorized-domain` on login:** Confirm `kanchu12345.github.io` (and any custom domain) is added under **Authentication -> Settings -> Authorized domains** in `tshits-d968d`.
+- **`permission-denied` when seeding or saving in `/admin`:** Confirm you pasted `firebase/firestore.rules` into **Firestore Database -> Rules** and clicked **Publish**, and that you are signed in via Email/Password Auth.
+- **Storefront shows default seed data after saving edits:** Verify `cms/site` appears under **Firestore Database -> Data** and hard-refresh the storefront (`Ctrl + Shift + R`).
+- **Cloudinary upload fails:** Confirm upload preset `tshirts` on cloud `qmukrbh6` is set to **Unsigned**; the admin uploader will automatically fall back to Spark-safe compressed Firestore storage in the meantime.
