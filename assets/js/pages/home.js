@@ -244,39 +244,55 @@ async function initHomePage() {
       </div>
     </section>
 
-    <!-- 3. Browse by Category Grid -->
-    <section class="section-pad section-ice">
+    <!-- 3. Latest Featured Products / Categories Lime-Green Carousel (tshirt.lk Parity, 100% Admin-Managed) -->
+    <section class="ts-lime-carousel-section" aria-label="${escapeHtml(catHead.heading || "Latest Featured Products")}">
       <div class="container-page">
-        <div class="section-header-row">
-          <div class="section-header" style="margin-bottom:0;">
-            ${catHead.eyebrow ? `<span class="bb-eyebrow-light">${escapeHtml(catHead.eyebrow)}</span>` : ""}
-            <h2 class="heading-h2" style="margin-top:6px;">${escapeHtml(catHead.heading || "")}</h2>
-            ${catHead.subtitle ? `<p>${escapeHtml(catHead.subtitle)}</p>` : ""}
-          </div>
-          <a href="${escapeHtml(resolveRouteHref("/shop"))}" class="btn btn-outline-navy btn-sm">View Full Catalog →</a>
+        <div class="ts-lime-carousel-head">
+          <h2>${escapeHtml(catHead.heading || "LATEST FEATURED PRODUCTS")}</h2>
+          ${catHead.subtitle ? `<p>${escapeHtml(catHead.subtitle)}</p>` : ""}
         </div>
 
-        <div class="ts-cat-grid">
-          ${categories
-            .map(
-              (cat) => `
-              <a href="${escapeHtml(resolveRouteHref(`/shop/${cat.slug}`))}" class="ts-cat-card">
-                <div class="ts-cat-card__media">
-                  ${
-                    cat.imageUrl
-                      ? `<img src="${escapeHtml(resolveAssetUrl(cat.imageUrl))}" alt="${escapeHtml(cat.imageAlt || cat.name)}" loading="lazy" />`
-                      : ""
-                  }
-                </div>
-                <div class="ts-cat-card__body">
-                  <h3 class="ts-cat-card__title">${escapeHtml(cat.name)}</h3>
-                  <p class="ts-cat-card__desc">${escapeHtml(cat.description || "")}</p>
-                  <span class="ts-cat-card__link">Explore ${escapeHtml(cat.name)} →</span>
-                </div>
-              </a>`
-            )
-            .join("")}
+        <div class="ts-lime-carousel-wrap">
+          <button type="button" class="ts-lime-arrow ts-lime-arrow--prev" id="ts-cat-prev" aria-label="Previous items">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+
+          <div class="ts-lime-track" id="ts-cat-track">
+            ${categories
+              .map(
+                (cat) => `
+                <a href="${escapeHtml(resolveRouteHref(`/shop/${cat.slug}`))}" class="ts-lime-card">
+                  <div class="ts-lime-card__box">
+                    ${
+                      cat.imageUrl
+                        ? `<img src="${escapeHtml(resolveAssetUrl(cat.imageUrl))}" alt="${escapeHtml(cat.imageAlt || cat.name)}" loading="lazy" />`
+                        : ""
+                    }
+                  </div>
+                  <span class="ts-lime-card__title">${escapeHtml(cat.name)}</span>
+                </a>`
+              )
+              .join("")}
+          </div>
+
+          <button type="button" class="ts-lime-arrow ts-lime-arrow--next" id="ts-cat-next" aria-label="Next items">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
         </div>
+
+        ${
+          categories.length > 1
+            ? `<div class="ts-lime-dots" id="ts-cat-dots" role="tablist" aria-label="Featured categories">
+                ${categories
+                  .slice(0, Math.min(categories.length, 6))
+                  .map(
+                    (cat, idx) =>
+                      `<button type="button" class="ts-lime-dot ${idx === 0 ? "is-active" : ""}" data-cat-dot="${idx}" aria-label="Slide ${idx + 1}: ${escapeHtml(cat.name)}"></button>`
+                  )
+                  .join("")}
+              </div>`
+            : ""
+        }
       </div>
     </section>
 
@@ -534,6 +550,40 @@ async function initHomePage() {
     heroEl?.addEventListener("mouseenter", stopAutoplay);
     heroEl?.addEventListener("mouseleave", startAutoplay);
     startAutoplay();
+  }
+
+  // Bind Lime-Green Featured Categories Carousel
+  const catTrack = document.getElementById("ts-cat-track");
+  if (catTrack) {
+    const catDots = Array.from(document.querySelectorAll("[data-cat-dot]"));
+    const scrollByCard = (dir) => {
+      const card = catTrack.querySelector(".ts-lime-card");
+      const step = card ? card.getBoundingClientRect().width + 18 : 260;
+      const maxScroll = catTrack.scrollWidth - catTrack.clientWidth;
+      if (dir > 0 && catTrack.scrollLeft >= maxScroll - 8) {
+        catTrack.scrollTo({ left: 0, behavior: "smooth" });
+      } else if (dir < 0 && catTrack.scrollLeft <= 8) {
+        catTrack.scrollTo({ left: maxScroll, behavior: "smooth" });
+      } else {
+        catTrack.scrollBy({ left: dir * step, behavior: "smooth" });
+      }
+    };
+    document.getElementById("ts-cat-prev")?.addEventListener("click", () => scrollByCard(-1));
+    document.getElementById("ts-cat-next")?.addEventListener("click", () => scrollByCard(1));
+    catDots.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.getAttribute("data-cat-dot")) || 0;
+        const card = catTrack.querySelector(".ts-lime-card");
+        const step = card ? card.getBoundingClientRect().width + 18 : 260;
+        catTrack.scrollTo({ left: idx * step, behavior: "smooth" });
+      });
+    });
+    catTrack.addEventListener("scroll", () => {
+      const card = catTrack.querySelector(".ts-lime-card");
+      const step = card ? card.getBoundingClientRect().width + 18 : 260;
+      const active = Math.round(catTrack.scrollLeft / step) % Math.max(1, catDots.length);
+      catDots.forEach((d, i) => d.classList.toggle("is-active", i === active));
+    }, { passive: true });
   }
 
   // Bind FAQ accordions
