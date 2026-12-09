@@ -323,6 +323,10 @@ export async function renderAdminHome(container, ctx) {
     ctx.bindMediaPickerButtons(container);
 
     const doSave = async () => {
+      const topBtn = container.querySelector("#home-save-top");
+      const botBtn = container.querySelector("#home-save-bottom");
+      if (topBtn) { topBtn.disabled = true; topBtn.textContent = "Saving..."; }
+      if (botBtn) { botBtn.disabled = true; botBtn.textContent = "Saving..."; }
       syncFromDom();
       try {
         await ctx.saveSection(
@@ -331,7 +335,10 @@ export async function renderAdminHome(container, ctx) {
           "Home page builder saved & published!"
         );
       } catch (err) {
-        ctx.showToast(err?.message || "Failed to save home sections.", "error");
+        ctx.showToast(err?.message || "Failed to save home sections.", "error", 6000);
+      } finally {
+        if (topBtn) { topBtn.disabled = false; topBtn.textContent = "Save Home Page"; }
+        if (botBtn) { botBtn.disabled = false; botBtn.textContent = "Save All Home Sections"; }
       }
     };
 

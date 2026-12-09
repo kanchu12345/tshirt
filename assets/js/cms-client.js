@@ -537,7 +537,11 @@ export async function saveCmsSection(sectionKey, payload) {
 
   if (SECTION_DOCS.includes(sectionKey)) {
     const cleanPayload = stripUndefined({ ...(payload || {}), updatedAt: nowIso });
-    await setDoc(doc(db, "cms", sectionKey), cleanPayload, { merge: true });
+    await withTimeout(
+      setDoc(doc(db, "cms", sectionKey), cleanPayload, { merge: true }),
+      8000,
+      "Firestore save timed out. Please check Firebase Console -> Firestore Database is created & rules allow writes."
+    );
     invalidateCmsCache();
     return getCmsSnapshot({ forceRefresh: true });
   }
