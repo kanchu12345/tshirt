@@ -416,9 +416,6 @@ async function initHomePage() {
     }
   `;
 
-  // Bind featured product cards (swatches, Quick View, Quick Add)
-  bindProductCardEvents(document.getElementById("home-featured-grid"), cms);
-
   // Bind Hero Carousel controls (horizontal 500ms slide + 5000ms autoplay + pause on hover)
   if (slides.length > 1) {
     let currentIdx = 0;
