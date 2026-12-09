@@ -126,52 +126,6 @@ function renderHeader(cms) {
           </a>
         </div>
 
-        <nav class="ts-desktop-nav" aria-label="Primary Categories">
-          ${mainCategories
-            .map((cat) => {
-              const subs = Array.isArray(cat.subcategories) ? cat.subcategories : [];
-              const catHref = resolveRouteHref(cat.href || `/shop/${cat.slug}`);
-              return `
-                <div class="ts-nav-item" data-nav-cat="${escapeHtml(cat.id || cat.slug)}">
-                  <a href="${escapeHtml(catHref)}" class="ts-nav-trigger">
-                    <span>${escapeHtml(cat.label)}</span>
-                    ${
-                      subs.length > 0
-                        ? `<svg class="ts-nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`
-                        : ""
-                    }
-                  </a>
-                  ${
-                    subs.length > 0
-                      ? `
-                      <div class="ts-mega-dropdown">
-                        <a href="${escapeHtml(catHref)}" class="ts-mega-all-link">
-                          <span>All ${escapeHtml(cat.label)}</span>
-                          <span aria-hidden="true">→</span>
-                        </a>
-                        <div class="ts-mega-sep"></div>
-                        <ul class="ts-mega-list">
-                          ${subs
-                            .map(
-                              (sub) => `
-                              <li>
-                                <a href="${escapeHtml(resolveRouteHref(sub.href || `/shop/${cat.slug}?style=${sub.slug}`))}" class="ts-mega-sublink">
-                                  <span class="ts-mega-dot" aria-hidden="true"></span>
-                                  <span>${escapeHtml(sub.label)}</span>
-                                </a>
-                              </li>`
-                            )
-                            .join("")}
-                        </ul>
-                      </div>`
-                      : ""
-                  }
-                </div>
-              `;
-            })
-            .join("")}
-        </nav>
-
         <div class="ts-header__actions">
           <button type="button" class="btn-icon" id="ts-search-toggle" aria-label="Search products" aria-expanded="false">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
@@ -188,6 +142,57 @@ function renderHeader(cms) {
               ? `<a href="${escapeHtml(ctaHref)}" class="btn btn-primary ts-header-cta">${escapeHtml(ctaLabel)}</a>`
               : ""
           }
+        </div>
+      </div>
+
+      <!-- 2nd-Tier Horizontal Category Navigation Bar (tshirt.lk Parity) -->
+      <div class="ts-cat-nav-bar">
+        <div class="container-page">
+          <nav class="ts-desktop-nav" aria-label="Primary Categories">
+            ${mainCategories
+              .map((cat) => {
+                const subs = Array.isArray(cat.subcategories) ? cat.subcategories : [];
+                const catHref = resolveRouteHref(cat.href || `/shop/${cat.slug}`);
+                return `
+                  <div class="ts-nav-item" data-nav-cat="${escapeHtml(cat.id || cat.slug)}">
+                    <a href="${escapeHtml(catHref)}" class="ts-nav-trigger">
+                      <span>${escapeHtml(cat.label)}</span>
+                      ${
+                        subs.length > 0
+                          ? `<svg class="ts-nav-chevron" viewBox="0 0 12 8" fill="currentColor" aria-hidden="true"><path d="M1 1.5L6 6.5L11 1.5H1Z"/></svg>`
+                          : ""
+                      }
+                    </a>
+                    ${
+                      subs.length > 0
+                        ? `
+                        <div class="ts-mega-dropdown">
+                          <a href="${escapeHtml(catHref)}" class="ts-mega-all-link">
+                            <span>All ${escapeHtml(cat.label)}</span>
+                            <span aria-hidden="true">→</span>
+                          </a>
+                          <div class="ts-mega-sep"></div>
+                          <ul class="ts-mega-list">
+                            ${subs
+                              .map(
+                                (sub) => `
+                                <li>
+                                  <a href="${escapeHtml(resolveRouteHref(sub.href || `/shop/${cat.slug}?style=${sub.slug}`))}" class="ts-mega-sublink">
+                                    <span class="ts-mega-dot" aria-hidden="true"></span>
+                                    <span>${escapeHtml(sub.label)}</span>
+                                  </a>
+                                </li>`
+                              )
+                              .join("")}
+                          </ul>
+                        </div>`
+                        : ""
+                    }
+                  </div>
+                `;
+              })
+              .join("")}
+          </nav>
         </div>
       </div>
 
