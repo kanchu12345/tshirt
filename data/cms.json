@@ -419,32 +419,33 @@
       "items": [
         {
           "id": "pillar-delivery",
-          "title": "Islandwide Delivery & Homagama Pickup",
-          "description": "Fast dispatch across Colombo and all 25 Sri Lankan districts, plus convenient pickup from Galwila Road, Homagama.",
+          "title": "Worldwide Shipping",
+          "description": "Best shipping services on your orders.",
           "icon": "truck"
         },
         {
           "id": "pillar-quality",
-          "title": "Verified Fabrics & Clean Prints",
-          "description": "Pre-shrunk combed cotton, 65/35 pique, and colorfast inks checked before packing so garments hold shape after washing.",
+          "title": "Satisfaction Guaranteed",
+          "description": "Best Price for your choices",
           "icon": "award"
         },
         {
           "id": "pillar-support",
-          "title": "Direct Production Support",
-          "description": "Reach our Homagama team on 074 113 4881 via phone or WhatsApp for sizing help, digital mockups, and fast bulk pricing.",
+          "title": "24/7 Customer Service",
+          "description": "+94 74 113 4881",
           "icon": "phone"
         }
       ]
     },
     "midPageCtaBanner": {
-      "eyebrow": "Looking for Custom Apparel or Branded Uniforms?",
-      "heading": "We Stitch, Print & Deliver to Your Exact Specification",
-      "body": "Whether you need 15 crew neck tees for a startup launch or 1,000 embroidered polo shirts for a national rollout, our team matches the right fabric GSM and decoration method to your budget.",
-      "ctaLabel": "Request Custom Quote",
+      "eyebrow": "Looking for branded Promotional Products?",
+      "heading": "We do what you Need?",
+      "body": "We ensure that the quality of our product meet up with the specification of our customers need. We want to delight and surprise our customer in a good way for our products to give 100% satisfaction in all way.",
+      "ctaLabel": "",
       "ctaHref": "/custom-orders",
       "secondaryCtaLabel": "View Portfolio Gallery",
       "secondaryCtaHref": "/gallery",
+      "videoUrl": "",
       "backgroundImageUrl": "/images/banners/midpage-custom-apparel.jpg",
       "backgroundImageAlt": "Rows of custom branded apparel ready for dispatch"
     },
