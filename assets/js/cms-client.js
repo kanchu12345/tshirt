@@ -31,7 +31,7 @@ import {
 import { resolvePath } from "./path-utils.js";
 
 const CACHE_STORAGE_KEY = "ts_cms_snapshot_cache_v1";
-const CACHE_TTL_MS = 30 * 1000;
+const CACHE_TTL_MS = 5 * 60 * 1000;
 const FIRESTORE_READ_TIMEOUT_MS = 4000;
 const MAX_UPLOAD_INPUT_BYTES = 10 * 1024 * 1024; // 10 MB pre-compression cap
 const MAX_STORAGE_BYTES = 5 * 1024 * 1024; // 5 MB Firebase Storage / PHP cap
@@ -321,6 +321,51 @@ export async function getCmsSnapshot({ forceRefresh = false } = {}) {
   const mode = getEffectiveBackendMode();
 
   if (mode === "firebase") {
+    // Storefront fast-path: render immediately from local ./data/cms.json (<150ms)
+    // and warm the cache with live Firestore data in the background so users never
+    // stare at a blank "Loading..." spinner. Admin Panel passes forceRefresh: true.
+    if (!forceRefresh) {
+      try {
+        const fastStatic = await fetchStaticCmsJson();
+        updateStatus({
+          mode: "firebase",
+          firestoreSeeded: null,
+          source: "static_json",
+          label: "Instant Load (Syncing Firebase...)",
+          updatedAt: fastStatic.updatedAt,
+          notice: null
+        });
+        writeLocalCache(fastStatic);
+
+        // Background non-blocking Firestore sync
+        withTimeout(
+          fetchFirestoreCmsSnapshot(),
+          FIRESTORE_READ_TIMEOUT_MS,
+          `Firestore background sync timed out after ${FIRESTORE_READ_TIMEOUT_MS}ms`
+        )
+          .then(({ seeded, snapshot }) => {
+            if (seeded && snapshot) {
+              updateStatus({
+                mode: "firebase",
+                firestoreSeeded: true,
+                source: "firestore",
+                label: "Firebase Live",
+                updatedAt: snapshot.updatedAt,
+                notice: null
+              });
+              writeLocalCache(snapshot);
+            }
+          })
+          .catch(() => {
+            // Keep fast static snapshot silently
+          });
+
+        return fastStatic;
+      } catch {
+        // Fall through to direct Firestore read if static JSON fails
+      }
+    }
+
     try {
       const { seeded, snapshot } = await withTimeout(
         fetchFirestoreCmsSnapshot(),
