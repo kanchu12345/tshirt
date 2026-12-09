@@ -89,6 +89,12 @@ async function initHomePage() {
                 }
               </div>
               <div class="ts-hero-panel">
+                <div class="ts-hero-doodles" aria-hidden="true">
+                  <svg class="ts-hero-doodle ts-hero-doodle--tl" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12 8 20l6 10 6-3v25h24V27l6 3 6-10-12-8-6 5h-12l-6-5Z"/></svg>
+                  <svg class="ts-hero-doodle ts-hero-doodle--tr" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 38c0-12 9-20 20-20s20 8 20 20H12Z"/><path d="M46 38c6 0 11 2 12 5H10c0-3 4-5 10-5"/></svg>
+                  <svg class="ts-hero-doodle ts-hero-doodle--bl" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="20" width="28" height="30" rx="4"/><path d="M42 26h6a6 6 0 0 1 0 12h-6"/><path d="M20 14c0-3 4-3 4 0m8 0c0-3 4-3 4 0"/></svg>
+                  <svg class="ts-hero-doodle ts-hero-doodle--br" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 24h36l-3 28H17l-3-28Z"/><path d="M24 24v-4a8 8 0 0 1 16 0v4"/></svg>
+                </div>
                 <div class="ts-hero-content">
                   ${slide.eyebrow ? `<span class="ts-hero-eyebrow">${escapeHtml(slide.eyebrow)}</span>` : ""}
                   ${idx === 0 ? `<h1 class="heading-hero">${escapeHtml(slide.title)}</h1>` : `<h2 class="heading-hero">${escapeHtml(slide.title)}</h2>`}
@@ -467,28 +473,56 @@ async function initHomePage() {
   // Bind featured product cards (swatches, Quick View, Quick Add)
   bindProductCardEvents(document.getElementById("home-featured-grid"), cms);
 
-  // Bind Hero Carousel controls
+  // Bind Hero Carousel controls (horizontal 500ms slide + 5000ms autoplay + pause on hover)
   if (slides.length > 1) {
     let currentIdx = 0;
+    const heroEl = document.querySelector(".ts-hero-desktop");
+    const trackEl = document.getElementById("ts-hero-track");
     const slideEls = Array.from(document.querySelectorAll(".ts-hero-slide"));
     const dotEls = Array.from(document.querySelectorAll("[data-hero-dot]"));
 
     const goTo = (nextIdx) => {
       currentIdx = (nextIdx + slides.length) % slides.length;
-      slideEls.forEach((el, i) => el.classList.toggle("is-active", i === currentIdx));
+      if (trackEl) {
+        trackEl.style.transform = `translateX(-${currentIdx * 100}%)`;
+      }
+      slideEls.forEach((el, i) => {
+        el.classList.remove("is-active");
+        if (i === currentIdx) {
+          void el.offsetWidth;
+          el.classList.add("is-active");
+        }
+      });
       dotEls.forEach((el, i) => el.classList.toggle("is-active", i === currentIdx));
     };
 
-    document.getElementById("ts-hero-prev")?.addEventListener("click", () => goTo(currentIdx - 1));
-    document.getElementById("ts-hero-next")?.addEventListener("click", () => goTo(currentIdx + 1));
+    let autoplayTimer = null;
+    const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+    const startAutoplay = () => {
+      if (reduceMotion) return;
+      clearInterval(autoplayTimer);
+      autoplayTimer = setInterval(() => goTo(currentIdx + 1), 5000);
+    };
+    const stopAutoplay = () => clearInterval(autoplayTimer);
+
+    document.getElementById("ts-hero-prev")?.addEventListener("click", () => {
+      goTo(currentIdx - 1);
+      startAutoplay();
+    });
+    document.getElementById("ts-hero-next")?.addEventListener("click", () => {
+      goTo(currentIdx + 1);
+      startAutoplay();
+    });
     dotEls.forEach((btn) => {
-      btn.addEventListener("click", () => goTo(Number(btn.getAttribute("data-hero-dot"))));
+      btn.addEventListener("click", () => {
+        goTo(Number(btn.getAttribute("data-hero-dot")));
+        startAutoplay();
+      });
     });
 
-    const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
-    if (!reduceMotion) {
-      setInterval(() => goTo(currentIdx + 1), 6500);
-    }
+    heroEl?.addEventListener("mouseenter", stopAutoplay);
+    heroEl?.addEventListener("mouseleave", startAutoplay);
+    startAutoplay();
   }
 
   // Bind FAQ accordions

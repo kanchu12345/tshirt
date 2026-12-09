@@ -536,26 +536,19 @@
 }
 
 .ts-hero-track {
-  position: relative;
+  display: flex;
   height: 500px;
+  transition: transform 500ms cubic-bezier(0.25, 0.8, 0.25, 1);
+  will-change: transform;
 }
 
 .ts-hero-slide {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 450ms var(--ease-out-expo);
-  display: block;
+  position: relative;
+  flex: 0 0 100%;
+  width: 100%;
   height: 500px;
   overflow: hidden;
   background: var(--ts-gray-hero, #ECECEC);
-}
-
-.ts-hero-slide.is-active {
-  position: relative;
-  opacity: 1;
-  pointer-events: auto;
 }
 
 /* Split-panel photo half */
@@ -581,6 +574,131 @@
   height: 100%;
   object-fit: cover;
   object-position: center;
+  transform: scale(1);
+}
+
+.ts-hero-slide.is-active .ts-hero-bg {
+  animation: tsHeroKenBurns 6.5s ease-out forwards;
+}
+
+@keyframes tsHeroKenBurns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.07);
+  }
+}
+
+@keyframes tsHeroFadeInUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes tsHeroDoodleFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(var(--doodle-rot, 0deg));
+  }
+  50% {
+    transform: translateY(-6px) rotate(var(--doodle-rot, 0deg));
+  }
+}
+
+.ts-hero-doodles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  color: rgba(0, 0, 0, 0.72);
+}
+
+.ts-hero-doodle {
+  position: absolute;
+  width: 58px;
+  height: 58px;
+  opacity: 0.78;
+  animation: tsHeroDoodleFloat 5.5s ease-in-out infinite;
+}
+
+.ts-hero-doodle--tl {
+  top: 28px;
+  left: 112px;
+  --doodle-rot: -10deg;
+}
+
+.ts-hero-doodle--tr {
+  top: 32px;
+  right: 48px;
+  --doodle-rot: 12deg;
+  animation-delay: 0.8s;
+}
+
+.ts-hero-doodle--bl {
+  bottom: 34px;
+  left: 96px;
+  --doodle-rot: -8deg;
+  animation-delay: 1.4s;
+}
+
+.ts-hero-doodle--br {
+  bottom: 30px;
+  right: 52px;
+  --doodle-rot: 9deg;
+  animation-delay: 2s;
+}
+
+.ts-hero-slide--flipped .ts-hero-doodle--tl {
+  left: 48px;
+}
+
+.ts-hero-slide--flipped .ts-hero-doodle--tr {
+  right: 112px;
+}
+
+.ts-hero-slide--flipped .ts-hero-doodle--bl {
+  left: 52px;
+}
+
+.ts-hero-slide--flipped .ts-hero-doodle--br {
+  right: 96px;
+}
+
+.ts-hero-slide.is-active .ts-hero-eyebrow {
+  animation: tsHeroFadeInUp 500ms ease-out 80ms both;
+}
+
+.ts-hero-slide.is-active .ts-hero-content h1,
+.ts-hero-slide.is-active .ts-hero-content h2.heading-hero {
+  animation: tsHeroFadeInUp 540ms ease-out 160ms both;
+}
+
+.ts-hero-slide.is-active .ts-hero-content p {
+  animation: tsHeroFadeInUp 540ms ease-out 260ms both;
+}
+
+.ts-hero-slide.is-active .ts-hero-actions {
+  animation: tsHeroFadeInUp 540ms ease-out 360ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ts-hero-track {
+    transition: none;
+  }
+  .ts-hero-slide.is-active .ts-hero-bg,
+  .ts-hero-doodle,
+  .ts-hero-slide.is-active .ts-hero-eyebrow,
+  .ts-hero-slide.is-active .ts-hero-content h1,
+  .ts-hero-slide.is-active .ts-hero-content h2.heading-hero,
+  .ts-hero-slide.is-active .ts-hero-content p,
+  .ts-hero-slide.is-active .ts-hero-actions {
+    animation: none;
+  }
 }
 
 /* Split-panel lime-green content half with angled light-blue stripe */
