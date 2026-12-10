@@ -80,7 +80,8 @@ export function addToCart({
   imageUrl
 }) {
   if (!product || !product.slug) return [];
-  const qty = Math.max(1, Math.round(Number(quantity) || 1));
+  const maxAllowed = Number(product.maxOrderQty) > 0 ? Number(product.maxOrderQty) : Infinity;
+  const qty = Math.min(maxAllowed, Math.max(1, Math.round(Number(quantity) || 1)));
   const chosenColor = color || product.colors?.[0]?.name || "Standard";
   const chosenSize = size || product.sizes?.[2] || product.sizes?.[0] || "M";
   const colorObj = (product.colors || []).find((c) => c.name === chosenColor);
@@ -91,11 +92,19 @@ export function addToCart({
   const idx = items.findIndex((i) => i.key === key);
 
   if (idx >= 0) {
+    const combined = (Number(items[idx].quantity) || 1) + qty;
+    const capped = Math.min(maxAllowed, combined);
     items[idx] = {
       ...items[idx],
-      quantity: (Number(items[idx].quantity) || 1) + qty,
+      quantity: capped,
+      maxOrderQty: Number(product.maxOrderQty) > 0 ? Number(product.maxOrderQty) : undefined,
       imageUrl: resolvedImage || items[idx].imageUrl
     };
+    if (combined > maxAllowed) {
+      writeCartItems(items);
+      showToast(`Maximum order limit (${maxAllowed} pcs) reached for ${product.title}`, "info");
+      return items;
+    }
   } else {
     items.push({
       key,
@@ -106,6 +115,7 @@ export function addToCart({
       color: chosenColor,
       size: chosenSize,
       quantity: qty,
+      maxOrderQty: Number(product.maxOrderQty) > 0 ? Number(product.maxOrderQty) : undefined,
       unitPriceLkr: Number(product.startingPriceLkr) || 0,
       gsm: product.gsm || "",
       fabric: product.fabric || "",
@@ -124,7 +134,14 @@ export function updateCartItemQty(key, nextQty) {
   if (qty <= 0) {
     return removeCartItem(key);
   }
-  const updated = items.map((item) => (item.key === key ? { ...item, quantity: qty } : item));
+  const updated = items.map((item) => {
+    if (item.key !== key) return item;
+    const cap = Number(item.maxOrderQty) > 0 ? Number(item.maxOrderQty) : Infinity;
+    if (qty > cap) {
+      showToast(`Maximum order quantity is ${cap} pcs.`, "info");
+    }
+    return { ...item, quantity: Math.min(cap, qty) };
+  });
   writeCartItems(updated);
   return updated;
 }
@@ -198,7 +215,7 @@ export function renderProductCard(product, cms, { showCategoryName = true } = {}
           />
         </a>
         ${product.badge ? `<span class="ts-product-card__badge">${escapeHtml(product.badge)}</span>` : ""}
-        ${product.moq ? `<span class="ts-product-card__moq">MOQ ${escapeHtml(product.moq)}</span>` : ""}
+        ${Number(product.moq) > 0 ? `<span class="ts-product-card__moq">MOQ ${escapeHtml(product.moq)}</span>` : ""}
       </div>
       <div class="ts-product-card__body">
         <div class="ts-product-card__meta">
@@ -455,7 +472,8 @@ export function openQuickView(product, cms, initialColorIdx = 0) {
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             ${product.badge ? `<span class="admin-badge admin-badge--new">${escapeHtml(product.badge)}</span>` : ""}
             ${product.gsm ? `<span class="font-mono text-muted" style="font-size:0.78rem;">${escapeHtml(product.gsm)}</span>` : ""}
-            ${product.moq ? `<span class="font-mono text-muted" style="font-size:0.78rem;">MOQ ${escapeHtml(product.moq)} pcs</span>` : ""}
+            ${Number(product.moq) > 0 ? `<span class="font-mono text-muted" style="font-size:0.78rem;">MOQ ${escapeHtml(product.moq)} pcs</span>` : ""}
+            ${Number(product.maxOrderQty) > 0 ? `<span class="font-mono text-muted" style="font-size:0.78rem;">Max ${escapeHtml(product.maxOrderQty)} pcs</span>` : ""}
           </div>
           <h3 class="heading-h3">${escapeHtml(product.title)}</h3>
           <div class="font-mono" style="font-size:1.35rem;font-weight:800;color:var(--bb-cobalt);">${escapeHtml(formatLkr(product.startingPriceLkr, symbol))}</div>
@@ -524,16 +542,18 @@ export function openQuickView(product, cms, initialColorIdx = 0) {
         render();
       });
     });
+    const maxQ = Number(product.maxOrderQty) > 0 ? Number(product.maxOrderQty) : Infinity;
     body.querySelector("#qv-dec")?.addEventListener("click", () => {
       qty = Math.max(1, qty - 1);
       render();
     });
     body.querySelector("#qv-inc")?.addEventListener("click", () => {
-      qty += 1;
+      qty = Math.min(maxQ, qty + 1);
       render();
     });
     body.querySelector("#qv-qty")?.addEventListener("change", (e) => {
-      qty = Math.max(1, Number(e.target.value) || 1);
+      qty = Math.min(maxQ, Math.max(1, Number(e.target.value) || 1));
+      render();
     });
     body.querySelector("#qv-size-guide-btn")?.addEventListener("click", () => {
       openSizeGuideModal(cms);

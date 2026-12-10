@@ -143,7 +143,8 @@ async function initProductPage() {
 
               <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:14px;margin-top:14px;">
                 <span class="font-mono" style="font-size:1.75rem;font-weight:800;color:var(--bb-cobalt);">${escapeHtml(formatLkr(product.startingPriceLkr, symbol))}</span>
-                ${product.moq ? `<span class="font-mono text-muted" style="font-size:0.85rem;">Custom MOQ: ${escapeHtml(product.moq)} pcs</span>` : ""}
+                ${Number(product.moq) > 0 ? `<span class="font-mono text-muted" style="font-size:0.85rem;">Min Order: ${escapeHtml(product.moq)} pcs</span>` : ""}
+                ${Number(product.maxOrderQty) > 0 ? `<span class="font-mono text-muted" style="font-size:0.85rem;">Max Order: ${escapeHtml(product.maxOrderQty)} pcs</span>` : ""}
               </div>
 
               <p class="text-secondary" style="margin:14px 0 0;line-height:1.65;">${escapeHtml(product.description || product.shortDescription || "")}</p>
@@ -218,7 +219,8 @@ async function initProductPage() {
                 <tbody>
                   <tr><th>Fabric</th><td>${escapeHtml(product.fabric || "—")}</td></tr>
                   <tr><th>Weight / GSM</th><td class="font-mono">${escapeHtml(product.gsm || "—")}</td></tr>
-                  <tr><th>Minimum Custom Order</th><td class="font-mono">${escapeHtml(product.moq ? `${product.moq} pieces` : "15 pieces")}</td></tr>
+                  ${Number(product.moq) > 0 ? `<tr><th>Minimum Order Qty</th><td class="font-mono">${escapeHtml(product.moq)} pieces</td></tr>` : ""}
+                  ${Number(product.maxOrderQty) > 0 ? `<tr><th>Maximum Order Qty</th><td class="font-mono">${escapeHtml(product.maxOrderQty)} pieces</td></tr>` : ""}
                   <tr><th>Branding Options</th><td>${escapeHtml((product.printMethods || []).join(", ") || "Screen Printing, DTF, Embroidery")}</td></tr>
                   <tr><th>Available Sizes</th><td>${escapeHtml(sizes.join(", "))}</td></tr>
                   <tr><th>Dispatch &amp; Pickup</th><td>${escapeHtml(s.address || "Homagama, Sri Lanka")} · ${escapeHtml(s.shipping?.colomboTimeline || "1-2 days")}</td></tr>
@@ -272,16 +274,18 @@ async function initProductPage() {
       });
     });
 
+    const maxQ = Number(product.maxOrderQty) > 0 ? Number(product.maxOrderQty) : Infinity;
     document.getElementById("pdp-dec")?.addEventListener("click", () => {
       quantity = Math.max(1, quantity - 1);
       render();
     });
     document.getElementById("pdp-inc")?.addEventListener("click", () => {
-      quantity += 1;
+      quantity = Math.min(maxQ, quantity + 1);
       render();
     });
     document.getElementById("pdp-qty")?.addEventListener("change", (e) => {
-      quantity = Math.max(1, Number(e.target.value) || 1);
+      quantity = Math.min(maxQ, Math.max(1, Number(e.target.value) || 1));
+      render();
     });
     document.getElementById("pdp-size-guide")?.addEventListener("click", () => {
       openSizeGuideModal(cms);

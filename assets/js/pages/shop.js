@@ -57,12 +57,22 @@ async function initShopPage() {
       list = list.filter((p) => p.categorySlug === state.category);
     }
     if (state.style) {
-      const needle = state.style.toLowerCase().replace(/-/g, " ");
-      const matched = list.filter((p) => {
-        const hay = `${p.title} ${p.shortDescription || ""} ${p.description || ""} ${p.fabric || ""}`.toLowerCase();
-        return hay.includes(needle) || needle.split(" ").some((w) => w.length > 3 && hay.includes(w));
+      const targetSlug = state.style.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+      const needle = state.style.toLowerCase().replace(/-/g, " ").trim();
+      const exactSub = list.filter((p) => {
+        if (!p.subcategory) return false;
+        const pSubSlug = String(p.subcategory).toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+        return pSubSlug === targetSlug || String(p.subcategory).toLowerCase().trim() === needle;
       });
-      if (matched.length > 0) list = matched;
+      if (exactSub.length > 0) {
+        list = exactSub;
+      } else {
+        const matched = list.filter((p) => {
+          const hay = `${p.title} ${p.subcategory || ""} ${p.shortDescription || ""} ${p.description || ""} ${p.fabric || ""}`.toLowerCase();
+          return hay.includes(needle) || needle.split(" ").some((w) => w.length > 3 && hay.includes(w));
+        });
+        if (matched.length > 0) list = matched;
+      }
     }
     if (state.printMethod) {
       list = list.filter(
