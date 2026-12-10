@@ -136,7 +136,8 @@ function injectEditorStyles() {
     body.ts-ve-active { padding-top: 52px !important; min-width: 1120px; overflow-x: auto; }
     body.ts-ve-active .ts-hero-desktop { display: block !important; }
     body.ts-ve-active .ts-hero-mobile { display: none !important; }
-    body.ts-ve-active .ts-cat-nav-bar { display: block !important; }
+    body.ts-ve-active .ts-carnage-nav { display: flex !important; }
+    body.ts-ve-active .ts-header__inner { height: 76px !important; }
     body.ts-ve-active .ts-menu-toggle { display: none !important; }
     body.ts-ve-active .ts-welcome-trio { grid-template-columns: 1fr 1.25fr 1fr !important; }
     body.ts-ve-active .ts-trust-grid { grid-template-columns: repeat(3, 1fr) !important; }

@@ -50,11 +50,103 @@ async function initShopPage() {
     window.history.replaceState({}, "", nextUrl);
   }
 
+  // Top-Level Collection Groups (Sublimation T-shirts, Corporate T-shirts, Caps & Gifts, Men, Women)
+  const uniqueSubs = (arr) => Array.from(new Set(arr.filter(Boolean)));
+  const COLLECTION_GROUPS = {
+    "sublimation-t-shirts": {
+      name: "Sublimation T-Shirts & Team Sportswear",
+      description:
+        "Full-colour sublimation printed T-shirts, breathable micromesh team jerseys, wetlook athletic tees, and club sportswear manufactured in Homagama.",
+      slugs: ["sublimation-t-shirts", "sportswear", "t-shirts"],
+      subcategories: uniqueSubs([
+        ...(categories.find((c) => c.slug === "sportswear")?.subcategories || []),
+        "Wetlook",
+        "Single Jersey"
+      ])
+    },
+    "corporate-t-shirts": {
+      name: "Corporate T-Shirts & Polo Uniforms",
+      description:
+        "19-colour 220 GSM cotton-poly pique polo shirts, combed cotton crew necks, heavyweight oversized tees, and corporate staff uniforms.",
+      slugs: [
+        "corporate-t-shirts",
+        "polo-shirts",
+        "t-shirts",
+        "corporate-uniforms",
+        "hoodies-sweatshirts"
+      ],
+      subcategories: uniqueSubs([
+        ...(categories.find((c) => c.slug === "polo-shirts")?.subcategories || []),
+        ...(categories.find((c) => c.slug === "t-shirts")?.subcategories || []),
+        ...(categories.find((c) => c.slug === "corporate-uniforms")?.subcategories || []).slice(0, 3)
+      ])
+    },
+    men: {
+      name: "Men's Apparel Collection",
+      description:
+        "Crew neck single jersey T-shirts, 19-colour corporate pique polos, heavyweight oversized fits, hoodies, and athletic wear manufactured in Homagama.",
+      slugs: [
+        "men",
+        "t-shirts",
+        "polo-shirts",
+        "hoodies-sweatshirts",
+        "sportswear",
+        "corporate-uniforms"
+      ],
+      subcategories: uniqueSubs([
+        ...(categories.find((c) => c.slug === "t-shirts")?.subcategories || []),
+        ...(categories.find((c) => c.slug === "polo-shirts")?.subcategories || []).slice(0, 2),
+        ...(categories.find((c) => c.slug === "hoodies-sweatshirts")?.subcategories || []).slice(0, 1),
+        ...(categories.find((c) => c.slug === "sportswear")?.subcategories || []).slice(0, 1)
+      ])
+    },
+    women: {
+      name: "Women's Apparel Collection",
+      description:
+        "Everyday combed cotton crew necks, smart collared pique polos, cozy brushed fleece hoodies, and custom team uniforms.",
+      slugs: [
+        "women",
+        "t-shirts",
+        "polo-shirts",
+        "hoodies-sweatshirts",
+        "sportswear",
+        "corporate-uniforms"
+      ],
+      subcategories: uniqueSubs([
+        ...(categories.find((c) => c.slug === "t-shirts")?.subcategories || []),
+        ...(categories.find((c) => c.slug === "polo-shirts")?.subcategories || []).slice(0, 2),
+        ...(categories.find((c) => c.slug === "hoodies-sweatshirts")?.subcategories || []).slice(0, 1),
+        ...(categories.find((c) => c.slug === "sportswear")?.subcategories || []).slice(0, 1)
+      ])
+    },
+    "caps-gifts": {
+      name: "Caps & Corporate Gift Items",
+      description:
+        "Embroidered 6-panel cotton twill caps, promotional headwear, canvas tote bags, stainless flasks, and custom corporate merchandise.",
+      slugs: ["caps-gifts", "caps", "gift-items"],
+      subcategories: uniqueSubs([
+        ...(categories.find((c) => c.slug === "caps")?.subcategories || []),
+        ...(categories.find((c) => c.slug === "gift-items")?.subcategories || [])
+      ])
+    }
+  };
+
   function getFilteredProducts() {
     let list = [...allProducts];
 
     if (state.category) {
-      list = list.filter((p) => p.categorySlug === state.category);
+      const group = COLLECTION_GROUPS[state.category];
+      if (group) {
+        const allowed = new Set(group.slugs);
+        list = list.filter((p) => allowed.has(p.categorySlug));
+      } else if (state.category === "corporate-uniforms") {
+        const withPolos = list.filter(
+          (p) => p.categorySlug === "corporate-uniforms" || p.categorySlug === "polo-shirts"
+        );
+        list = withPolos.length > 0 ? withPolos : list.filter((p) => p.categorySlug === state.category);
+      } else {
+        list = list.filter((p) => p.categorySlug === state.category);
+      }
     }
     if (state.style) {
       const targetSlug = state.style.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
@@ -115,6 +207,17 @@ async function initShopPage() {
 
   function render() {
     let activeCat = categories.find((c) => c.slug === state.category) || null;
+    if (!activeCat && state.category && COLLECTION_GROUPS[state.category]) {
+      const grp = COLLECTION_GROUPS[state.category];
+      activeCat = {
+        id: `group-${state.category}`,
+        slug: state.category,
+        name: grp.name,
+        description: grp.description,
+        imageUrl: "",
+        subcategories: grp.subcategories || []
+      };
+    }
     if (!activeCat && state.category) {
       const navMatch = (cms.navigation?.mainCategories || []).find((m) => m.slug === state.category);
       if (navMatch) {

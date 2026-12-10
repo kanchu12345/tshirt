@@ -102,12 +102,247 @@ function renderAnnouncementBar(cms) {
   `;
 }
 
+/**
+ * Builds the Single-Row Top Menu + Carnage-Style Full-Width Visual Mega-Menu Tabs
+ * matching kanduratatshirts.lk (Home, Sublimation T-shirts, Corporate T-shirts + Caps & Gifts)
+ * automatically synced from live CMS categories & products!
+ */
+function buildCarnageMegaMenuTabs(cms) {
+  const activeCats = [...(cms.categories || [])]
+    .filter((c) => c && c.slug && c.isVisible !== false)
+    .sort((a, b) => (Number(a.displayOrder) || 99) - (Number(b.displayOrder) || 99));
+
+  const catMap = new Map(activeCats.map((c) => [c.slug, c]));
+  const allProducts = (cms.products || []).filter((p) => p && p.isVisible !== false);
+
+  const toSubSlug = (s) =>
+    String(s || "")
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+
+  const findCatImg = (slug, fallback) => catMap.get(slug)?.imageUrl || fallback;
+  const findProdImg = (catSlug, fallback) => {
+    const p = allProducts.find((item) => item.categorySlug === catSlug && (item.colors?.[0]?.imageUrl || item.imageUrl));
+    return p?.colors?.[0]?.imageUrl || p?.imageUrl || findCatImg(catSlug, fallback);
+  };
+
+  const subsFromCat = (catSlug) => {
+    const cat = catMap.get(catSlug);
+    if (!cat) return [];
+    const subs = Array.isArray(cat.subcategories) ? cat.subcategories.filter(Boolean) : [];
+    return subs.map((subLabel) => ({
+      label: subLabel,
+      href: `/shop/${cat.slug}?style=${toSubSlug(subLabel)}`
+    }));
+  };
+
+  // Standard slugs rolled into the top-level menu pillars
+  const groupedSlugs = new Set([
+    "home",
+    "sublimation-t-shirts",
+    "corporate-t-shirts",
+    "t-shirts",
+    "polo-shirts",
+    "hoodies-sweatshirts",
+    "corporate-uniforms",
+    "sportswear",
+    "caps",
+    "gift-items",
+    "caps-gifts",
+    "men",
+    "women"
+  ]);
+
+  const corporateExploreLinks = [
+    ...subsFromCat("t-shirts").slice(0, 3),
+    ...subsFromCat("polo-shirts").slice(0, 3),
+    ...subsFromCat("corporate-uniforms").slice(0, 2),
+    { label: "Shop All Corporate", href: "/shop/corporate-t-shirts", isStrong: true }
+  ];
+
+  const sublimationExploreLinks = [
+    ...subsFromCat("sportswear"),
+    { label: "Wetlook Crew Neck Tees", href: "/shop/t-shirts?style=wetlook" },
+    { label: "Shop All Sublimation", href: "/shop/sublimation-t-shirts", isStrong: true }
+  ];
+
+  const tabs = [
+    {
+      id: "tab-home",
+      label: "HOME",
+      slug: "home",
+      href: "/",
+      hasDropdown: false
+    },
+    {
+      id: "tab-sublimation",
+      label: "SUBLIMATION T-SHIRTS",
+      slug: "sublimation-t-shirts",
+      href: "/shop/sublimation-t-shirts",
+      hasDropdown: true,
+      columns: [
+        {
+          heading: "Featured",
+          links: [
+            { label: "All Sublimation T-Shirts", href: "/shop/sublimation-t-shirts" },
+            { label: "Sublimation Team Jerseys", href: "/shop/sportswear?style=sublimation-jerseys" },
+            { label: "Wetlook & Dry-Fit Tees", href: "/shop/t-shirts?style=wetlook" },
+            { label: "Custom Team Kit Quote", href: "/get-a-quote" }
+          ]
+        },
+        {
+          heading: "Explore Styles",
+          links: sublimationExploreLinks
+        }
+      ],
+      cards: [
+        {
+          title: "Sublimation Team Jerseys",
+          subtitle: "Full-Colour Breathable Micromesh",
+          imageUrl: findCatImg("sportswear", "/images/tshirt-lk/cat-jersey.jpg"),
+          href: "/shop/sublimation-t-shirts"
+        },
+        {
+          title: "Wetlook & Athletic Wear",
+          subtitle: "Custom Printed for Clubs & Events",
+          imageUrl: findProdImg("sportswear", "/images/tshirt-lk/cat-sportswear.jpg"),
+          href: "/shop/sportswear"
+        }
+      ]
+    },
+    {
+      id: "tab-corporate",
+      label: "CORPORATE T-SHIRTS",
+      slug: "corporate-t-shirts",
+      href: "/shop/corporate-t-shirts",
+      hasDropdown: true,
+      columns: [
+        {
+          heading: "Featured",
+          links: [
+            { label: "19-Colour Pique Polos", href: "/shop/polo-shirts" },
+            { label: "Single Jersey Crew Necks", href: "/shop/t-shirts?style=single-jersey" },
+            { label: "Heavyweight Oversized Tees", href: "/shop/t-shirts?style=oversized" },
+            { label: "Office & Staff Uniforms", href: "/shop/corporate-uniforms" },
+            { label: "Request Bulk Quote", href: "/get-a-quote" }
+          ]
+        },
+        {
+          heading: "Explore Styles",
+          links: corporateExploreLinks
+        }
+      ],
+      cards: [
+        {
+          title: "19-Colour Corporate Polos",
+          subtitle: "220 GSM Pique · Precision Embroidery",
+          imageUrl: findProdImg("polo-shirts", "/images/tshirt-lk/polo-midnight-navy.jpg"),
+          href: "/shop/polo-shirts"
+        },
+        {
+          title: "Crew Neck Tees & Uniforms",
+          subtitle: "180–240 GSM Combed Cotton & Workwear",
+          imageUrl: findCatImg("corporate-uniforms", "/images/tshirt-lk/cat-uniform.jpg"),
+          href: "/shop/corporate-t-shirts"
+        }
+      ]
+    },
+    {
+      id: "tab-caps-gifts",
+      label: "CAPS & GIFTS",
+      slug: "caps-gifts",
+      href: "/shop/caps-gifts",
+      hasDropdown: true,
+      columns: [
+        {
+          heading: catMap.get("caps")?.name || "Headwear & Caps",
+          links: [
+            { label: "All Embroidered Caps", href: "/shop/caps" },
+            ...subsFromCat("caps")
+          ]
+        },
+        {
+          heading: catMap.get("gift-items")?.name || "Promotional Gifts",
+          links: [
+            { label: "All Corporate Gift Items", href: "/shop/gift-items" },
+            ...subsFromCat("gift-items"),
+            { label: "Shop All Caps & Gifts", href: "/shop/caps-gifts", isStrong: true }
+          ]
+        }
+      ],
+      cards: [
+        {
+          title: "Embroidered Twill Caps",
+          subtitle: "6-Panel, Trucker & Event Headwear",
+          imageUrl: findCatImg("caps", "/images/tshirt-lk/cat-caps.jpg"),
+          href: "/shop/caps"
+        },
+        {
+          title: "Branded Corporate Gifts",
+          subtitle: "Tote Bags, Flasks, Mugs & Merch",
+          imageUrl: findCatImg("gift-items", "/images/categories/gift-items.jpg"),
+          href: "/shop/gift-items"
+        }
+      ]
+    }
+  ];
+
+  // Append any extra custom top-level categories the Admin adds in Admin Studio!
+  activeCats
+    .filter((c) => !groupedSlugs.has(c.slug))
+    .forEach((customCat) => {
+      const customSubs = subsFromCat(customCat.slug);
+      tabs.push({
+        id: customCat.id || `tab-${customCat.slug}`,
+        label: String(customCat.name || customCat.slug).toUpperCase(),
+        slug: customCat.slug,
+        href: `/shop/${customCat.slug}`,
+        hasDropdown: true,
+        columns: [
+          {
+            heading: "Featured",
+            links: [
+              { label: `All ${customCat.name}`, href: `/shop/${customCat.slug}`, isStrong: true },
+              { label: "Custom Bulk Quote", href: "/get-a-quote" }
+            ]
+          },
+          ...(customSubs.length > 0
+            ? [
+                {
+                  heading: "Explore Styles",
+                  links: customSubs
+                }
+              ]
+            : [])
+        ],
+        cards: [
+          {
+            title: customCat.name,
+            subtitle: customCat.description ? String(customCat.description).slice(0, 52) : "Explore Collection",
+            imageUrl: customCat.imageUrl || "/images/tshirt-lk/cat-tshirts.jpg",
+            href: `/shop/${customCat.slug}`
+          },
+          {
+            title: "Custom Branding & Bulk Orders",
+            subtitle: "Screen Print, DTF & Embroidery",
+            imageUrl: findProdImg(customCat.slug, customCat.imageUrl || "/images/tshirt-lk/cat-polo.jpg"),
+            href: "/custom-orders"
+          }
+        ]
+      });
+    });
+
+  return tabs;
+}
+
 function renderHeader(cms) {
   const host = document.getElementById("ts-header");
   if (!host) return;
   const s = cms.siteSettings || {};
   const nav = cms.navigation || {};
-  const mainCategories = (nav.mainCategories || []).filter((c) => c.isVisible !== false);
+  const megaTabs = buildCarnageMegaMenuTabs(cms);
   const ctaLabel = nav.ctaButton?.label || s.headerCtaText || "";
   const ctaHref = resolveRouteHref(nav.ctaButton?.href || s.headerCtaHref || "/custom-orders");
   const { count, subtotalLkr } = getCartTotals();
@@ -126,6 +361,82 @@ function renderHeader(cms) {
           </a>
         </div>
 
+        <!-- Carnage-Style Single-Row Inline Desktop Navigation + Full-Width Visual Mega-Menu -->
+        <nav class="ts-carnage-nav" aria-label="Primary Categories">
+          <ul class="ts-carnage-menu">
+            ${megaTabs
+              .map((tab) => {
+                const tabHref = resolveRouteHref(tab.href);
+                const hasMenu = tab.hasDropdown !== false && Array.isArray(tab.columns) && tab.columns.length > 0;
+                return `
+                  <li class="ts-carnage-item" data-nav-cat="${escapeHtml(tab.slug)}">
+                    <a href="${escapeHtml(tabHref)}" class="ts-carnage-trigger">
+                      <span>${escapeHtml(tab.label)}</span>
+                      ${
+                        hasMenu
+                          ? `<svg class="ts-carnage-chevron" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.75 6 6.25l4.5-4.5"/></svg>`
+                          : ""
+                      }
+                    </a>
+
+                    ${
+                      hasMenu
+                        ? `
+                        <div class="ts-carnage-mega" role="region" aria-label="${escapeHtml(tab.label)} Menu">
+                          <div class="container-page ts-carnage-mega__inner">
+                            <div class="ts-carnage-mega__columns">
+                              ${(tab.columns || [])
+                                .map(
+                                  (col) => `
+                                  <div class="ts-carnage-mega__col">
+                                    <span class="ts-carnage-mega__heading">${escapeHtml(col.heading)}</span>
+                                    <ul class="ts-carnage-mega__list">
+                                      ${(col.links || [])
+                                        .map(
+                                          (lnk) => `
+                                          <li>
+                                            <a href="${escapeHtml(resolveRouteHref(lnk.href))}" class="ts-carnage-mega__link ${lnk.isStrong ? "ts-carnage-mega__link--strong" : ""}">
+                                              <span>${escapeHtml(lnk.label)}</span>
+                                              ${lnk.isStrong ? `<span aria-hidden="true">→</span>` : ""}
+                                            </a>
+                                          </li>`
+                                        )
+                                        .join("")}
+                                    </ul>
+                                  </div>`
+                                )
+                                .join("")}
+                            </div>
+
+                            <div class="ts-carnage-mega__cards">
+                              ${(tab.cards || [])
+                                .slice(0, 2)
+                                .map(
+                                  (card) => `
+                                  <a href="${escapeHtml(resolveRouteHref(card.href))}" class="ts-carnage-card">
+                                    <div class="ts-carnage-card__media">
+                                      <img src="${escapeHtml(resolveAssetUrl(card.imageUrl))}" alt="${escapeHtml(card.title)}" loading="lazy" />
+                                      <div class="ts-carnage-card__scrim" aria-hidden="true"></div>
+                                      <div class="ts-carnage-card__caption">
+                                        <strong class="ts-carnage-card__title">${escapeHtml(card.title)}</strong>
+                                        ${card.subtitle ? `<span class="ts-carnage-card__sub">${escapeHtml(card.subtitle)}</span>` : ""}
+                                      </div>
+                                    </div>
+                                  </a>`
+                                )
+                                .join("")}
+                            </div>
+                          </div>
+                        </div>`
+                        : ""
+                    }
+                  </li>
+                `;
+              })
+              .join("")}
+          </ul>
+        </nav>
+
         <div class="ts-header__actions">
           <button type="button" class="btn-icon" id="ts-search-toggle" aria-label="Search products" aria-expanded="false">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
@@ -142,57 +453,6 @@ function renderHeader(cms) {
               ? `<a href="${escapeHtml(ctaHref)}" class="btn btn-primary ts-header-cta" data-cms-path="siteSettings.headerCtaText" data-cms-label="Top Right Header Button Text">${escapeHtml(ctaLabel)}</a>`
               : ""
           }
-        </div>
-      </div>
-
-      <!-- 2nd-Tier Horizontal Category Navigation Bar (tshirt.lk Parity) -->
-      <div class="ts-cat-nav-bar">
-        <div class="container-page">
-          <nav class="ts-desktop-nav" aria-label="Primary Categories">
-            ${mainCategories
-              .map((cat) => {
-                const subs = Array.isArray(cat.subcategories) ? cat.subcategories : [];
-                const catHref = resolveRouteHref(cat.href || `/shop/${cat.slug}`);
-                return `
-                  <div class="ts-nav-item" data-nav-cat="${escapeHtml(cat.id || cat.slug)}">
-                    <a href="${escapeHtml(catHref)}" class="ts-nav-trigger">
-                      <span>${escapeHtml(cat.label)}</span>
-                      ${
-                        subs.length > 0
-                          ? `<svg class="ts-nav-chevron" viewBox="0 0 12 8" fill="currentColor" aria-hidden="true"><path d="M1 1.5L6 6.5L11 1.5H1Z"/></svg>`
-                          : ""
-                      }
-                    </a>
-                    ${
-                      subs.length > 0
-                        ? `
-                        <div class="ts-mega-dropdown">
-                          <a href="${escapeHtml(catHref)}" class="ts-mega-all-link">
-                            <span>All ${escapeHtml(cat.label)}</span>
-                            <span aria-hidden="true">→</span>
-                          </a>
-                          <div class="ts-mega-sep"></div>
-                          <ul class="ts-mega-list">
-                            ${subs
-                              .map(
-                                (sub) => `
-                                <li>
-                                  <a href="${escapeHtml(resolveRouteHref(sub.href || `/shop/${cat.slug}?style=${sub.slug}`))}" class="ts-mega-sublink">
-                                    <span class="ts-mega-dot" aria-hidden="true"></span>
-                                    <span>${escapeHtml(sub.label)}</span>
-                                  </a>
-                                </li>`
-                              )
-                              .join("")}
-                          </ul>
-                        </div>`
-                        : ""
-                    }
-                  </div>
-                `;
-              })
-              .join("")}
-          </nav>
         </div>
       </div>
 
@@ -216,6 +476,35 @@ function renderHeader(cms) {
   };
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
+
+  // Smooth keyboard & hover mega-menu accessibility
+  const navItems = host.querySelectorAll(".ts-carnage-item");
+  let closeTimer = null;
+  navItems.forEach((item) => {
+    item.addEventListener("mouseenter", () => {
+      if (closeTimer) clearTimeout(closeTimer);
+      navItems.forEach((other) => {
+        if (other !== item) other.classList.remove("is-open");
+      });
+      item.classList.add("is-open");
+    });
+    item.addEventListener("mouseleave", () => {
+      closeTimer = setTimeout(() => {
+        item.classList.remove("is-open");
+      }, 110);
+    });
+    item.addEventListener("focusin", () => {
+      navItems.forEach((other) => {
+        if (other !== item) other.classList.remove("is-open");
+      });
+      item.classList.add("is-open");
+    });
+    item.addEventListener("focusout", (e) => {
+      if (!item.contains(e.relatedTarget)) {
+        item.classList.remove("is-open");
+      }
+    });
+  });
 
   // Search toggle
   const searchToggle = document.getElementById("ts-search-toggle");
@@ -356,7 +645,7 @@ function renderOverlays(cms) {
   }
   const s = cms.siteSettings || {};
   const nav = cms.navigation || {};
-  const mainCategories = (nav.mainCategories || []).filter((c) => c.isVisible !== false);
+  const megaTabs = buildCarnageMegaMenuTabs(cms);
   const utilityLinks = Array.isArray(nav.utilityLinks) ? nav.utilityLinks : [];
   const waHref =
     s.whatsappUrl ||
@@ -383,27 +672,57 @@ function renderOverlays(cms) {
           <div style="margin-bottom:16px;">
             <a href="${escapeHtml(resolveRouteHref(nav.ctaButton?.href || "/custom-orders"))}" class="btn btn-primary btn-block">${escapeHtml(nav.ctaButton?.label || s.headerCtaText || "Get a Quote")}</a>
           </div>
-          <p style="font-size:0.75rem;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-muted);margin:0 0 8px;">Categories</p>
-          <div style="display:flex;flex-direction:column;gap:4px;margin-bottom:20px;">
-            ${mainCategories
-              .map(
-                (cat) => `
-                <details style="border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 10px;">
-                  <summary style="cursor:pointer;min-height:40px;display:flex;align-items:center;justify-content:space-between;font-family:var(--font-display);font-weight:700;font-size:0.9rem;">
-                    <span>${escapeHtml(cat.label)}</span>
-                    <span style="color:var(--bb-cobalt);">+</span>
+          <p style="font-size:0.75rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);margin:0 0 8px;">Shop Collections</p>
+          <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:22px;">
+            ${megaTabs
+              .map((tab) => {
+                const hasMenu = tab.hasDropdown !== false && Array.isArray(tab.columns) && tab.columns.length > 0;
+                if (!hasMenu) {
+                  return `<a href="${escapeHtml(resolveRouteHref(tab.href))}" class="ts-mobile-mega-acc ts-mobile-mega-acc__sum" style="text-decoration:none;"><span>${escapeHtml(tab.label)}</span></a>`;
+                }
+                return `
+                <details class="ts-mobile-mega-acc">
+                  <summary class="ts-mobile-mega-acc__sum">
+                    <span>${escapeHtml(tab.label)}</span>
+                    <svg width="13" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.75 6 6.25l4.5-4.5"/></svg>
                   </summary>
-                  <div style="padding:4px 0 8px 10px;display:flex;flex-direction:column;gap:4px;">
-                    <a href="${escapeHtml(resolveRouteHref(cat.href || `/shop/${cat.slug}`))}" style="font-size:0.85rem;font-weight:700;color:var(--bb-cobalt);padding:5px 0;">All ${escapeHtml(cat.label)}</a>
-                    ${(cat.subcategories || [])
+                  <div class="ts-mobile-mega-acc__body">
+                    ${(tab.columns || [])
                       .map(
-                        (sub) =>
-                          `<a href="${escapeHtml(resolveRouteHref(sub.href))}" style="font-size:0.85rem;color:var(--text-secondary);padding:5px 0;">${escapeHtml(sub.label)}</a>`
+                        (col) => `
+                        <div style="margin-bottom:10px;">
+                          <span style="display:block;font-size:0.68rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);margin-bottom:4px;">${escapeHtml(col.heading)}</span>
+                          <div style="display:flex;flex-direction:column;gap:2px;">
+                            ${(col.links || [])
+                              .map(
+                                (lnk) =>
+                                  `<a href="${escapeHtml(resolveRouteHref(lnk.href))}" style="font-size:0.86rem;font-weight:${lnk.isStrong ? "700" : "500"};color:${lnk.isStrong ? "var(--bb-cobalt)" : "var(--text-secondary)"};padding:5px 0;">${escapeHtml(lnk.label)}</a>`
+                              )
+                              .join("")}
+                          </div>
+                        </div>`
                       )
                       .join("")}
+                    ${
+                      (tab.cards || []).length > 0
+                        ? `
+                        <div class="ts-mobile-mega-cards">
+                          ${tab.cards
+                            .slice(0, 2)
+                            .map(
+                              (card) => `
+                              <a href="${escapeHtml(resolveRouteHref(card.href))}" class="ts-mobile-mega-card">
+                                <img src="${escapeHtml(resolveAssetUrl(card.imageUrl))}" alt="${escapeHtml(card.title)}" loading="lazy" />
+                                <span>${escapeHtml(card.title)}</span>
+                              </a>`
+                            )
+                            .join("")}
+                        </div>`
+                        : ""
+                    }
                   </div>
-                </details>`
-              )
+                </details>`;
+              })
               .join("")}
           </div>
 
@@ -569,7 +888,7 @@ export async function initStorefrontShell({ activePage = "home", seoContext = {}
     const params = new URLSearchParams(window.location.search);
     if (params.get("edit") === "1") {
       setTimeout(() => {
-        import("./visual-editor.js?v=20261210a")
+        import("./visual-editor.js?v=20261210e")
           .then((mod) => mod.initVisualEditor(cms))
           .catch((err) => console.error("[VisualEditor]", err));
       }, 150);
