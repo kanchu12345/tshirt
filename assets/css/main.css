@@ -207,7 +207,6 @@
 }
 
 /* ==========================================================================
-/* ==========================================================================
    Tier 2: Sticky Single-Row Main Header + Carnage-Style Full-Width Visual Mega-Menu
    ========================================================================== */
 .ts-header {
@@ -234,6 +233,12 @@
 @media (min-width: 1024px) {
   .ts-header__inner {
     height: 76px;
+    gap: 10px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .ts-header__inner {
     gap: 18px;
   }
 }
@@ -259,15 +264,15 @@
 }
 
 .ts-brand-logo {
-  height: 54px;
+  height: 52px;
   width: auto;
   object-fit: contain;
   display: block;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 1280px) {
   .ts-brand-logo {
-    height: 68px;
+    height: 66px;
   }
 }
 
@@ -314,6 +319,12 @@
   }
 }
 
+@media (min-width: 1400px) {
+  .ts-carnage-menu {
+    gap: 12px;
+  }
+}
+
 .ts-carnage-item {
   position: static;
   display: inline-flex;
@@ -327,30 +338,38 @@
   align-items: center;
   gap: 6px;
   height: 100%;
-  padding: 0 11px;
+  padding: 0 9px;
   font-family: var(--font-display);
-  font-size: 0.8125rem;
+  font-size: 0.76rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.065em;
+  letter-spacing: 0.04em;
   color: #141414;
   white-space: nowrap;
   text-decoration: none;
   transition: color 180ms ease;
 }
 
-@media (min-width: 1240px) {
+@media (min-width: 1200px) {
   .ts-carnage-trigger {
-    padding: 0 14px;
-    font-size: 0.84rem;
+    padding: 0 12px;
+    font-size: 0.82rem;
+    letter-spacing: 0.055em;
+  }
+}
+
+@media (min-width: 1360px) {
+  .ts-carnage-trigger {
+    padding: 0 15px;
+    font-size: 0.85rem;
   }
 }
 
 .ts-carnage-trigger::after {
   content: "";
   position: absolute;
-  left: 11px;
-  right: 11px;
+  left: 9px;
+  right: 9px;
   bottom: 0;
   height: 2.5px;
   background: var(--ts-lime, #B3D236);
@@ -359,13 +378,22 @@
   transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+@media (min-width: 1200px) {
+  .ts-carnage-trigger::after {
+    left: 12px;
+    right: 12px;
+  }
+}
+
 .ts-carnage-trigger:hover,
-.ts-carnage-item.is-open .ts-carnage-trigger {
+.ts-carnage-item.is-open .ts-carnage-trigger,
+.ts-carnage-item.is-active .ts-carnage-trigger {
   color: #06142B;
 }
 
 .ts-carnage-trigger:hover::after,
-.ts-carnage-item.is-open .ts-carnage-trigger::after {
+.ts-carnage-item.is-open .ts-carnage-trigger::after,
+.ts-carnage-item.is-active .ts-carnage-trigger::after {
   transform: scaleX(1);
 }
 
@@ -677,6 +705,13 @@
 @media (min-width: 640px) {
   .ts-header-cta {
     display: inline-flex;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .ts-header-cta {
+    padding-inline: 11px;
+    font-size: 0.7rem;
   }
 }
 

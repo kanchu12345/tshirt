@@ -31,8 +31,11 @@ import {
 } from "./format.js";
 import { resolvePath } from "./path-utils.js";
 
-const CACHE_STORAGE_KEY = "ts_cms_snapshot_cache_v2";
-const CACHE_TTL_MS = 20 * 1000; // 20s short cache ONLY for verified Firestore data
+const CACHE_STORAGE_KEY = "ts_cms_snapshot_cache_v3";
+const CACHE_VERSION = "20261210g";
+const STATIC_CMS_PATH = "data/cms.json?v=20261210g";
+const BG_SYNC_STORAGE_KEY = "ts_cms_last_bg_sync_v1";
+const BG_SYNC_COOLDOWN_MS = 25 * 1000;
 const FIRESTORE_READ_TIMEOUT_MS = 4500;
 const MAX_UPLOAD_INPUT_BYTES = 10 * 1024 * 1024; // 10 MB pre-compression cap
 const MAX_STORAGE_BYTES = 5 * 1024 * 1024; // 5 MB Firebase Storage / PHP cap
@@ -59,6 +62,7 @@ const PROPERTY_TO_DOC = {
 
 let _memoryCache = null;
 let _memoryCacheAt = 0;
+let _bgSyncPromise = null;
 
 let _backendStatus = {
   mode: getEffectiveBackendMode(),
@@ -103,16 +107,17 @@ export function invalidateCmsCache() {
     if (typeof localStorage !== "undefined") {
       localStorage.removeItem(CACHE_STORAGE_KEY);
     }
+    if (typeof sessionStorage !== "undefined") {
+      sessionStorage.removeItem(BG_SYNC_STORAGE_KEY);
+    }
   } catch {
     // Ignore storage access errors
   }
 }
 
-function readLocalCache({ requireFirestore = false } = {}) {
-  if (_memoryCache && Date.now() - _memoryCacheAt < CACHE_TTL_MS) {
-    if (!requireFirestore || _backendStatus.source === "firestore") {
-      return _memoryCache;
-    }
+function readLocalCache() {
+  if (_memoryCache) {
+    return _memoryCache;
   }
   try {
     if (typeof localStorage === "undefined") return null;
@@ -120,8 +125,7 @@ function readLocalCache({ requireFirestore = false } = {}) {
     if (!raw) return null;
     const parsed = JSON.parse(raw);
     if (!parsed || !parsed.snapshot || !parsed.savedAt) return null;
-    if (requireFirestore && parsed.source !== "firestore") return null;
-    if (Date.now() - parsed.savedAt > CACHE_TTL_MS) return null;
+    if (parsed.version !== CACHE_VERSION) return null;
     _memoryCache = parsed.snapshot;
     _memoryCacheAt = parsed.savedAt;
     return parsed.snapshot;
@@ -136,14 +140,9 @@ function writeLocalCache(snapshot, source = "static_json") {
   _memoryCacheAt = now;
   try {
     if (typeof localStorage !== "undefined") {
-      // Never cache static_json fallback over Firebase mode so live Firestore updates show immediately
-      if (getEffectiveBackendMode() === "firebase" && source !== "firestore") {
-        localStorage.removeItem(CACHE_STORAGE_KEY);
-        return;
-      }
       localStorage.setItem(
         CACHE_STORAGE_KEY,
-        JSON.stringify({ savedAt: now, source, snapshot })
+        JSON.stringify({ version: CACHE_VERSION, savedAt: now, source, snapshot })
       );
     }
   } catch {
@@ -374,9 +373,9 @@ function normalizeSnapshot(raw) {
   return unifyLinkedSnapshotFields(s);
 }
 
-async function fetchStaticCmsJson() {
-  const url = resolvePath("data/cms.json");
-  const res = await fetch(url, { cache: "no-store" });
+async function fetchStaticCmsJson({ bypassHttpCache = false } = {}) {
+  const url = resolvePath(STATIC_CMS_PATH);
+  const res = await fetch(url, { cache: bypassHttpCache ? "no-store" : "default" });
   if (!res.ok) {
     throw new Error(`Failed to fetch static CMS JSON (${res.status}) from ${url}`);
   }
@@ -539,13 +538,98 @@ function withTimeout(promise, ms, message) {
   return Promise.race([promise, timeoutPromise]).finally(() => clearTimeout(timerId));
 }
 
+function getSnapshotContentSignature(snap) {
+  if (!snap || typeof snap !== "object") return "";
+  try {
+    return JSON.stringify({
+      siteSettings: snap.siteSettings || {},
+      navigation: snap.navigation || {},
+      heroSlides: snap.heroSlides || [],
+      mobilePromoCards: snap.mobilePromoCards || [],
+      homeSections: snap.homeSections || {},
+      categories: snap.categories || [],
+      products: snap.products || [],
+      clientLogos: snap.clientLogos || [],
+      testimonials: snap.testimonials || [],
+      faqs: snap.faqs || [],
+      pages: snap.pages || {}
+    });
+  } catch {
+    return String(snap.updatedAt || "");
+  }
+}
+
+function scheduleBackgroundFirestoreSync(renderedSnapshot) {
+  if (_bgSyncPromise || typeof window === "undefined") return;
+  try {
+    if (typeof sessionStorage !== "undefined") {
+      const lastSync = Number(sessionStorage.getItem(BG_SYNC_STORAGE_KEY) || 0);
+      if (lastSync && Date.now() - lastSync < BG_SYNC_COOLDOWN_MS) {
+        return;
+      }
+      sessionStorage.setItem(BG_SYNC_STORAGE_KEY, String(Date.now()));
+    }
+  } catch {
+    // Ignore sessionStorage errors
+  }
+
+  _bgSyncPromise = (async () => {
+    try {
+      const { seeded, snapshot } = await withTimeout(
+        fetchFirestoreCmsSnapshot(),
+        FIRESTORE_READ_TIMEOUT_MS,
+        `Background Firestore sync timed out after ${FIRESTORE_READ_TIMEOUT_MS}ms`
+      );
+      if (seeded && snapshot) {
+        updateStatus({
+          mode: "firebase",
+          firestoreSeeded: true,
+          source: "firestore",
+          label: "Firebase Live",
+          updatedAt: snapshot.updatedAt,
+          notice: null
+        });
+        writeLocalCache(snapshot, "firestore");
+        if (getSnapshotContentSignature(snapshot) !== getSnapshotContentSignature(renderedSnapshot)) {
+          window.__TS_CMS__ = snapshot;
+          window.dispatchEvent(new CustomEvent("ts:cms-updated", { detail: { cms: snapshot } }));
+        }
+      }
+    } catch {
+      // Non-fatal: instant cache / data/cms.json remains active
+    } finally {
+      _bgSyncPromise = null;
+    }
+  })();
+}
+
 export async function getCmsSnapshot({ forceRefresh = false } = {}) {
   const mode = getEffectiveBackendMode();
 
   if (!forceRefresh) {
-    const cached = readLocalCache({ requireFirestore: mode === "firebase" });
+    const cached = readLocalCache();
     if (cached) {
+      if (mode === "firebase") {
+        setTimeout(() => scheduleBackgroundFirestoreSync(cached), 50);
+      }
       return cached;
+    }
+
+    if (mode === "firebase" || mode === "static") {
+      const fastSnap = await fetchStaticCmsJson({ bypassHttpCache: false });
+      updateStatus({
+        mode: mode === "firebase" ? "firebase" : "static",
+        firestoreSeeded: mode === "firebase" ? null : null,
+        source: "static_json",
+        label: mode === "firebase" ? "Firebase Fast Boot" : "Static Fallback (data/cms.json)",
+        updatedAt: fastSnap.updatedAt,
+        notice: null
+      });
+      writeLocalCache(fastSnap, "static_json");
+      if (mode === "firebase") {
+        setTimeout(() => scheduleBackgroundFirestoreSync(fastSnap), 50);
+      }
+      return fastSnap;
     }
   }
 
@@ -571,7 +655,7 @@ export async function getCmsSnapshot({ forceRefresh = false } = {}) {
       console.info(
         "[Thread & Stitch CMS] Firestore has no CMS docs yet; serving ./data/cms.json until first save/seed."
       );
-      const fallback = await fetchStaticCmsJson();
+      const fallback = await fetchStaticCmsJson({ bypassHttpCache: true });
       updateStatus({
         mode: "firebase",
         firestoreSeeded: false,
@@ -580,13 +664,14 @@ export async function getCmsSnapshot({ forceRefresh = false } = {}) {
         updatedAt: fallback.updatedAt,
         notice: "Firestore is connected. Any save in Admin or Visual Editor will publish live to Firestore."
       });
+      writeLocalCache(fallback, "static_json");
       return fallback;
     } catch (err) {
       console.warn(
         "[Thread & Stitch CMS] Firestore read failed; falling back to ./data/cms.json.",
         err
       );
-      const fallback = await fetchStaticCmsJson();
+      const fallback = await fetchStaticCmsJson({ bypassHttpCache: false });
       updateStatus({
         mode: "static",
         firestoreSeeded: null,
