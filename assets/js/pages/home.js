@@ -74,7 +74,23 @@ async function initHomePage() {
   const midCta = hs.midPageCtaBanner || {};
   const clientsHead = hs.valueCustomers || {};
   const testHead = hs.testimonials || {};
-  const quoteBanner = hs.quoteBanner || {};
+  const corpSpotlight = hs.corporateSpotlight || {
+    corpEyebrow: "Best Quality With Top Designs",
+    corpHeading: "Best Corporate T-Shirts",
+    corpBody:
+      "Transform your brand image with custom corporate tees and polo shirts. Tailored for businesses, offices, and schools across Sri Lanka with precision embroidery, screen printing, and DTF logo decorating methods plus island-wide delivery.",
+    corpCtaLabel: "Explore Corporate Tees",
+    corpCtaHref: "/shop/polo-shirts",
+    corpImageUrl: "/images/tshirt-lk/polo-midnight-navy.jpg",
+    subEyebrow: "Vibrant & Breathable Sportswear",
+    subHeading: "High Quality Sublimation T-Shirts",
+    subBody:
+      "Elevate your team's style on and off the field. Our full-sublimation printed jerseys and t-shirts are crafted for sports clubs, schools, and cricket teams — delivering long-lasting vibrant color, personalized names/numbers, and all-day comfort.",
+    subCtaLabel: "Explore Sublimation Jerseys",
+    subCtaHref: "/shop/sportswear",
+    subImageUrl: "/images/tshirt-lk/cat-jersey.jpg"
+  };
+  const galleryWorks = (cms.pages?.gallery?.items || []).slice(0, 8);
 
   const categories = [...(cms.categories || [])]
     .filter((c) => c.isVisible !== false)
@@ -95,9 +111,10 @@ async function initHomePage() {
     .slice(0, 5);
 
   const firstSlide = slides[0] || {};
+  const quoteBanner = hs.quoteBanner || {};
   const waHref =
-    quoteBanner.whatsappHref ||
     cms.siteSettings?.whatsappUrl ||
+    quoteBanner.whatsappHref ||
     buildWhatsAppUrl(
       `Hi ${cms.siteSettings?.brandName || "Thread & Stitch"}, I would like to request a custom apparel quote.`,
       cms.siteSettings?.whatsappInternational
@@ -382,7 +399,150 @@ async function initHomePage() {
         </div>
       </div>
     </section>
+
+    <!-- 6. Corporate T-Shirts & Sublimation T-Shirts Dual Showcase (Matching Existing Design) -->
+    <section class="section-pad section-ice" aria-label="Corporate and Sublimation T-Shirts">
+      <div class="container-page">
+        <div class="ts-split-2" style="gap:24px;">
+          <!-- Corporate T-Shirts Card -->
+          <div class="ts-card" style="padding:0;overflow:hidden;display:flex;flex-direction:column;border-top:4px solid var(--bb-cobalt);">
+            <div style="aspect-ratio:16/9;background:var(--bb-ice);overflow:hidden;">
+              <img
+                src="${escapeHtml(resolveAssetUrl(corpSpotlight.corpImageUrl || "/images/tshirt-lk/polo-midnight-navy.jpg"))}"
+                alt="${escapeHtml(corpSpotlight.corpHeading)}"
+                data-cms-path="homeSections.corporateSpotlight.corpImageUrl"
+                data-cms-type="image"
+                data-cms-label="Corporate T-Shirts Feature Photo"
+                style="width:100%;height:100%;object-fit:cover;"
+                loading="lazy"
+              />
+            </div>
+            <div style="padding:22px;display:flex;flex-direction:column;gap:10px;flex:1;">
+              <span class="bb-eyebrow-light" data-cms-path="homeSections.corporateSpotlight.corpEyebrow" data-cms-label="Corporate Small Label">${escapeHtml(corpSpotlight.corpEyebrow)}</span>
+              <h2 class="heading-h2" style="margin:0;" data-cms-path="homeSections.corporateSpotlight.corpHeading" data-cms-label="Corporate T-Shirts Heading">${escapeHtml(corpSpotlight.corpHeading)}</h2>
+              <p class="text-secondary" style="margin:0;line-height:1.65;" data-cms-path="homeSections.corporateSpotlight.corpBody" data-cms-label="Corporate T-Shirts Description">${escapeHtml(corpSpotlight.corpBody)}</p>
+              <div style="margin-top:auto;padding-top:10px;display:flex;flex-wrap:wrap;gap:10px;">
+                <a href="${escapeHtml(resolveRouteHref(corpSpotlight.corpCtaHref || "/shop/polo-shirts"))}" class="btn btn-primary btn-sm">${escapeHtml(corpSpotlight.corpCtaLabel || "Explore Corporate Tees")}</a>
+                <a href="${escapeHtml(resolveRouteHref("/custom-orders"))}" class="btn btn-outline-navy btn-sm">Request Corporate Quote</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sublimation T-Shirts Card -->
+          <div class="ts-card" style="padding:0;overflow:hidden;display:flex;flex-direction:column;border-top:4px solid var(--ts-lime, #B3D236);">
+            <div style="aspect-ratio:16/9;background:var(--bb-ice);overflow:hidden;">
+              <img
+                src="${escapeHtml(resolveAssetUrl(corpSpotlight.subImageUrl || "/images/tshirt-lk/cat-jersey.jpg"))}"
+                alt="${escapeHtml(corpSpotlight.subHeading)}"
+                data-cms-path="homeSections.corporateSpotlight.subImageUrl"
+                data-cms-type="image"
+                data-cms-label="Sublimation T-Shirts Feature Photo"
+                style="width:100%;height:100%;object-fit:cover;"
+                loading="lazy"
+              />
+            </div>
+            <div style="padding:22px;display:flex;flex-direction:column;gap:10px;flex:1;">
+              <span class="bb-eyebrow-light" data-cms-path="homeSections.corporateSpotlight.subEyebrow" data-cms-label="Sublimation Small Label">${escapeHtml(corpSpotlight.subEyebrow)}</span>
+              <h2 class="heading-h2" style="margin:0;" data-cms-path="homeSections.corporateSpotlight.subHeading" data-cms-label="Sublimation T-Shirts Heading">${escapeHtml(corpSpotlight.subHeading)}</h2>
+              <p class="text-secondary" style="margin:0;line-height:1.65;" data-cms-path="homeSections.corporateSpotlight.subBody" data-cms-label="Sublimation T-Shirts Description">${escapeHtml(corpSpotlight.subBody)}</p>
+              <div style="margin-top:auto;padding-top:10px;display:flex;flex-wrap:wrap;gap:10px;">
+                <a href="${escapeHtml(resolveRouteHref(corpSpotlight.subCtaHref || "/shop/sportswear"))}" class="btn btn-primary btn-sm">${escapeHtml(corpSpotlight.subCtaLabel || "Explore Sublimation Jerseys")}</a>
+                <a href="${escapeHtml(resolveRouteHref("/custom-orders?category=sportswear"))}" class="btn btn-outline-navy btn-sm">Team / Club Quote</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Featured T-Shirts & Live Colour Variations Grid -->
+    ${
+      displayProducts.length > 0
+        ? `
+        <section class="section-pad section-white" aria-label="Featured T-Shirts">
+          <div class="container-page">
+            <div class="section-header-row" style="margin-bottom:24px;">
+              <div>
+                <span class="bb-eyebrow-light" data-cms-path="homeSections.featuredProducts.eyebrow" data-cms-label="Featured Products Small Label">${escapeHtml(featHead.eyebrow || "Ready for Custom Logo Branding")}</span>
+                <h2 class="heading-h2" style="margin-top:4px;" data-cms-path="homeSections.featuredProducts.heading" data-cms-label="Featured Products Heading">${escapeHtml(featHead.heading || "Corporate, Promotional & Sublimation T-Shirts")}</h2>
+              </div>
+              <a href="${escapeHtml(resolveRouteHref(featHead.ctaHref || "/shop"))}" class="btn btn-outline-navy btn-sm">${escapeHtml(featHead.ctaLabel || "Browse All Products")} →</a>
+            </div>
+            <div class="ts-product-grid" id="home-featured-grid">
+              ${displayProducts.map((p) => renderProductCard(p, cms)).join("")}
+            </div>
+          </div>
+        </section>`
+        : ""
+    }
+
+    <!-- 8. "Our Works" Portfolio Showcase (Auto-synced with Portfolio Gallery!) -->
+    ${
+      galleryWorks.length > 0
+        ? `
+        <section class="section-pad section-ice" aria-label="Our Works">
+          <div class="container-page">
+            <div class="section-header-row" style="margin-bottom:24px;">
+              <div>
+                <span class="bb-eyebrow-light">Custom Logo Decorating &amp; Uniforms</span>
+                <h2 class="heading-h2" style="margin-top:4px;">Our Recent Corporate &amp; Team Works</h2>
+              </div>
+              <a href="${escapeHtml(resolveRouteHref("/gallery"))}" class="btn btn-outline-navy btn-sm">View All Works →</a>
+            </div>
+            <div class="ts-gallery-grid">
+              ${galleryWorks
+                .slice(0, 4)
+                .map(
+                  (item) => `
+                  <a href="${escapeHtml(resolveRouteHref("/gallery"))}" class="ts-gallery-card" style="text-decoration:none;text-align:left;">
+                    <img src="${escapeHtml(resolveAssetUrl(item.imageUrl))}" alt="${escapeHtml(item.alt || item.title)}" loading="lazy" />
+                    <div class="ts-gallery-card__body">
+                      <span class="bb-eyebrow-light" style="font-size:0.7rem;">${escapeHtml(item.category || "")}</span>
+                      <h3 class="heading-h3" style="font-size:0.98rem;margin:4px 0;">${escapeHtml(item.title)}</h3>
+                      <div class="text-secondary" style="font-size:0.8rem;">${escapeHtml(item.printMethod || "")}</div>
+                    </div>
+                  </a>`
+                )
+                .join("")}
+            </div>
+          </div>
+        </section>`
+        : ""
+    }
+
+    <!-- 9. Client Reviews & Fast Quote CTA Banner -->
+    ${
+      testimonials.length > 0
+        ? `
+        <section class="section-pad section-white" aria-label="Customer Reviews">
+          <div class="container-page">
+            <div class="section-header section-header--center">
+              <span class="bb-eyebrow-light" data-cms-path="homeSections.testimonials.eyebrow" data-cms-label="Reviews Small Label">${escapeHtml(testHead.eyebrow || "Trusted by Schools, Clubs & Companies")}</span>
+              <h2 class="heading-h2" style="margin-top:6px;" data-cms-path="homeSections.testimonials.heading" data-cms-label="Reviews Heading">${escapeHtml(testHead.heading || "Feedback From Happy Clients")}</h2>
+            </div>
+            <div class="ts-cat-grid">
+              ${testimonials
+                .slice(0, 3)
+                .map(
+                  (t) => `
+                  <div class="ts-card" style="display:flex;flex-direction:column;gap:10px;">
+                    <div style="color:#F59E0B;display:flex;gap:2px;">${renderStars(t.rating)}</div>
+                    <strong style="font-family:var(--font-display);font-size:0.98rem;">${escapeHtml(t.headline || "")}</strong>
+                    <p class="text-secondary" style="margin:0;font-size:0.875rem;line-height:1.6;">"${escapeHtml(t.quote || "")}"</p>
+                    <div style="margin-top:auto;padding-top:10px;border-top:1px solid var(--border-subtle);font-size:0.8rem;">
+                      <strong>${escapeHtml(t.authorName)}</strong> · <span class="text-muted">${escapeHtml(t.company || t.location || "")}</span>
+                    </div>
+                  </div>`
+                )
+                .join("")}
+            </div>
+          </div>
+        </section>`
+        : ""
+    }
   `;
+
+  bindProductCardEvents(document.getElementById("home-featured-grid"), cms);
 
   // Bind Hero Carousel controls (horizontal 500ms slide + 5000ms autoplay + pause on hover)
   if (slides.length > 1) {
