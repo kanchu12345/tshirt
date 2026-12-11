@@ -673,7 +673,7 @@ export async function initStorefrontShell({ activePage = "home", seoContext = {}
 (function initGlobalScrollReveal() {
   if (typeof window === "undefined" || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
   const observeAll = () => {
-    const targets = document.querySelectorAll(".ts-product-card, .ts-cat-card, .ts-trust-card, .ts-testimonial-card, .ts-stat-item");
+    const targets = document.querySelectorAll(".ts-cat-card, .ts-trust-card, .ts-testimonial-card, .ts-stat-item");
     if (!targets.length || !("IntersectionObserver" in window)) return;
     const io = new IntersectionObserver(
       (entries) => {
