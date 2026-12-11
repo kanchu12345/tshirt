@@ -86,16 +86,6 @@ function renderAnnouncementBar(cms) {
             ${escapeHtml(s.announcementBar?.primary || s.address || "")}
           </div>
 
-          <div class="ts-utility-group">
-            ${utilityLinks
-              .map(
-                (link) =>
-                  `<a href="${escapeHtml(resolveRouteHref(link.href))}" class="ts-utility-link">${escapeHtml(link.label)}</a>`
-              )
-              .join("")}
-            <span class="ts-utility-divider" aria-hidden="true"></span>
-            <a href="${escapeHtml(resolveRouteHref("/admin/login"))}" class="ts-utility-link" title="Admin CMS Studio">Admin</a>
-          </div>
         </div>
       </div>
     </div>
