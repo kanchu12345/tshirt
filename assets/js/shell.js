@@ -657,7 +657,7 @@ export async function initStorefrontShell({ activePage = "home", seoContext = {}
     const params = new URLSearchParams(window.location.search);
     if (params.get("edit") === "1") {
       setTimeout(() => {
-        import("./visual-editor.js?v=20261211a")
+        import("./visual-editor.js?v=20261211b")
           .then((mod) => mod.initVisualEditor(cms))
           .catch((err) => console.error("[VisualEditor]", err));
       }, 150);

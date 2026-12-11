@@ -50,7 +50,7 @@ function toYouTubeEmbedUrl(rawUrl) {
 }
 
 function formatHighlightHeading(heading) {
-  const clean = String(heading || "Built Exactly to Your Brand Specs").trim();
+  const clean = String(heading || "We do what you Need?").trim();
   const parts = clean.split(/\s+/);
   if (parts.length <= 1) {
     return `<span class="ts-need-highlight">${escapeHtml(clean)}</span>`;
@@ -275,11 +275,11 @@ async function initHomePage() {
       </div>
     </section>
 
-    <!-- 3. Apparel Categories Lime-Green Carousel (100% Admin-Managed) -->
-    <section class="ts-lime-carousel-section" aria-label="${escapeHtml(catHead.heading || "Explore Our Apparel Categories")}">
+    <!-- 3. Latest Featured Products / Categories Lime-Green Carousel (tshirt.lk Parity, 100% Admin-Managed) -->
+    <section class="ts-lime-carousel-section" aria-label="${escapeHtml(catHead.heading || "Latest Featured Products")}">
       <div class="container-page">
         <div class="ts-lime-carousel-head">
-          <h2 data-cms-path="homeSections.categoriesHeading.heading" data-cms-label="Featured Carousel Heading">${escapeHtml(catHead.heading || "EXPLORE OUR APPAREL CATEGORIES")}</h2>
+          <h2 data-cms-path="homeSections.categoriesHeading.heading" data-cms-label="Featured Carousel Heading">${escapeHtml(catHead.heading || "LATEST FEATURED PRODUCTS")}</h2>
           ${catHead.subtitle ? `<p data-cms-path="homeSections.categoriesHeading.subtitle" data-cms-label="Featured Carousel Subtitle">${escapeHtml(catHead.subtitle)}</p>` : ""}
         </div>
 
@@ -347,13 +347,13 @@ async function initHomePage() {
       </div>
     </section>
 
-    <!-- 5. Custom Manufacturing Spotlight + Video / Workshop Showcase Split -->
+    <!-- 5. "We do what you Need?" + Video / Workshop Showcase Split (tshirt.lk Parity) -->
     <section class="ts-need-video-section section-white">
       <div class="container-page">
         <div class="ts-need-video-grid">
           <div class="ts-need-copy">
             ${midCta.eyebrow ? `<p class="ts-need-eyebrow" data-cms-path="homeSections.midPageCtaBanner.eyebrow" data-cms-label="Mid-Page Eyebrow">${escapeHtml(midCta.eyebrow)}</p>` : ""}
-            <h2 class="ts-need-heading" data-cms-path="homeSections.midPageCtaBanner.heading" data-cms-label="Mid-Page Heading">${formatHighlightHeading(midCta.heading || "Built Exactly to Your Brand Specs")}</h2>
+            <h2 class="ts-need-heading" data-cms-path="homeSections.midPageCtaBanner.heading" data-cms-label="Mid-Page Heading">${formatHighlightHeading(midCta.heading || "We do what you Need?")}</h2>
             ${midCta.body ? `<p class="ts-need-body" data-cms-path="homeSections.midPageCtaBanner.body" data-cms-label="Mid-Page Body">${escapeHtml(midCta.body)}</p>` : ""}
             ${
               midCta.ctaLabel

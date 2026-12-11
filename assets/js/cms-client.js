@@ -32,8 +32,8 @@ import {
 import { resolvePath } from "./path-utils.js";
 
 const CACHE_STORAGE_KEY = "ts_cms_snapshot_cache_v3";
-const CACHE_VERSION = "20261211a";
-const STATIC_CMS_PATH = "data/cms.json?v=20261211a";
+const CACHE_VERSION = "20261211b";
+const STATIC_CMS_PATH = "data/cms.json?v=20261211b";
 const BG_SYNC_STORAGE_KEY = "ts_cms_last_bg_sync_v1";
 const BG_SYNC_COOLDOWN_MS = 25 * 1000;
 const FIRESTORE_READ_TIMEOUT_MS = 4500;

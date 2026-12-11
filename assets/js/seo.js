@@ -332,29 +332,7 @@ export function buildSeoPayload({ cms = {}, activePage, seoContext = {} } = {}) 
     const liveCategory = getQueryParam("category");
     const categorySlug =
       liveCategory !== null ? liveCategory : seoContext?.categorySlug || "";
-    const COLLECTION_SEO_MAP = {
-      "sublimation-t-shirts": {
-        name: "Sublimation T-Shirts & Team Sportswear",
-        seoTitle: "Sublimation T-Shirts & Custom Team Jerseys | Thread & Stitch",
-        seoDescription:
-          "Full-color sublimation T-shirts, breathable micromesh jerseys, and wetlook sportswear manufactured in Homagama, Sri Lanka."
-      },
-      "corporate-t-shirts": {
-        name: "Corporate T-Shirts & Polo Uniforms",
-        seoTitle: "Corporate T-Shirts & Embroidered Polo Uniforms | Thread & Stitch",
-        seoDescription:
-          "19-color 220 GSM pique polo shirts, combed cotton crew necks, baby pique tees, and tailored staff uniforms from Homagama."
-      },
-      "caps-gifts": {
-        name: "Caps & Corporate Gift Items",
-        seoTitle: "Custom Embroidered Caps & Corporate Gifts | Thread & Stitch",
-        seoDescription:
-          "Branded 6-panel cotton twill caps, canvas tote bags, flasks, and promotional gift kits delivered islandwide in Sri Lanka."
-      }
-    };
-
     const activeCat = categories.find((c) => c.slug === categorySlug) || null;
-    const virtualGroup = !activeCat && categorySlug ? COLLECTION_SEO_MAP[categorySlug] || null : null;
 
     if (activeCat) {
       title = formatPageTitle(activeCat.seoTitle || activeCat.name, defaults.brandName);
@@ -369,19 +347,6 @@ export function buildSeoPayload({ cms = {}, activePage, seoContext = {} } = {}) 
           { name: "Home", url: `${siteBaseUrl}/` },
           { name: "Shop", url: `${siteBaseUrl}/shop.html` },
           { name: activeCat.name, url: canonicalUrl }
-        ])
-      );
-    } else if (virtualGroup) {
-      title = formatPageTitle(virtualGroup.seoTitle || virtualGroup.name, defaults.brandName);
-      description = sanitizeSeoText(virtualGroup.seoDescription || defaults.defaultDescription);
-      canonicalUrl = `${siteBaseUrl}/shop.html?category=${encodeURIComponent(categorySlug)}`;
-      ogImage = defaults.defaultOgImage;
-
-      extraNodes.push(
-        buildBreadcrumbNode([
-          { name: "Home", url: `${siteBaseUrl}/` },
-          { name: "Shop", url: `${siteBaseUrl}/shop.html` },
-          { name: virtualGroup.name, url: canonicalUrl }
         ])
       );
     } else {
