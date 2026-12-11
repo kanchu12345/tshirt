@@ -317,7 +317,7 @@
       "ctaHref": "/shop/t-shirts",
       "secondaryCtaLabel": "Request a Quote",
       "secondaryCtaHref": "/custom-orders",
-      "imageUrl": "/images/tshirt-lk/hero-banner-1.webp",
+      "imageUrl": "/images/hero/hero-promotional-tees.jpg",
       "imageAlt": "Folded navy and white custom printed T-shirts at Thread & Stitch Homagama"
     },
     {
@@ -329,7 +329,7 @@
       "ctaHref": "/shop/polo-shirts",
       "secondaryCtaLabel": "Bulk Uniform Quote",
       "secondaryCtaHref": "/custom-orders",
-      "imageUrl": "/images/tshirt-lk/hero-banner-2.webp",
+      "imageUrl": "/images/hero/hero-corporate-polos.jpg",
       "imageAlt": "Corporate navy polo shirts with embroidered chest logo"
     },
     {
@@ -341,7 +341,7 @@
       "ctaHref": "/shop/sportswear",
       "secondaryCtaLabel": "Order Team Kits",
       "secondaryCtaHref": "/custom-orders",
-      "imageUrl": "/images/tshirt-lk/cat-jersey.jpg",
+      "imageUrl": "/images/hero/hero-sublimation-jerseys.jpg",
       "imageAlt": "Custom sublimated athletic jerseys arranged on a rack"
     },
     {
@@ -353,7 +353,7 @@
       "ctaHref": "/shop/gift-items",
       "secondaryCtaLabel": "Get a Quote",
       "secondaryCtaHref": "/custom-orders",
-      "imageUrl": "/images/tshirt-lk/cat-caps.jpg",
+      "imageUrl": "/images/hero/hero-hoodies-caps-gifts.jpg",
       "imageAlt": "Custom fleece hoodies, branded caps, and corporate gift kits"
     }
   ],
