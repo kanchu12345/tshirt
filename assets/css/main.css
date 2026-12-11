@@ -3979,3 +3979,65 @@ body.ts-ve-active .ts-welcome-side__img {
     animation: none;
   }
 }
+
+/* ==========================================================================
+   Unified Mobile Hero: Show the Same Lime-Green + Photo Slider on Android
+   ========================================================================== */
+@media (max-width: 1023px) {
+  .ts-hero-mobile {
+    display: none !important;
+  }
+
+  .ts-hero-desktop {
+    display: block !important;
+  }
+
+  .ts-hero-track,
+  .ts-hero-slide {
+    height: auto !important;
+  }
+
+  .ts-hero-slide {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ts-hero-media,
+  .ts-hero-slide--flipped .ts-hero-media {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: 240px !important;
+  }
+
+  .ts-hero-panel,
+  .ts-hero-slide--flipped .ts-hero-panel {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    clip-path: none !important;
+    padding: 26px 20px 44px !important;
+    border-top: 4px solid #7dd3fc;
+  }
+
+  .ts-hero-panel::before,
+  .ts-hero-slide--flipped .ts-hero-panel::before,
+  .ts-hero-doodles {
+    display: none !important;
+  }
+
+  .ts-hero-content {
+    max-width: 100% !important;
+  }
+
+  .ts-hero-content .heading-hero {
+    font-size: 1.55rem !important;
+    line-height: 1.18 !important;
+  }
+
+  .ts-hero-arrow {
+    top: 120px !important;
+    width: 34px !important;
+    height: 34px !important;
+  }
+}
