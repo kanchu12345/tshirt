@@ -463,8 +463,9 @@ async function initHomePage() {
 
     let autoplayTimer = null;
     const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+    const isEditMode = new URLSearchParams(window.location.search).get("edit") === "1";
     const startAutoplay = () => {
-      if (reduceMotion) return;
+      if (reduceMotion || isEditMode || document.body.classList.contains("ts-ve-active")) return;
       clearInterval(autoplayTimer);
       autoplayTimer = setInterval(() => goTo(currentIdx + 1), 5000);
     };
