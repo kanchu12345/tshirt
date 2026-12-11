@@ -59,9 +59,8 @@ async function initShopPage() {
         "Elevate your team's style with Thread & Stitch. Our sublimation printed T-shirts are perfect for sports clubs, schools, and cricket teams. With vibrant designs and superior quality, these T-shirts make a statement both on and off the field. Each T-shirt is meticulously crafted at our Homagama workshop using cutting-edge sublimation printing techniques, ensuring long-lasting color, comfort, and island-wide delivery.",
       slugs: ["sublimation-t-shirts", "sportswear", "t-shirts"],
       subcategories: uniqueSubs([
-        ...(categories.find((c) => c.slug === "sportswear")?.subcategories || []),
-        "Wetlook",
-        "Single Jersey"
+        ...(categories.find((c) => c.slug === "sublimation-t-shirts")?.subcategories || []),
+        ...(categories.find((c) => c.slug === "sportswear")?.subcategories || [])
       ])
     },
     "corporate-t-shirts": {
