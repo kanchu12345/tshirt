@@ -4,7 +4,7 @@
 
 import { buildWhatsAppUrl } from "../format.js";
 import { resolveRouteHref } from "../path-utils.js";
-import { initStorefrontShell } from "../shell.js";
+import { initStorefrontShell } from "../shell.js?v=20261211u";
 import { escapeHtml } from "../store.js";
 
 async function initSizeGuidePage() {

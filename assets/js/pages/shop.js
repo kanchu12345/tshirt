@@ -4,7 +4,7 @@
  */
 
 import { getQueryParam, resolveAssetUrl, resolveRouteHref } from "../path-utils.js";
-import { initStorefrontShell } from "../shell.js";
+import { initStorefrontShell } from "../shell.js?v=20261211u";
 import { bindProductCardEvents, escapeHtml, renderProductCard } from "../store.js?v=20261211l";
 
 async function initShopPage() {

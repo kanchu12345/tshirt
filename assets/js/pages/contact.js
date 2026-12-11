@@ -5,7 +5,7 @@
 import { submitInquiry } from "../cms-client.js";
 import { buildWhatsAppUrl, isValidSriLankaMobile } from "../format.js";
 import { resolveAssetUrl, resolveRouteHref } from "../path-utils.js";
-import { initStorefrontShell } from "../shell.js";
+import { initStorefrontShell } from "../shell.js?v=20261211u";
 import { escapeHtml, showToast } from "../store.js";
 
 async function initContactPage() {

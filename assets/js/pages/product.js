@@ -6,7 +6,7 @@
 
 import { buildWhatsAppUrl, formatLkr } from "../format.js";
 import { getQueryParam, resolveAssetUrl, resolveRouteHref } from "../path-utils.js";
-import { initStorefrontShell } from "../shell.js";
+import { initStorefrontShell } from "../shell.js?v=20261211u";
 import {
   addToCart,
   bindProductCardEvents,

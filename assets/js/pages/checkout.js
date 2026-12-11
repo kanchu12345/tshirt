@@ -7,7 +7,7 @@
 import { submitInquiry } from "../cms-client.js";
 import { formatLkr, isValidSriLankaMobile } from "../format.js";
 import { resolveRouteHref } from "../path-utils.js";
-import { initStorefrontShell } from "../shell.js";
+import { initStorefrontShell } from "../shell.js?v=20261211u";
 import { clearCart, escapeHtml, getCartItems, getCartTotals, showToast } from "../store.js";
 
 const SRI_LANKA_DISTRICTS = [
