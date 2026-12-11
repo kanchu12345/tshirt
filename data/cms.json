@@ -310,9 +310,9 @@
   "heroSlides": [
     {
       "id": "hero-promotional-tees",
-      "eyebrow": "Homagama Apparel Workshop",
-      "title": "Custom Promotional T-Shirts Built for Daily Wear",
-      "subtitle": "Combed cotton crew necks and heavyweight oversized tees stitched, screen-printed, and DTF-finished at our Galwila Road workshop for Sri Lankan brands and events.",
+      "eyebrow": "Thread & Stitch — Homagama, Sri Lanka",
+      "title": "The Best Corporate & Sublimation T-Shirts in Sri Lanka",
+      "subtitle": "The ultimate destination for custom printed T-shirts in Sri Lanka. Design your own T-shirts featuring personalized custom text, designs, or photos with island-wide delivery from our Homagama workshop.",
       "ctaLabel": "Explore T-Shirts",
       "ctaHref": "/shop/t-shirts",
       "secondaryCtaLabel": "Request a Quote",
@@ -322,9 +322,9 @@
     },
     {
       "id": "hero-corporate-polos",
-      "eyebrow": "Corporate & Office Wear",
-      "title": "Sharp Polo Shirts & Uniforms With Precision Embroidery",
-      "subtitle": "Breathable 220 GSM pique polos, Oxford work shirts, and staff uniforms tailored for offices, hospitality teams, and field crews.",
+      "eyebrow": "Best Quality With Top Designs",
+      "title": "Best Corporate T-Shirts & Embroidered Polo Uniforms",
+      "subtitle": "Transform your brand image with Thread & Stitch's corporate tees. Customized for schools and businesses with impeccable print and embroidery that make brand evangelists.",
       "ctaLabel": "View Polo Shirts",
       "ctaHref": "/shop/polo-shirts",
       "secondaryCtaLabel": "Bulk Uniform Quote",
@@ -334,9 +334,9 @@
     },
     {
       "id": "hero-sportswear",
-      "eyebrow": "Teams, Schools & Clubs",
-      "title": "Breathable Jerseys & Sublimation Sportswear",
-      "subtitle": "Full-color sublimation jerseys, dry-fit team kits, and tricot track pants engineered to stay comfortable in Sri Lanka's climate.",
+      "eyebrow": "High Quality Sublimation Printed T-Shirts",
+      "title": "Elevate Your Team's Style With Sublimation T-Shirts",
+      "subtitle": "Perfect for sports clubs, schools, and cricket teams. Each T-shirt is meticulously crafted using cutting-edge sublimation printing techniques, ensuring vibrant designs, long-lasting color, and comfort.",
       "ctaLabel": "Browse Sportswear",
       "ctaHref": "/shop/sportswear",
       "secondaryCtaLabel": "Order Team Kits",
@@ -346,9 +346,9 @@
     },
     {
       "id": "hero-hoodies-gifts",
-      "eyebrow": "Merchandise & Workwear",
+      "eyebrow": "Custom Printed & Promotional Apparel",
       "title": "Hoodies, Twill Caps & Branded Corporate Gifts",
-      "subtitle": "From brushed fleece batch hoodies and embroidered twill caps to canvas tote bags and stainless flasks, packaged and delivered islandwide.",
+      "subtitle": "Complete your corporate or club identity with custom hoodies, embroidered twill caps, and branded gift items—crafted at Galwila Road, Homagama and delivered island-wide.",
       "ctaLabel": "View Gift Items",
       "ctaHref": "/shop/gift-items",
       "secondaryCtaLabel": "Get a Quote",
@@ -390,10 +390,10 @@
     "welcomeAbout": {
       "eyebrow": "Welcome to",
       "brandHighlight": "Thread & Stitch",
-      "heading": "HIGH QUALITY PROMOTIONAL T-SHIRTS",
-      "subheading": "Let's work together!!!",
-      "body": "Based on Galwila Road, Homagama, Thread & Stitch manufactures and customizes apparel for corporate teams, schools, retail labels, and community events across Sri Lanka. By managing pattern cutting, sewing, screen printing, DTF transfers, and multi-head embroidery in one facility, we keep quality steady and lead times predictable.",
-      "ctaLabel": "View More",
+      "heading": "THE BEST CORPORATE & SUBLIMATION T-SHIRTS IN SRI LANKA",
+      "subheading": "The ultimate destination for custom printed T-shirts",
+      "body": "The ultimate destination for custom printed T-shirts in Sri Lanka. With our innovative and reliable promotional T-shirt printing service from Galwila Road, Homagama, you can design your own T-shirts featuring personalized custom text, designs, or even photos. We are committed to delivering top-quality products, ensuring that your company logo stands out through our expert decorating methods such as embroidery and sublimation printing. Our T-shirts are perfect for sports clubs, schools, and cricket teams, fostering a sense of trust and team spirit. Experience our island-wide delivery and trust Thread & Stitch for premium polo T-shirts with impeccable print and embroidery.",
+      "ctaLabel": "Read More",
       "ctaHref": "/about",
       "primaryImageUrl": "/images/sections/welcome-workshop-sewing.jpg",
       "primaryImageAlt": "Tailoring and garment assembly line at Thread & Stitch Homagama",
@@ -438,12 +438,12 @@
       ]
     },
     "midPageCtaBanner": {
-      "eyebrow": "Looking for branded Promotional Products?",
-      "heading": "We do what you Need?",
-      "body": "We ensure that the quality of our product meet up with the specification of our customers need. We want to delight and surprise our customer in a good way for our products to give 100% satisfaction in all way.",
-      "ctaLabel": "",
+      "eyebrow": "High Quality Sublimation & Corporate T-Shirts",
+      "heading": "Best Quality With Top Designs",
+      "body": "Elevate your team's style with Thread & Stitch. Our sublimation printed T-shirts are perfect for sports clubs, schools, and cricket teams, crafted with cutting-edge sublimation techniques for vibrant, long-lasting color and comfort. Looking to transform your brand image? Our corporate T-shirts and uniforms are customized for schools and businesses with impeccable print and embroidery, delivered island-wide.",
+      "ctaLabel": "Request Custom Order",
       "ctaHref": "/custom-orders",
-      "secondaryCtaLabel": "View Portfolio Gallery",
+      "secondaryCtaLabel": "See Our Works",
       "secondaryCtaHref": "/gallery",
       "videoUrl": "",
       "backgroundImageUrl": "/images/banners/midpage-custom-apparel.jpg",
@@ -460,9 +460,9 @@
       "subheading": "Read how Sri Lankan teams rate our fabric feel, embroidery precision, and on-time delivery."
     },
     "quoteBanner": {
-      "eyebrow": "Start Your Production Run",
-      "heading": "Get a Fast Quotation From Our Homagama Workshop",
-      "body": "Share your garment type, quantity, and logo placement. We reply with LKR tier pricing and a production schedule within one working day.",
+      "eyebrow": "Say hello! We love it!",
+      "heading": "Get in Touch. We Are Waiting for a Message From You!",
+      "body": "Visit our workshop at Galwila Road, Homagama or contact us on 074 113 4881 / hello@threadandstitch.lk for custom corporate T-shirts, sublimation jerseys, and bulk uniform quotes with island-wide delivery.",
       "ctaLabel": "Get a Quote",
       "ctaHref": "/custom-orders",
       "whatsappCtaLabel": "WhatsApp 074 113 4881",
@@ -541,7 +541,7 @@
       "id": "cat-5",
       "slug": "corporate-uniforms",
       "name": "Corporate Uniforms",
-      "description": "Tailored Oxford and 65/35 work shirts, hospitality aprons, medical lab coats, chef coats, and factory overalls built for shift durability.",
+      "description": "Transform your brand image with Thread & Stitch's corporate tees, tailored Oxford shirts, hospitality aprons, medical coats, and staff uniforms. Customized for schools and businesses in Sri Lanka with island-wide delivery.",
       "imageUrl": "/images/tshirt-lk/cat-uniform.jpg",
       "imageAlt": "Tailored office shirts, hospitality aprons, and staff uniforms",
       "subcategories": [
@@ -552,14 +552,14 @@
         "Overalls"
       ],
       "displayOrder": 5,
-      "seoTitle": "Corporate & Industrial Uniforms | Thread & Stitch",
-      "seoDescription": "Custom office shirts, medical coats, chef wear, and workwear uniforms manufactured in Sri Lanka."
+      "seoTitle": "Best Quality Corporate T-Shirts & Uniforms | Thread & Stitch",
+      "seoDescription": "Transform your brand image with Thread & Stitch's custom corporate T-shirts, polo uniforms, and workwear in Sri Lanka with island-wide delivery."
     },
     {
       "id": "cat-6",
       "slug": "sportswear",
       "name": "Sportswear",
-      "description": "Quick-dry micromesh jerseys, full-sublimation athletic tops, dry-fit polos, and tricot track pants for schools and sports clubs.",
+      "description": "Elevate your team's style with Thread & Stitch. High quality sublimation printed T-shirts, quick-dry micromesh jerseys, and tricot track pants for sports clubs, schools, and cricket teams across Sri Lanka.",
       "imageUrl": "/images/tshirt-lk/cat-sportswear.jpg",
       "imageAlt": "Sublimated team jerseys and tricot sportswear",
       "subcategories": [
@@ -568,8 +568,8 @@
         "Tricot Track Pants"
       ],
       "displayOrder": 6,
-      "seoTitle": "Custom Sportswear & Team Jerseys | Thread & Stitch",
-      "seoDescription": "Breathable sublimation jerseys and tricot track pants for Sri Lankan schools, clubs, and corporate tournaments."
+      "seoTitle": "High Quality Sublimation T-Shirts & Sportswear | Thread & Stitch",
+      "seoDescription": "Elevate your team's style with Thread & Stitch sublimation printed T-shirts for sports clubs, schools, and cricket teams in Sri Lanka."
     },
     {
       "id": "cat-7",
@@ -1404,11 +1404,11 @@
       "subtitle": "Thread & Stitch combines garment manufacturing, precision embroidery, and modern T-shirt printing at Galwila Road, Homagama.",
       "bannerImageUrl": "/images/banners/about-workshop-banner.jpg",
       "bannerImageAlt": "Garment production and inspection team at Thread & Stitch Homagama",
-      "introTitle": "Made in Sri Lanka for Businesses, Schools & Brands",
+      "introTitle": "The Best Corporate & Sublimation T-Shirts Made in Sri Lanka",
       "introParagraphs": [
-        "Thread & Stitch was established to give Sri Lankan organizations, event teams, and independent clothing labels direct access to reliable garment manufacturing without middlemen delays.",
-        "From our production floor on Galwila Road, Homagama, we control every stage of the build: fabric weight selection, pattern grading, collar ribbing, industrial stitching, screen printing, DTF transfers, and multi-head embroidery.",
-        "Whether you are ordering 20 corporate polo shirts for an exhibition or 1,500 event T-shirts for a nationwide campaign, you deal directly with the people producing your garments."
+        "Thread & Stitch was established to give Sri Lankan businesses, schools, sports clubs, cricket teams, and independent clothing labels direct access to reliable custom T-shirt manufacturing without middlemen delays.",
+        "From our production floor on Galwila Road, Homagama, we control every stage of the build: fabric weight selection, pattern grading, collar ribbing, industrial stitching, cutting-edge sublimation printing, screen printing, DTF transfers, and multi-head embroidery.",
+        "Whether you are ordering vibrant sublimation jerseys for a sports team, 20 embroidered corporate polo shirts for an exhibition, or 1,500 promotional T-shirts for a nationwide campaign, you deal directly with the people producing your garments—backed by island-wide delivery."
       ],
       "capabilities": [
         {
@@ -1459,25 +1459,29 @@
       }
     },
     "contact": {
-      "eyebrow": "Get in Touch",
-      "heading": "Speak With Our Homagama Production Team",
-      "subtitle": "Questions about custom printing, bulk uniform pricing, sizing, or an existing order? Reach us by WhatsApp, phone, email, or the form below.",
+      "eyebrow": "Say hello! We love it!",
+      "heading": "Get in Touch With Our Homagama Team",
+      "subtitle": "We are waiting for a message from you! Questions about sublimation T-shirts, corporate uniforms, custom printing, or bulk pricing? Reach us by WhatsApp, phone, email, or the form below.",
       "bannerImageUrl": "/images/banners/contact-homagama-banner.jpg",
       "bannerImageAlt": "Thread & Stitch customer service and fabric sample desk",
       "formHeading": "Send Us a Message",
-      "formSubheading": "We respond to all inquiries within one working day, and faster on WhatsApp.",
+      "formSubheading": "We respond to all inquiries within one working day, and faster on WhatsApp (074 113 4881).",
       "submitLabel": "Send Message",
       "contactDetailsHeading": "Workshop & Direct Channels",
       "mapDirectionsUrl": "https://maps.google.com/?q=Galwila+Road,+Homagama,+Sri+Lanka",
       "mapEmbedQuery": "Galwila+Road,+Homagama,+Sri+Lanka",
       "topicOptions": [
         {
-          "value": "CUSTOM_BULK",
-          "label": "Custom Printing & Bulk Quote"
+          "value": "SUBLIMATION_TSHIRTS",
+          "label": "Sublimation T-Shirts & Team Jerseys"
         },
         {
           "value": "CORPORATE_UNIFORMS",
-          "label": "Corporate Uniforms & Embroidery"
+          "label": "Corporate T-Shirts, Polos & Embroidery"
+        },
+        {
+          "value": "CUSTOM_BULK",
+          "label": "Custom Printing & Bulk Quote"
         },
         {
           "value": "ORDER_STATUS",
