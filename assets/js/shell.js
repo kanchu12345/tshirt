@@ -427,13 +427,29 @@ function renderOverlays(cms) {
   const waHref =
     s.whatsappUrl ||
     buildWhatsAppUrl(`Hi ${s.brandName || "Thread & Stitch"}, I would like to discuss a custom apparel order.`, s.whatsappInternational);
+  const telHref = `tel:${String(s.phone || "+94741134881").replace(/[^\d+]/g, "")}`;
 
   host.innerHTML = `
-    <!-- Scroll To Top -->
+    <!-- Floating Actions: WhatsApp Pulse + Scroll To Top -->
     <div class="ts-fab-stack">
+      <a href="${escapeHtml(waHref)}" target="_blank" rel="noopener noreferrer" class="ts-fab-wa" aria-label="Chat on WhatsApp" title="WhatsApp Quote">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.28-1.65a11.87 11.87 0 0 0 5.78 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.88 9.88 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.87 9.87 0 0 1-1.52-5.26c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.91 9.88Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
+      </a>
       <button type="button" id="ts-fab-top" class="ts-fab-top" aria-label="Scroll back to top">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
       </button>
+    </div>
+
+    <!-- Mobile Sticky Bottom Action Bar (Android / Mobile) -->
+    <div class="ts-mobile-sticky-bar" aria-label="Quick Contact Actions">
+      <a href="${escapeHtml(telHref)}" class="ts-mobile-sticky-bar__btn ts-mobile-sticky-bar__btn--call">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>Call Now</span>
+      </a>
+      <a href="${escapeHtml(waHref)}" target="_blank" rel="noopener noreferrer" class="ts-mobile-sticky-bar__btn ts-mobile-sticky-bar__btn--wa">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.28-1.65a11.87 11.87 0 0 0 5.78 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42Z"/></svg>
+        <span>WhatsApp Quote</span>
+      </a>
     </div>
 
     <!-- Mobile Navigation Drawer -->
@@ -652,3 +668,34 @@ export async function initStorefrontShell({ activePage = "home", seoContext = {}
 
   return { cms };
 }
+
+// Smooth Scroll Reveal for cards and sections
+(function initGlobalScrollReveal() {
+  if (typeof window === "undefined" || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+  const observeAll = () => {
+    const targets = document.querySelectorAll(".ts-product-card, .ts-cat-card, .ts-trust-card, .ts-testimonial-card, .ts-stat-item");
+    if (!targets.length || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-revealed");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+    );
+    targets.forEach((el) => {
+      if (!el.classList.contains("is-revealed")) {
+        el.classList.add("ts-reveal-item");
+        io.observe(el);
+      }
+    });
+  };
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => setTimeout(observeAll, 250));
+  } else {
+    setTimeout(observeAll, 250);
+  }
+})();

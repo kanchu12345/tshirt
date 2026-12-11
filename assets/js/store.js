@@ -269,6 +269,9 @@ export function renderProductCard(product, cms, { showCategoryName = true } = {}
           <a href="${escapeHtml(productUrl)}" class="btn btn-primary btn-sm">
             View Details
           </a>
+          <a href="${escapeHtml(buildWhatsAppUrl(`Hi ${cms?.siteSettings?.brandName || "Thread & Stitch"}, I'm interested in "${product.title}". Please share pricing.`, cms?.siteSettings?.whatsappInternational))}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm ts-card-wa-btn" aria-label="WhatsApp quote for ${escapeHtml(product.title)}" title="WhatsApp Quote">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.28-1.65a11.87 11.87 0 0 0 5.78 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42Z"/></svg>
+          </a>
         </div>
       </div>
     </article>

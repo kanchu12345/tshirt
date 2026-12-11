@@ -227,6 +227,30 @@ async function initHomePage() {
       </div>
     </section>
 
+    <!-- 1C. Animated Stats / Trust Counter Strip -->
+    <section class="ts-stats-strip dark-surface" aria-label="Production Highlights">
+      <div class="container-page">
+        <div class="ts-stats-grid">
+          <div class="ts-stat-item">
+            <strong class="ts-stat-num">10,000+</strong>
+            <span class="ts-stat-label">T-Shirts Printed</span>
+          </div>
+          <div class="ts-stat-item">
+            <strong class="ts-stat-num">100%</strong>
+            <span class="ts-stat-label">Island-Wide Delivery</span>
+          </div>
+          <div class="ts-stat-item">
+            <strong class="ts-stat-num">5–7 Days</strong>
+            <span class="ts-stat-label">Fast Turnaround</span>
+          </div>
+          <div class="ts-stat-item">
+            <strong class="ts-stat-num">Direct</strong>
+            <span class="ts-stat-label">Homagama Factory</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 2. Welcome / Intro 3-Column Section (tshirt.lk Parity, 100% CMS-Driven) -->
     <section class="ts-welcome-section section-white">
       <div class="container-page">
@@ -346,6 +370,34 @@ async function initHomePage() {
         </div>
       </div>
     </section>
+
+    <!-- 4B. Our Recent Works Auto-Scrolling Photo Strip -->
+    ${
+      displayProducts.length > 0
+        ? `
+        <section class="ts-works-strip section-ice" aria-label="Our Recent Works">
+          <div class="container-page">
+            <div class="section-header section-header--center" style="margin-bottom:18px;">
+              <span class="bb-eyebrow-light">Our Recent Works</span>
+              <h2 class="heading-h2" style="margin-top:6px;">Sublimation &amp; Corporate Highlights</h2>
+            </div>
+          </div>
+          <div class="ts-works-marquee">
+            <div class="ts-works-track">
+              ${[...displayProducts, ...displayProducts]
+                .map(
+                  (p) => `
+                  <a href="${escapeHtml(resolveRouteHref(`/products/${p.slug}`))}" class="ts-works-item">
+                    <img src="${escapeHtml(resolveAssetUrl(p.imageUrl || p.colors?.[0]?.imageUrl || ""))}" alt="${escapeHtml(p.title)}" loading="lazy" />
+                    <span>${escapeHtml(p.title)}</span>
+                  </a>`
+                )
+                .join("")}
+            </div>
+          </div>
+        </section>`
+        : ""
+    }
 
     <!-- 5. "We do what you Need?" + Video / Workshop Showcase Split (tshirt.lk Parity) -->
     <section class="ts-need-video-section section-white">
