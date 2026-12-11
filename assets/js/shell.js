@@ -399,6 +399,42 @@ function renderFooter(cms) {
 
         <div class="ts-footer-bottom">
           <p style="margin:0;">${escapeHtml(s.copyrightText || "")}</p>
+          <div class="ts-footer-craft-anim" aria-hidden="true" title="Cut, Stitch & Print">
+            <svg viewBox="0 0 220 38" width="220" height="38" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Animated dashed stitch track -->
+              <line x1="50" y1="28" x2="174" y2="28" stroke="#06142B" stroke-width="2" stroke-dasharray="5 5" class="ts-stitch-line" />
+
+              <!-- Cute Mini Sewing Machine (left) -->
+              <g class="ts-sew-machine">
+                <rect x="8" y="27" width="38" height="6" rx="3" fill="#06142B" />
+                <path d="M36 27V11C36 8.8 34.2 7 32 7H19C15.5 7 13 9.5 13 13V18H21V13.5H29V27H36Z" fill="#06142B" />
+                <circle cx="38" cy="14" r="3.5" fill="#FFFFFF" stroke="#06142B" stroke-width="1.8" class="ts-sew-wheel" />
+                <rect x="23" y="3" width="5" height="4" rx="1" fill="#06142B" />
+                <!-- Moving Needle -->
+                <line x1="17" y1="18" x2="17" y2="26" stroke="#06142B" stroke-width="1.8" stroke-linecap="round" class="ts-sew-needle" />
+              </g>
+
+              <!-- Cute Snipping Scissors (middle) -->
+              <g class="ts-scissors">
+                <g class="ts-scissor-blade-top">
+                  <line x1="104" y1="18" x2="120" y2="11" stroke="#06142B" stroke-width="2.2" stroke-linecap="round" />
+                  <circle cx="100" cy="20" r="3.2" stroke="#06142B" stroke-width="1.8" fill="#B3D236" />
+                </g>
+                <g class="ts-scissor-blade-bot">
+                  <line x1="104" y1="18" x2="120" y2="25" stroke="#06142B" stroke-width="2.2" stroke-linecap="round" />
+                  <circle cx="100" cy="14" r="3.2" stroke="#06142B" stroke-width="1.8" fill="#B3D236" />
+                </g>
+                <circle cx="108" cy="18" r="1.4" fill="#FFFFFF" />
+              </g>
+
+              <!-- Cute Finished T-Shirt (right) -->
+              <g class="ts-mini-tshirt">
+                <path d="M186 9L178 14L182 20L186 18V31H204V18L208 20L212 14L204 9L199 12.5H191L186 9Z" fill="#06142B" />
+                <path d="M192 10.5C193.5 13 196.5 13 198 10.5" stroke="#B3D236" stroke-width="1.6" stroke-linecap="round" />
+                <circle cx="198.5" cy="18" r="1.8" fill="#B3D236" />
+              </g>
+            </svg>
+          </div>
           <div class="ts-footer-bottom__right">
             <a href="${escapeHtml(resolveRouteHref("/admin/login"))}" class="ts-utility-link">Admin Studio</a>
             ${

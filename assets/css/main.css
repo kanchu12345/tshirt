@@ -3897,3 +3897,81 @@ body.ts-ve-active .ts-welcome-side__img {
   opacity: 1;
   transform: translateY(0);
 }
+
+/* ==========================================================================
+   Footer Bottom Bar: Cute Cartoon Sewing Machine, Scissors & T-Shirt Animation
+   ========================================================================== */
+.ts-footer-craft-anim {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ts-stitch-line {
+  animation: tsStitchDash 1.2s linear infinite;
+}
+
+.ts-sew-needle {
+  animation: tsNeedleBob 0.35s ease-in-out infinite;
+}
+
+.ts-scissors {
+  transform-origin: 108px 18px;
+  animation: tsScissorSlide 2.6s ease-in-out infinite;
+}
+
+.ts-scissor-blade-top {
+  transform-origin: 108px 18px;
+  animation: tsScissorSnipTop 0.7s ease-in-out infinite;
+}
+
+.ts-scissor-blade-bot {
+  transform-origin: 108px 18px;
+  animation: tsScissorSnipBot 0.7s ease-in-out infinite;
+}
+
+.ts-mini-tshirt {
+  transform-origin: 195px 20px;
+  animation: tsMiniTeeBounce 2.2s ease-in-out infinite;
+}
+
+@keyframes tsStitchDash {
+  to { stroke-dashoffset: -20; }
+}
+
+@keyframes tsNeedleBob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(3px); }
+}
+
+@keyframes tsScissorSlide {
+  0%, 100% { transform: translateX(-8px); }
+  50% { transform: translateX(10px); }
+}
+
+@keyframes tsScissorSnipTop {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(10deg); }
+}
+
+@keyframes tsScissorSnipBot {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-10deg); }
+}
+
+@keyframes tsMiniTeeBounce {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-3px) rotate(3deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ts-stitch-line,
+  .ts-sew-needle,
+  .ts-scissors,
+  .ts-scissor-blade-top,
+  .ts-scissor-blade-bot,
+  .ts-mini-tshirt {
+    animation: none;
+  }
+}
