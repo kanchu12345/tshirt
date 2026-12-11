@@ -266,7 +266,7 @@ export function renderProductCard(product, cms, { showCategoryName = true } = {}
           <button type="button" class="btn btn-subtle btn-sm" data-action="quick-view" data-slug="${escapeHtml(product.slug)}">
             Quick View
           </button>
-          <a href="${escapeHtml(productUrl)}" class="btn btn-primary btn-sm">
+          <a href="${escapeHtml(productHref)}" class="btn btn-primary btn-sm">
             View Details
           </a>
           <a href="${escapeHtml(buildWhatsAppUrl(`Hi Thread & Stitch, I'm interested in "${product.title}". Please share pricing.`, "94741134881"))}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm ts-card-wa-btn" aria-label="WhatsApp quote for ${escapeHtml(product.title)}" title="WhatsApp Quote">
