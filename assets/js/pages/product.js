@@ -28,6 +28,7 @@ async function initProductPage() {
 
   const products = (cms.products || []).filter((p) => p.isVisible !== false);
   const product = products.find((p) => p.slug === slug) || products[0] || null;
+  const productIndex = product ? (cms.products || []).findIndex((p) => p.slug === product.slug) : -1;
 
   if (!product) {
     main.innerHTML = `
@@ -106,6 +107,7 @@ async function initProductPage() {
                 <img
                   id="pdp-main-img"
                   class="ts-pdp-main-img"
+                  ${productIndex >= 0 ? `data-cms-path="products.${productIndex}.imageUrl" data-cms-type="image" data-cms-label="Product Main Photo"` : ""}
                   src="${escapeHtml(resolveAssetUrl(activeImageRaw))}"
                   alt="${escapeHtml(product.imageAlt || product.title)}${activeColor ? ` - ${escapeHtml(activeColor.name)}` : ""}"
                 />
@@ -136,18 +138,18 @@ async function initProductPage() {
             <div>
               <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;">
                 ${category ? `<span class="bb-eyebrow-light">${escapeHtml(category.name)}</span>` : ""}
-                ${product.badge ? `<span class="admin-badge admin-badge--new">${escapeHtml(product.badge)}</span>` : ""}
+                ${product.badge ? `<span class="admin-badge admin-badge--new" ${productIndex >= 0 ? `data-cms-path="products.${productIndex}.badge" data-cms-label="Product Badge"` : ""}>${escapeHtml(product.badge)}</span>` : ""}
               </div>
 
-              <h1 class="heading-h1">${escapeHtml(product.title)}</h1>
+              <h1 class="heading-h1" ${productIndex >= 0 ? `data-cms-path="products.${productIndex}.title" data-cms-label="Product Title"` : ""}>${escapeHtml(product.title)}</h1>
 
               <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:14px;margin-top:14px;">
-                <span class="font-mono" style="font-size:1.75rem;font-weight:800;color:var(--bb-cobalt);">${escapeHtml(formatLkr(product.startingPriceLkr, symbol))}</span>
+                <span class="font-mono" style="font-size:1.75rem;font-weight:800;color:var(--bb-cobalt);" ${productIndex >= 0 ? `data-cms-path="products.${productIndex}.startingPriceLkr" data-cms-label="Starting Price (LKR Number)"` : ""}>${escapeHtml(formatLkr(product.startingPriceLkr, symbol))}</span>
                 ${Number(product.moq) > 0 ? `<span class="font-mono text-muted" style="font-size:0.85rem;">Min Order: ${escapeHtml(product.moq)} pcs</span>` : ""}
                 ${Number(product.maxOrderQty) > 0 ? `<span class="font-mono text-muted" style="font-size:0.85rem;">Max Order: ${escapeHtml(product.maxOrderQty)} pcs</span>` : ""}
               </div>
 
-              <p class="text-secondary" style="margin:14px 0 0;line-height:1.65;">${escapeHtml(product.description || product.shortDescription || "")}</p>
+              <p class="text-secondary" style="margin:14px 0 0;line-height:1.65;" ${productIndex >= 0 ? `data-cms-path="products.${productIndex}.description" data-cms-label="Product Description"` : ""}>${escapeHtml(product.description || product.shortDescription || "")}</p>
 
               <!-- Color Swatches -->
               ${
