@@ -5,7 +5,7 @@
 
 import { getQueryParam, resolveAssetUrl, resolveRouteHref } from "../path-utils.js";
 import { initStorefrontShell } from "../shell.js";
-import { bindProductCardEvents, escapeHtml, renderProductCard } from "../store.js";
+import { bindProductCardEvents, escapeHtml, renderProductCard } from "../store.js?v=20261211j";
 
 async function initShopPage() {
   const initialCategory = getQueryParam("category") || "";
