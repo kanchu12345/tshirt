@@ -3525,12 +3525,38 @@ body:not(.admin-body),
 }
 
 @media (max-width: 639px) {
+  .ts-product-grid:not(.ts-product-grid--list) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
   .ts-product-card__media {
-    max-height: 165px;
+    max-height: 155px;
     padding: 6px;
   }
 
   .ts-product-card__body {
-    padding: 10px !important;
+    padding: 8px 10px !important;
+    gap: 4px !important;
+  }
+
+  .ts-product-card__title {
+    font-size: 0.82rem !important;
+  }
+
+  .ts-product-card__desc {
+    display: none;
+  }
+
+  .ts-product-card__actions {
+    flex-direction: column;
+    gap: 6px !important;
+  }
+
+  .ts-product-card__actions .btn {
+    width: 100%;
+    padding: 6px 8px !important;
+    font-size: 0.76rem !important;
+    min-height: 32px !important;
   }
 }
