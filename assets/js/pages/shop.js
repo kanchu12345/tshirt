@@ -56,7 +56,7 @@ async function initShopPage() {
     "sublimation-t-shirts": {
       name: "Sublimation T-Shirts & Team Sportswear",
       description:
-        "Full-colour sublimation printed T-shirts, breathable micromesh team jerseys, wetlook athletic tees, and club sportswear manufactured in Homagama.",
+        "Full-color sublimation printed T-shirts, breathable micromesh team jerseys, wetlook performance tees, and club sportswear manufactured in Homagama.",
       slugs: ["sublimation-t-shirts", "sportswear", "t-shirts"],
       subcategories: uniqueSubs([
         ...(categories.find((c) => c.slug === "sportswear")?.subcategories || []),
@@ -67,7 +67,7 @@ async function initShopPage() {
     "corporate-t-shirts": {
       name: "Corporate T-Shirts & Polo Uniforms",
       description:
-        "19-colour 220 GSM cotton-poly pique polo shirts, combed cotton crew necks, heavyweight oversized tees, and corporate staff uniforms.",
+        "19-color 220 GSM cotton-poly pique polo shirts, baby pique and wetlook tees, combed cotton crew necks, and tailored corporate uniforms.",
       slugs: [
         "corporate-t-shirts",
         "polo-shirts",
@@ -84,7 +84,7 @@ async function initShopPage() {
     men: {
       name: "Men's Apparel Collection",
       description:
-        "Crew neck single jersey T-shirts, 19-colour corporate pique polos, heavyweight oversized fits, hoodies, and athletic wear manufactured in Homagama.",
+        "Crew neck single jersey T-shirts, 19-color corporate pique polos, baby pique & wetlook tees, brushed fleece hoodies, and athletic wear manufactured in Homagama.",
       slugs: [
         "men",
         "t-shirts",

@@ -123,8 +123,8 @@ export async function renderAdminCatalog(container, ctx) {
 
           <div class="ts-field">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-              <label class="ts-label" for="pe-subcat" style="margin:0;">Dropdown Subcategory (Optional)</label>
-              <button type="button" id="pe-quick-add-sub" style="border:0;background:none;color:var(--bb-cobalt);font-size:0.78rem;font-weight:800;cursor:pointer;">+ New Dropdown Item</button>
+              <label class="ts-label" for="pe-subcat" style="margin:0;">Style / Subcategory Filter (Optional)</label>
+              <button type="button" id="pe-quick-add-sub" style="border:0;background:none;color:var(--bb-cobalt);font-size:0.78rem;font-weight:800;cursor:pointer;">+ New Style Filter</button>
             </div>
             <select class="ts-select" id="pe-subcat">
               <option value="">— None / Show in All —</option>
@@ -546,24 +546,24 @@ export async function renderAdminCatalog(container, ctx) {
     container.innerHTML = `
       <div class="admin-panel">
         <div class="admin-panel__head">
-          <h2>${cat.id ? `✏️ Edit Category &amp; Dropdowns: ${escapeHtml(cat.name)}` : "➕ Add New Category &amp; Menu Dropdown"}</h2>
+          <h2>${cat.id ? `✏️ Edit Category &amp; Style Filters: ${escapeHtml(cat.name)}` : "➕ Add New Category"}</h2>
           <div style="display:flex;gap:8px;">
             <button type="button" id="ce-cancel" class="btn btn-subtle btn-sm">← Back to Categories</button>
-            <button type="button" id="ce-save-top" class="btn btn-primary btn-sm">Save Category &amp; Menu</button>
+            <button type="button" id="ce-save-top" class="btn btn-primary btn-sm">Save Category</button>
           </div>
         </div>
 
         <div class="ts-alert ts-alert--info" style="margin-bottom:16px;">
-          <strong>✓ Auto-Linked Everywhere:</strong> Saving here automatically updates the <strong>Top Menu Bar</strong>, <strong>Dropdown Menu Items</strong>, <strong>Home Carousel</strong>, <strong>Shop Page</strong>, <strong>Quote Form</strong> &amp; <strong>Footer</strong>!
+          <strong>✓ Auto-Linked Everywhere:</strong> Saving here automatically updates the <strong>Top Menu Bar</strong> (for new custom categories), <strong>Home Carousel</strong>, <strong>Shop Page &amp; Style Filter Pills</strong>, <strong>Quote Form</strong> &amp; <strong>Footer</strong>!
         </div>
 
         <div class="admin-grid-2">
           <div class="ts-field">
-            <label class="ts-label" for="ce-name">Category Name * (Shown in Top Menu Bar)</label>
+            <label class="ts-label" for="ce-name">Category Name *</label>
             <input class="ts-input" id="ce-name" value="${escapeHtml(cat.name || "")}" placeholder="e.g. Polo Shirts, Oversized Tees, Jackets" />
           </div>
           <div class="ts-field">
-            <label class="ts-label" for="ce-order">Menu Position Order (1 = First)</label>
+            <label class="ts-label" for="ce-order">Display Position Order (1 = First)</label>
             <input class="ts-input font-mono" type="number" id="ce-order" value="${escapeHtml(cat.displayOrder ?? categories.length + 1)}" />
           </div>
           <div class="ts-field" style="grid-column:1/-1;">
@@ -575,19 +575,19 @@ export async function renderAdminCatalog(container, ctx) {
           </div>
         </div>
 
-        <!-- Visual Dropdown Subcategories Manager -->
+        <!-- Visual Style Filter Subcategories Manager -->
         <div style="margin-top:20px;padding-top:16px;border-top:2px solid var(--border-subtle);">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
             <div>
-              <h3 style="margin:0;font-family:var(--font-display);">▾ Dropdown Menu Subcategories (${subs.length})</h3>
-              <p class="text-muted" style="margin:2px 0 0;font-size:0.8rem;">These appear inside the dropdown when hovering "${escapeHtml(cat.name || "this category")}" in the top menu bar, and as filter pills on its page.</p>
+              <h3 style="margin:0;font-family:var(--font-display);">🏷️ Shop Style Filter Pills (${subs.length})</h3>
+              <p class="text-muted" style="margin:2px 0 0;font-size:0.8rem;">These appear as quick filter buttons on the Shop page when viewing "${escapeHtml(cat.name || "this category")}".</p>
             </div>
-            <button type="button" id="ce-add-sub" class="btn btn-outline-navy btn-sm">+ Add Dropdown Item</button>
+            <button type="button" id="ce-add-sub" class="btn btn-outline-navy btn-sm">+ Add Style Filter</button>
           </div>
 
           ${
             subs.length === 0
-              ? `<p class="text-muted" style="padding:12px;text-align:center;border:1px dashed var(--border-subtle);border-radius:var(--radius-sm);">No dropdown items yet. Click "+ Add Dropdown Item" to add styles (e.g. Crew Neck, Oversized, V-Neck).</p>`
+              ? `<p class="text-muted" style="padding:12px;text-align:center;border:1px dashed var(--border-subtle);border-radius:var(--radius-sm);">No style filters yet. Click "+ Add Style Filter" to add styles (e.g. Crew Neck, Oversized, V-Neck).</p>`
               : subs
                   .map(
                     (subLabel, sIdx) => `
@@ -796,7 +796,7 @@ export async function renderAdminCatalog(container, ctx) {
     container.innerHTML = `
       <div class="admin-subtabs">
         <button type="button" class="admin-subtab ${subtab === "products" ? "is-active" : ""}" data-cat-tab="products">👕 T-Shirts &amp; Products (${products.length})</button>
-        <button type="button" class="admin-subtab ${subtab === "categories" ? "is-active" : ""}" data-cat-tab="categories">📂 Categories &amp; Menu Dropdowns (${categories.length})</button>
+        <button type="button" class="admin-subtab ${subtab === "categories" ? "is-active" : ""}" data-cat-tab="categories">📂 Categories &amp; Style Filters (${categories.length})</button>
       </div>
 
       ${
@@ -900,8 +900,8 @@ export async function renderAdminCatalog(container, ctx) {
           <div class="admin-panel">
             <div class="admin-panel__head">
               <div>
-                <h2 style="margin:0;">📂 Categories &amp; Top Menu Dropdowns (${sortedCategories.length})</h2>
-                <p class="text-muted" style="margin:4px 0 0;font-size:0.82rem;">✓ Auto-linked: Adding, editing, or reordering here automatically updates the <strong>Top Menu Bar</strong>, <strong>Dropdown Items</strong>, <strong>Home Carousel</strong>, <strong>Shop Page</strong>, <strong>Quote Form</strong> &amp; <strong>Footer</strong>!</p>
+                <h2 style="margin:0;">📂 Categories &amp; Shop Style Filters (${sortedCategories.length})</h2>
+                <p class="text-muted" style="margin:4px 0 0;font-size:0.82rem;">✓ Auto-linked: Adding, editing, or reordering here automatically updates the <strong>Home Carousel</strong>, <strong>Shop Page &amp; Style Filter Pills</strong>, <strong>Quote Form</strong>, <strong>Footer</strong> &amp; <strong>Top Menu</strong> (for new custom categories)!</p>
               </div>
               <button type="button" id="cat-add-cat" class="btn btn-primary btn-sm">+ Add New Category</button>
             </div>
@@ -910,8 +910,8 @@ export async function renderAdminCatalog(container, ctx) {
                 <thead>
                   <tr>
                     <th>Order</th>
-                    <th>Menu Category</th>
-                    <th>Dropdown Subcategories</th>
+                    <th>Category</th>
+                    <th>Shop Style Filter Pills</th>
                     <th>Products</th>
                     <th>Actions</th>
                   </tr>

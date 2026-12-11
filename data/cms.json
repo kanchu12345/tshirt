@@ -318,7 +318,7 @@
       "secondaryCtaLabel": "Request a Quote",
       "secondaryCtaHref": "/custom-orders",
       "imageUrl": "/images/tshirt-lk/hero-banner-1.webp",
-      "imageAlt": "Folded navy and white custom printed T-shirts at Thread & Stitch Homagama"
+      "imageAlt": "Custom printed promotional T-shirts, corporate polos, sports jerseys, caps, and merchandise by Thread & Stitch"
     },
     {
       "id": "hero-corporate-polos",
@@ -330,7 +330,7 @@
       "secondaryCtaLabel": "Bulk Uniform Quote",
       "secondaryCtaHref": "/custom-orders",
       "imageUrl": "/images/tshirt-lk/hero-banner-2.webp",
-      "imageAlt": "Corporate navy polo shirts with embroidered chest logo"
+      "imageAlt": "Corporate polo shirts, branded caps, sportswear, and custom promotional merchandise"
     },
     {
       "id": "hero-sportswear",
@@ -342,7 +342,7 @@
       "secondaryCtaLabel": "Order Team Kits",
       "secondaryCtaHref": "/custom-orders",
       "imageUrl": "/images/tshirt-lk/cat-jersey.jpg",
-      "imageAlt": "Custom sublimated athletic jerseys arranged on a rack"
+      "imageAlt": "Full-color sublimated sports jerseys in custom team designs"
     },
     {
       "id": "hero-hoodies-gifts",
@@ -354,7 +354,7 @@
       "secondaryCtaLabel": "Get a Quote",
       "secondaryCtaHref": "/custom-orders",
       "imageUrl": "/images/tshirt-lk/cat-caps.jpg",
-      "imageAlt": "Custom fleece hoodies, branded caps, and corporate gift kits"
+      "imageAlt": "Custom branded promotional caps and team apparel"
     }
   ],
   "mobilePromoCards": [
@@ -391,20 +391,20 @@
       "eyebrow": "Welcome to",
       "brandHighlight": "Thread & Stitch",
       "heading": "HIGH QUALITY PROMOTIONAL T-SHIRTS",
-      "subheading": "Let's work together!!!",
+      "subheading": "From Fabric Cut to Final Print, Under One Roof",
       "body": "Based on Galwila Road, Homagama, Thread & Stitch manufactures and customizes apparel for corporate teams, schools, retail labels, and community events across Sri Lanka. By managing pattern cutting, sewing, screen printing, DTF transfers, and multi-head embroidery in one facility, we keep quality steady and lead times predictable.",
       "ctaLabel": "View More",
       "ctaHref": "/about",
-      "primaryImageUrl": "/images/sections/welcome-workshop-sewing.jpg",
-      "primaryImageAlt": "Tailoring and garment assembly line at Thread & Stitch Homagama",
+      "primaryImageUrl": "/images/tshirt-lk/welcome.jpg",
+      "primaryImageAlt": "Row of custom contrast-tipping polo shirts in multiple brand colors on wooden hangers",
       "secondaryImageUrl": "/images/sections/welcome-print-inspection.jpg",
       "secondaryImageAlt": "Screen print and embroidery quality check table",
       "imageUrl": "/images/tshirt-lk/welcome.jpg"
     },
     "categoriesHeading": {
       "eyebrow": "Product Catalog",
-      "heading": "LATEST FEATURED PRODUCTS",
-      "subtitle": "In our recent works, we've woven a tapestry of innovation and dedication, each project telling a unique story of creativity and excellence."
+      "heading": "EXPLORE OUR APPAREL CATEGORIES",
+      "subtitle": "From everyday combed cotton T-shirts and 19-color corporate polos to sublimation team jerseys, hoodies, caps, and branded gifts — all manufactured and customized in Homagama."
     },
     "featuredProducts": {
       "eyebrow": "Ready for Branding",
@@ -419,35 +419,35 @@
       "items": [
         {
           "id": "pillar-delivery",
-          "title": "Worldwide Shipping",
-          "description": "Best shipping services on your orders.",
+          "title": "Islandwide & Export Delivery",
+          "description": "Fast courier dispatch across all 25 districts in Sri Lanka, plus export shipping.",
           "icon": "truck"
         },
         {
           "id": "pillar-quality",
-          "title": "Satisfaction Guaranteed",
-          "description": "Best Price for your choices",
+          "title": "Direct Factory Pricing",
+          "description": "Honest LKR tier rates and quality-checked garments straight from Homagama.",
           "icon": "award"
         },
         {
           "id": "pillar-support",
-          "title": "24/7 Customer Service",
+          "title": "Direct WhatsApp & Phone Desk",
           "description": "+94 74 113 4881",
           "icon": "phone"
         }
       ]
     },
     "midPageCtaBanner": {
-      "eyebrow": "Looking for branded Promotional Products?",
-      "heading": "We do what you Need?",
-      "body": "We ensure that the quality of our product meet up with the specification of our customers need. We want to delight and surprise our customer in a good way for our products to give 100% satisfaction in all way.",
-      "ctaLabel": "",
+      "eyebrow": "Looking for Custom Branded Apparel?",
+      "heading": "Built Exactly to Your Brand Specs",
+      "body": "Every order is cut, stitched, and branded to your exact fabric weight, color palette, and artwork specifications. Before full production begins, we confirm digital mockups and finish checks so your team receives uniforms and merchandise that look sharp wash after wash.",
+      "ctaLabel": "Get a Custom Quote",
       "ctaHref": "/custom-orders",
       "secondaryCtaLabel": "View Portfolio Gallery",
       "secondaryCtaHref": "/gallery",
       "videoUrl": "",
       "backgroundImageUrl": "/images/banners/midpage-custom-apparel.jpg",
-      "backgroundImageAlt": "Rows of custom branded apparel ready for dispatch"
+      "backgroundImageAlt": "Thread & Stitch custom printed white T-shirt and embroidered navy polo showcase"
     },
     "valueCustomers": {
       "eyebrow": "Organizations We Supply",
@@ -643,7 +643,7 @@
         "XXL"
       ],
       "imageUrl": "/images/tshirt-lk/sj-navy-blue.jpg",
-      "imageAlt": "Classic 180 GSM single jersey crew neck T-shirt in Midnight Navy",
+      "imageAlt": "Classic 180 GSM single jersey crew neck T-shirt in Navy Blue",
       "galleryImages": [
         "/images/tshirt-lk/sj-navy-blue.jpg",
         "/images/tshirt-lk/sj-royal-blue.jpg",
@@ -656,44 +656,45 @@
     {
       "id": "prod-02",
       "slug": "heavyweight-240gsm-oversized-drop-shoulder-tee",
-      "title": "Baby Pique & Wetlook Crew Neck T-Shirt",
+      "title": "Baby Pique & Wetlook Custom T-Shirt",
       "categorySlug": "t-shirts",
-      "shortDescription": "Boxy streetwear silhouette with a thick 2.5 cm ribbed collar designed for clothing brands and bold back prints.",
-      "description": "Built for independent Sri Lankan apparel labels and college merchandise drops, our 240 GSM Heavyweight Oversized Tee holds a clean boxy drape without feeling stiff. The dense knit surface delivers sharp detail on large-format DTF transfers and high-opacity plastisol screen prints.",
-      "fabric": "100% Ring-Spun Combed Cotton",
-      "gsm": "240 GSM",
+      "shortDescription": "Breathable baby pique and smooth quick-dry wetlook tees tailored for corporate events, promotional teams, and vibrant custom prints.",
+      "description": "Available in soft micro-textured baby pique and smooth quick-dry wetlook fabrics, this versatile T-shirt range is engineered for Sri Lanka's warm climate. Ideal for brand activations, staff events, and club teams, it holds crisp screen prints, full-color DTF transfers, and neat left-chest embroidery across crew neck, V-neck, and collared cuts.",
+      "fabric": "Baby Pique Cotton-Poly / Wetlook Performance Knit",
+      "gsm": "180–200 GSM",
       "moq": 15,
-      "startingPriceLkr": 2850,
-      "badge": "Brand Favorite",
+      "startingPriceLkr": 2150,
+      "badge": "Event Favorite",
       "printMethods": [
         "DTF Printing",
         "Screen Printing",
-        "Puff Print"
+        "Embroidery",
+        "Sublimation"
       ],
       "colors": [
         {
-          "name": "Baby Pique Charcoal",
-          "hex": "#374151",
+          "name": "Baby Pique Black (Sky Trim)",
+          "hex": "#1F2937",
           "imageUrl": "/images/tshirt-lk/baby-pique-1.jpg"
         },
         {
-          "name": "Baby Pique Navy",
-          "hex": "#112240",
+          "name": "Baby Pique Jet Black (V-Neck)",
+          "hex": "#111827",
           "imageUrl": "/images/tshirt-lk/baby-pique-2.jpg"
         },
         {
-          "name": "Wetlook Classic",
-          "hex": "#1E3A8A",
+          "name": "Wetlook Pure White",
+          "hex": "#FFFFFF",
           "imageUrl": "/images/tshirt-lk/wetlook-1.jpg"
         },
         {
-          "name": "Wetlook Cobalt",
-          "hex": "#2563EB",
+          "name": "Wetlook Charcoal Grey",
+          "hex": "#52525B",
           "imageUrl": "/images/tshirt-lk/wetlook-2.jpg"
         },
         {
-          "name": "Wetlook Dark",
-          "hex": "#111827",
+          "name": "Wetlook Graphic White",
+          "hex": "#F3F4F6",
           "imageUrl": "/images/tshirt-lk/wetlook-3.jpg"
         }
       ],
@@ -706,7 +707,7 @@
         "XXL"
       ],
       "imageUrl": "/images/tshirt-lk/baby-pique-1.jpg",
-      "imageAlt": "Heavyweight 240 GSM oversized T-shirt in Jet Black",
+      "imageAlt": "Baby pique black custom polo and wetlook promotional T-shirt range",
       "galleryImages": [
         "/images/tshirt-lk/baby-pique-1.jpg",
         "/images/tshirt-lk/baby-pique-2.jpg",
@@ -719,7 +720,7 @@
     {
       "id": "prod-03",
       "slug": "corporate-220gsm-cotton-pique-polo-shirt",
-      "title": "Corporate 220 GSM 65/35 Pique Polo T-Shirt (19 Colours)",
+      "title": "Corporate 220 GSM 65/35 Pique Polo T-Shirt (19 Colors)",
       "categorySlug": "polo-shirts",
       "shortDescription": "Crisp knit collar polo with side vents and reinforced two-button placket, engineered for left-chest embroidery.",
       "description": "Our signature Corporate Pique Polo blends 65% cotton with 35% polyester for breathability, low shrinkage, and easy ironing. Ideal for sales teams, logistics staff, and office uniforms, it accepts high-density chest embroidery and clean sleeve logos.",
@@ -770,12 +771,12 @@
           "imageUrl": "/images/tshirt-lk/polo-black-melange.jpg"
         },
         {
-          "name": "Gray Melange",
+          "name": "Grey Melange",
           "hex": "#9CA3AF",
           "imageUrl": "/images/tshirt-lk/polo-gray-melange.jpg"
         },
         {
-          "name": "Steel Gray",
+          "name": "Steel Grey",
           "hex": "#5A6270",
           "imageUrl": "/images/tshirt-lk/polo-steel-gray.jpg"
         },
@@ -839,7 +840,7 @@
         "XXL"
       ],
       "imageUrl": "/images/tshirt-lk/polo-midnight-navy.jpg",
-      "imageAlt": "Corporate 220 GSM pique polo shirt in Brand Navy",
+      "imageAlt": "Corporate 220 GSM 65/35 pique polo shirt in Midnight Navy",
       "galleryImages": [
         "/images/tshirt-lk/polo-midnight-navy.jpg",
         "/images/tshirt-lk/polo-royal-blue.jpg",
@@ -866,37 +867,38 @@
     {
       "id": "prod-04",
       "slug": "contrast-tipping-event-polo-shirt",
-      "title": "Contrast Tipping 230 GSM Event Polo Shirt",
+      "title": "Contrast Tipping & Wetlook Collared Event Polo",
       "categorySlug": "polo-shirts",
-      "shortDescription": "Two-tone collar and cuff trim polo tailored for exhibitions, dealer meets, and university clubs.",
-      "description": "Add instant team identity without loud prints. The Contrast Tipping Polo pairs a durable 230 GSM cotton-rich pique body with custom-knitted striped collar and sleeve ribbing matched to your brand palette.",
-      "fabric": "100% Cotton / 65-35 Pique Options",
-      "gsm": "230 GSM",
+      "shortDescription": "Collared wetlook and 230 GSM contrast-trim polo shirts tailored for corporate events, dealer meets, hospitality teams, and clubs.",
+      "description": "Stand out with sharp team identity at exhibitions, resorts, and corporate events. Choose between smooth quick-dry wetlook collared polos and durable 230 GSM cotton-rich pique with custom contrast cuff and collar tipping matched to your brand colors.",
+      "fabric": "Wetlook Performance Knit / 230 GSM Cotton-Poly Pique",
+      "gsm": "200–230 GSM",
       "moq": 30,
       "startingPriceLkr": 2650,
       "badge": "Custom Trim",
       "printMethods": [
         "Embroidery",
+        "DTF Printing",
         "Screen Printing"
       ],
       "colors": [
         {
-          "name": "Wetlook Coloured Style 1",
-          "hex": "#1B469B",
+          "name": "Wetlook Maroon",
+          "hex": "#7A353B",
           "imageUrl": "/images/tshirt-lk/wetlook-col-1.jpg"
         },
         {
-          "name": "Wetlook Coloured Style 2",
-          "hex": "#DC2626",
+          "name": "White / Navy Cuff Trim",
+          "hex": "#FFFFFF",
           "imageUrl": "/images/tshirt-lk/wetlook-col-2.jpg"
         },
         {
-          "name": "Teal Green",
+          "name": "Teal Green Pique",
           "hex": "#0D7377",
           "imageUrl": "/images/tshirt-lk/polo-teal-green.jpg"
         },
         {
-          "name": "Chilly Red",
+          "name": "Chilly Red Pique",
           "hex": "#D62828",
           "imageUrl": "/images/tshirt-lk/polo-chilly-red.jpg"
         }
@@ -910,7 +912,7 @@
         "XXL"
       ],
       "imageUrl": "/images/tshirt-lk/wetlook-col-1.jpg",
-      "imageAlt": "Contrast tipping polo shirt in navy with sky blue collar stripes",
+      "imageAlt": "Collared wetlook and contrast-tipping event polo shirt in Maroon",
       "galleryImages": [
         "/images/tshirt-lk/wetlook-col-1.jpg",
         "/images/tshirt-lk/wetlook-col-2.jpg",
@@ -988,23 +990,23 @@
       ],
       "colors": [
         {
-          "name": "Navy Promotional",
-          "hex": "#0F1D3A",
+          "name": "Black / Purple Trim",
+          "hex": "#14161A",
           "imageUrl": "/images/tshirt-lk/cap-1.jpg"
         },
         {
-          "name": "Royal Blue Promotional",
-          "hex": "#1B469B",
+          "name": "Black / Purple Strap Back",
+          "hex": "#6B21A8",
           "imageUrl": "/images/tshirt-lk/cap-2.jpg"
         },
         {
-          "name": "Classic Black",
-          "hex": "#14161A",
+          "name": "Black / Yellow Piping",
+          "hex": "#EAB308",
           "imageUrl": "/images/tshirt-lk/cap-3.jpg"
         },
         {
-          "name": "Red / Two-Tone",
-          "hex": "#B91C1C",
+          "name": "Deep Maroon",
+          "hex": "#7F1D1D",
           "imageUrl": "/images/tshirt-lk/cap-4.jpg"
         }
       ],
@@ -1012,7 +1014,7 @@
         "Free Size (Adjustable)"
       ],
       "imageUrl": "/images/tshirt-lk/cap-1.jpg",
-      "imageAlt": "Structured 6-panel cotton twill cap in Midnight Navy",
+      "imageAlt": "Structured 6-panel cotton twill promotional cap in Black with custom peak trim and front branding",
       "galleryImages": [
         "/images/tshirt-lk/cap-1.jpg",
         "/images/tshirt-lk/cap-2.jpg",
@@ -1153,7 +1155,7 @@
         "XXL"
       ],
       "imageUrl": "/images/tshirt-lk/cat-jersey.jpg",
-      "imageAlt": "Custom sublimated micromesh sports jersey in navy and sky blue",
+      "imageAlt": "Custom full-color sublimated micromesh sports jerseys",
       "galleryImages": [
         "/images/tshirt-lk/cat-jersey.jpg",
         "/images/tshirt-lk/cat-sportswear.jpg"
@@ -1209,56 +1211,56 @@
       "name": "Lanka Horizon Logistics",
       "industry": "Freight & Fleet",
       "imageUrl": "/images/clients/lanka-horizon-logistics.svg",
-      "alt": "Lanka Horizon Logistics placeholder client logo"
+      "alt": "Lanka Horizon Logistics client logo"
     },
     {
       "id": "client-02",
       "name": "Colombo Bay Hospitality",
       "industry": "Hotels & Dining",
       "imageUrl": "/images/clients/colombo-bay-hospitality.svg",
-      "alt": "Colombo Bay Hospitality placeholder client logo"
+      "alt": "Colombo Bay Hospitality client logo"
     },
     {
       "id": "client-03",
       "name": "Serendib Tech Labs",
       "industry": "Software & IT",
       "imageUrl": "/images/clients/serendib-tech-labs.svg",
-      "alt": "Serendib Tech Labs placeholder client logo"
+      "alt": "Serendib Tech Labs client logo"
     },
     {
       "id": "client-04",
       "name": "Kelani Valley Plantations",
       "industry": "Agribusiness",
       "imageUrl": "/images/clients/kelani-valley-plantations.svg",
-      "alt": "Kelani Valley Plantations placeholder client logo"
+      "alt": "Kelani Valley Plantations client logo"
     },
     {
       "id": "client-05",
       "name": "Southern Star Finance",
       "industry": "Financial Services",
       "imageUrl": "/images/clients/southern-star-finance.svg",
-      "alt": "Southern Star Finance placeholder client logo"
+      "alt": "Southern Star Finance client logo"
     },
     {
       "id": "client-06",
       "name": "Metro Campus Colombo",
       "industry": "Higher Education",
       "imageUrl": "/images/clients/metro-campus-colombo.svg",
-      "alt": "Metro Campus Colombo placeholder client logo"
+      "alt": "Metro Campus Colombo client logo"
     },
     {
       "id": "client-07",
       "name": "Ceylon Crest Pharmaceuticals",
       "industry": "Healthcare",
       "imageUrl": "/images/clients/ceylon-crest-pharma.svg",
-      "alt": "Ceylon Crest Pharmaceuticals placeholder client logo"
+      "alt": "Ceylon Crest Pharmaceuticals client logo"
     },
     {
       "id": "client-08",
       "name": "Galle Harbour Engineering",
       "industry": "Industrial Services",
       "imageUrl": "/images/clients/galle-harbour-engineering.svg",
-      "alt": "Galle Harbour Engineering placeholder client logo"
+      "alt": "Galle Harbour Engineering client logo"
     }
   ],
   "testimonials": [
@@ -1548,9 +1550,9 @@
       "subtitle": "Share your category, estimated quantity, and branding method for fast LKR pricing from Galwila Road, Homagama.",
       "bannerImageUrl": "/images/banners/custom-orders-banner.jpg",
       "bannerImageAlt": "Thread & Stitch custom T-shirt and polo quotation desk",
-      "formHeading": "Get a Quotation Free",
-      "formSubheading": "Our production coordinator reviews every request and replies with pricing, fabric GSM options, and delivery dates.",
-      "submitLabel": "Request for Quotation",
+      "formHeading": "Request a Free Quotation",
+      "formSubheading": "Our production coordinator reviews every request and replies with LKR tier pricing, fabric GSM options, and delivery dates.",
+      "submitLabel": "Request Quotation",
       "sidebarHeading": "Need an Urgent Estimate?",
       "sidebarBody": "Call or WhatsApp our Homagama production desk on 074 113 4881 between 9:00 AM and 6:30 PM (Mon to Sat) with your deadline and logo."
     },
@@ -1672,8 +1674,8 @@
       "tables": [
         {
           "id": "regular-crew-polo",
-          "title": "Classic Crew Neck & Corporate Pique Polo (Regular Fit)",
-          "note": "Balanced Sri Lankan retail and corporate uniform cut.",
+          "title": "Regular Fit T-Shirts, Baby Pique, Wetlook & Corporate Polos",
+          "note": "Balanced Sri Lankan retail, event, and corporate uniform cut.",
           "columns": [
             "Size",
             "Chest",
@@ -1759,8 +1761,8 @@
         },
         {
           "id": "oversized-boxy",
-          "title": "Heavyweight 240 GSM Oversized Drop-Shoulder Tee",
-          "note": "Relaxed boxy drape with dropped shoulder seams.",
+          "title": "Oversized & Relaxed Drop-Shoulder Fit (220–240 GSM Custom Orders)",
+          "note": "Relaxed boxy drape with dropped shoulder seams, available on custom bulk runs.",
           "columns": [
             "Size",
             "Chest",
@@ -2259,7 +2261,7 @@
       "filename": "lanka-horizon-logistics.svg",
       "sourceType": "seed",
       "mimeType": "image/svg+xml",
-      "alt": "Lanka Horizon Logistics placeholder client logo",
+      "alt": "Lanka Horizon Logistics client logo",
       "createdAt": "2026-12-08T01:16:43.853Z"
     },
     {
@@ -2268,7 +2270,7 @@
       "filename": "colombo-bay-hospitality.svg",
       "sourceType": "seed",
       "mimeType": "image/svg+xml",
-      "alt": "Colombo Bay Hospitality placeholder client logo",
+      "alt": "Colombo Bay Hospitality client logo",
       "createdAt": "2026-12-08T01:16:43.853Z"
     },
     {
@@ -2277,7 +2279,7 @@
       "filename": "serendib-tech-labs.svg",
       "sourceType": "seed",
       "mimeType": "image/svg+xml",
-      "alt": "Serendib Tech Labs placeholder client logo",
+      "alt": "Serendib Tech Labs client logo",
       "createdAt": "2026-12-08T01:16:43.853Z"
     },
     {
@@ -2286,7 +2288,7 @@
       "filename": "kelani-valley-plantations.svg",
       "sourceType": "seed",
       "mimeType": "image/svg+xml",
-      "alt": "Kelani Valley Plantations placeholder client logo",
+      "alt": "Kelani Valley Plantations client logo",
       "createdAt": "2026-12-08T01:16:43.853Z"
     },
     {
@@ -2295,7 +2297,7 @@
       "filename": "southern-star-finance.svg",
       "sourceType": "seed",
       "mimeType": "image/svg+xml",
-      "alt": "Southern Star Finance placeholder client logo",
+      "alt": "Southern Star Finance client logo",
       "createdAt": "2026-12-08T01:16:43.853Z"
     },
     {
@@ -2304,7 +2306,7 @@
       "filename": "metro-campus-colombo.svg",
       "sourceType": "seed",
       "mimeType": "image/svg+xml",
-      "alt": "Metro Campus Colombo placeholder client logo",
+      "alt": "Metro Campus Colombo client logo",
       "createdAt": "2026-12-08T01:16:43.853Z"
     },
     {
@@ -2313,7 +2315,7 @@
       "filename": "ceylon-crest-pharma.svg",
       "sourceType": "seed",
       "mimeType": "image/svg+xml",
-      "alt": "Ceylon Crest Pharmaceuticals placeholder client logo",
+      "alt": "Ceylon Crest Pharmaceuticals client logo",
       "createdAt": "2026-12-08T01:16:43.853Z"
     },
     {
@@ -2322,7 +2324,7 @@
       "filename": "galle-harbour-engineering.svg",
       "sourceType": "seed",
       "mimeType": "image/svg+xml",
-      "alt": "Galle Harbour Engineering placeholder client logo",
+      "alt": "Galle Harbour Engineering client logo",
       "createdAt": "2026-12-08T01:16:43.853Z"
     },
     {
@@ -2479,5 +2481,5 @@
       "createdAt": "2026-12-08T01:16:43.853Z"
     }
   ],
-  "updatedAt": "2026-12-08T01:32:28.432Z"
+  "updatedAt": "2026-12-11T00:15:00.000Z"
 }
