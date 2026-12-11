@@ -3838,15 +3838,22 @@ body.ts-ve-active .ts-welcome-side__img {
 }
 
 /* ==========================================================================
-   Footer Bottom Bar Only: Hero Lime Green (#B3D236) With Dark Navy Text
+   Footer Bottom Bar Only: Full-Width Hero Lime Green (#B3D236)
    ========================================================================== */
+.ts-footer {
+  padding-bottom: 0 !important;
+  overflow-x: clip;
+}
+
 .ts-footer-bottom {
   background: var(--ts-lime, #b3d236) !important;
+  box-shadow: 0 0 0 100vmax var(--ts-lime, #b3d236);
+  clip-path: inset(0 -100vmax);
   color: #06142b !important;
   border-top: 0 !important;
-  padding: 14px 20px !important;
-  border-radius: 8px;
-  margin-top: 24px;
+  border-radius: 0 !important;
+  padding: 16px 0 !important;
+  margin-top: 28px;
 }
 
 .ts-footer-bottom p,
