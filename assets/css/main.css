@@ -3758,6 +3758,10 @@ body:not(.admin-body),
     bottom: 72px !important;
   }
 
+  .ts-fab-wa {
+    display: none !important;
+  }
+
   .ts-mobile-sticky-bar {
     position: fixed;
     left: 0;
