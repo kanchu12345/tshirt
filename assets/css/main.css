@@ -3468,3 +3468,27 @@ img {
   background: rgba(255, 255, 255, 0.2) !important;
   color: var(--ts-lime, #b3d236) !important;
 }
+
+/* ==========================================================================
+   Soft Light-Green Page Canvas (Matches Brand Lime #B3D236 + Crisp White Cards)
+   ========================================================================== */
+body:not(.admin-body),
+.page-main,
+.section-white {
+  background-color: #f6f9ee !important;
+}
+
+.section-ice {
+  background-color: #eef4df !important;
+}
+
+.ts-product-card,
+.ts-cat-card,
+.ts-card:not(.ts-card--navy),
+.ts-trust-card,
+.ts-testimonial-card,
+.ts-faq-item {
+  background-color: #ffffff !important;
+  border-color: rgba(6, 20, 43, 0.08);
+  box-shadow: 0 4px 14px rgba(6, 20, 43, 0.05);
+}
