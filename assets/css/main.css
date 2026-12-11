@@ -3336,3 +3336,86 @@
     transform: rotate(360deg);
   }
 }
+
+/* ==========================================================================
+   Android / Mobile Responsive & Auto-Fit Images (No Cropping)
+   ========================================================================== */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* Auto-fit product, category, welcome, and PDP images cleanly without cutting sleeves/collars */
+.ts-product-card__media,
+.ts-pdp-main-img-wrap,
+.ts-cat-card__media {
+  background: #ffffff;
+}
+
+.ts-product-card__img,
+.ts-pdp-main-img,
+.ts-cat-card__media img,
+.ts-welcome-side__img {
+  object-fit: contain !important;
+  object-position: center !important;
+  background: #ffffff;
+}
+
+@media (max-width: 1023px) {
+  /* Stack mobile hero image cleanly on top so full image is visible on Android */
+  .ts-hero-mobile__banner {
+    display: flex;
+    flex-direction: column;
+    min-height: 0 !important;
+    background: var(--bb-navy-deep, #06142b);
+  }
+
+  .ts-hero-mobile__banner-img {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: 300px;
+    object-fit: contain !important;
+    background: var(--ts-gray-hero, #ececec);
+    display: block;
+  }
+
+  .ts-hero-mobile__banner .ts-hero-scrim {
+    display: none !important;
+  }
+
+  .ts-hero-mobile__banner-body {
+    padding: 18px 16px 20px !important;
+  }
+
+  .ts-mobile-promo-card {
+    background: #ffffff;
+  }
+
+  .ts-mobile-promo-card img {
+    object-fit: contain !important;
+    background: #f5f7fa;
+  }
+}
+
+@media (max-width: 639px) {
+  .ts-product-card__media,
+  .ts-pdp-main-img-wrap {
+    aspect-ratio: 1 / 1;
+  }
+
+  .ts-welcome-side__img {
+    max-height: 260px;
+    aspect-ratio: auto;
+  }
+
+  .ts-pdp-grid {
+    gap: 20px;
+  }
+}
