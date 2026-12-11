@@ -3492,3 +3492,45 @@ body:not(.admin-body),
   border-color: rgba(6, 20, 43, 0.08);
   box-shadow: 0 4px 14px rgba(6, 20, 43, 0.05);
 }
+
+/* ==========================================================================
+   Compact Product Card Sizing (Desktop & Android)
+   ========================================================================== */
+.ts-product-card__media {
+  aspect-ratio: 1 / 1 !important;
+  max-height: 220px;
+  padding: 8px;
+}
+
+.ts-product-card__body {
+  padding: 12px 14px !important;
+  gap: 6px !important;
+}
+
+.ts-product-card__title {
+  font-size: 0.94rem !important;
+  line-height: 1.3 !important;
+}
+
+.ts-product-card__desc {
+  font-size: 0.8rem !important;
+  -webkit-line-clamp: 2;
+}
+
+@media (min-width: 1024px) {
+  .ts-product-grid:not(.ts-product-grid--list) {
+    grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)) !important;
+    gap: 16px !important;
+  }
+}
+
+@media (max-width: 639px) {
+  .ts-product-card__media {
+    max-height: 165px;
+    padding: 6px;
+  }
+
+  .ts-product-card__body {
+    padding: 10px !important;
+  }
+}
