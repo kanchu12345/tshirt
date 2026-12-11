@@ -401,8 +401,19 @@ export async function initVisualEditor(cms) {
     }
 
     const closeModal = () => backdrop.remove();
+    let mouseDownOnBackdrop = false;
+    backdrop.addEventListener("mousedown", (e) => {
+      mouseDownOnBackdrop = e.target === backdrop;
+    });
     backdrop.addEventListener("click", (e) => {
-      if (e.target === backdrop || e.target.closest("[data-ve-close]")) closeModal();
+      if (e.target.closest("[data-ve-close]")) {
+        closeModal();
+        return;
+      }
+      if (mouseDownOnBackdrop && e.target === backdrop) {
+        closeModal();
+      }
+      mouseDownOnBackdrop = false;
     });
 
     const applyValue = async (nextVal) => {
