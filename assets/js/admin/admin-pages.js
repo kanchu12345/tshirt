@@ -12,6 +12,7 @@ import { escapeHtml } from "../store.js";
 
 const VISUAL_PAGES = [
   { id: "home", label: "🏠 Home Page", previewPath: "/?edit=1&embed=1", fullPath: "/?edit=1" },
+  { id: "shop", label: "🛍️ Shop Banner", previewPath: "/shop?edit=1&embed=1", fullPath: "/shop?edit=1" },
   { id: "about", label: "🏢 About Us", previewPath: "/about?edit=1&embed=1", fullPath: "/about?edit=1" },
   {
     id: "customOrders",
@@ -37,6 +38,7 @@ export async function renderAdminPages(container, ctx) {
   let homeSections = structuredClone(ctx.cms?.homeSections || {});
   let mobilePromoCards = structuredClone(ctx.cms?.mobilePromoCards || []);
   const pages = structuredClone(ctx.cms?.pages || {});
+  pages.shop = pages.shop || {};
   pages.about = pages.about || { capabilities: [], processSteps: [] };
   pages.customOrders = pages.customOrders || { printMethodsSummary: [] };
   pages.getAQuote = pages.getAQuote || {};
@@ -183,6 +185,34 @@ export async function renderAdminPages(container, ctx) {
               </div>`
             )
             .join("")}
+        </div>
+      `;
+    }
+
+    if (activePageId === "shop") {
+      return `
+        <div class="admin-panel" style="margin-top:20px;">
+          <div class="admin-panel__header">
+            <div>
+              <h3 class="admin-panel__title">🛍️ Shop Top Banner Image</h3>
+              <p class="text-muted" style="margin:4px 0 0;font-size:0.82rem;">
+                Replaces the top collage strip on Shop, Sublimation T-Shirts, and Corporate T-Shirts pages.<br/>
+                <strong>Recommended Size: 1600 × 260 px</strong> (Wide landscape banner — JPG, PNG, or WebP).
+              </p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" id="ve-clear-shop-banner" class="btn btn-subtle btn-sm">Use Default Strip</button>
+              <button type="button" id="ve-save-shop-banner" class="btn btn-primary btn-sm">Save Shop Banner</button>
+            </div>
+          </div>
+          <div style="margin-top:12px;">
+            ${ctx.renderMediaPickerField({
+              id: "shop-top-banner-img",
+              label: "Shop Top Banner Photo (Recommended: 1600 × 260 px)",
+              value: pages.shop.bannerImageUrl || "",
+              placeholder: "Upload or choose a 1600 × 260 px wide banner image"
+            })}
+          </div>
         </div>
       `;
     }
@@ -423,6 +453,17 @@ export async function renderAdminPages(container, ctx) {
     });
 
     container.querySelector("#ve-reload-frame")?.addEventListener("click", reloadPreviewFrame);
+
+    // Shop top banner events
+    container.querySelector("#ve-save-shop-banner")?.addEventListener("click", async () => {
+      pages.shop.bannerImageUrl = container.querySelector("#shop-top-banner-img")?.value?.trim() || "";
+      await savePagesData("Shop top banner saved & updated live!");
+    });
+    container.querySelector("#ve-clear-shop-banner")?.addEventListener("click", async () => {
+      pages.shop.bannerImageUrl = "";
+      await savePagesData("Switched back to default 7-tile strip!");
+      render();
+    });
 
     // Home slider events
     container.querySelector("#ve-save-slides")?.addEventListener("click", async () => {

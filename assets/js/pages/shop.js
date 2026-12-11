@@ -241,22 +241,36 @@ async function initShopPage() {
 
     document.title = activeCat?.seoTitle || `${heading} | ${cms.siteSettings?.brandName || "Thread & Stitch"}`;
 
+    const customShopBanner = cms.pages?.shop?.bannerImageUrl || "";
     const collageImages = categories
       .map((c) => ({ url: c.imageUrl, alt: c.imageAlt || c.name }))
       .filter((c) => c.url)
-      .slice(0, 8);
+      .slice(0, 7);
 
     main.innerHTML = `
-      <!-- Top Horizontal Category Collage Strip (tshirt.lk Parity) -->
+      <!-- Top Shop Banner (Admin-Managed Single Banner 1600x260 or 7-Tile Collage Fallback) -->
       <section class="ts-shop-collage-strip" aria-label="${escapeHtml(heading)}">
-        <div class="ts-shop-collage-grid">
-          ${collageImages
-            .map(
-              (img) =>
-                `<div class="ts-shop-collage-tile"><img src="${escapeHtml(resolveAssetUrl(img.url))}" alt="${escapeHtml(img.alt)}" loading="lazy" /></div>`
-            )
-            .join("")}
-        </div>
+        ${
+          customShopBanner
+            ? `<div style="width:100%;overflow:hidden;background:#06142B;">
+                <img
+                  src="${escapeHtml(resolveAssetUrl(customShopBanner))}"
+                  alt="${escapeHtml(heading)}"
+                  data-cms-path="pages.shop.bannerImageUrl"
+                  data-cms-type="image"
+                  data-cms-label="Shop Top Banner (Recommended: 1600 × 260 px)"
+                  style="width:100%;height:auto;max-height:260px;object-fit:cover;display:block;"
+                />
+              </div>`
+            : `<div class="ts-shop-collage-grid">
+                ${collageImages
+                  .map(
+                    (img) =>
+                      `<div class="ts-shop-collage-tile"><img src="${escapeHtml(resolveAssetUrl(img.url))}" alt="${escapeHtml(img.alt)}" loading="lazy" /></div>`
+                  )
+                  .join("")}
+              </div>`
+        }
       </section>
 
       <section class="section-pad section-white">
