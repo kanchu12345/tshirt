@@ -3419,3 +3419,52 @@ img {
     gap: 20px;
   }
 }
+
+/* ==========================================================================
+   Premium Dark Navy Header Theme (Matches Brand Navy + Lime Accent)
+   ========================================================================== */
+.ts-header {
+  background: linear-gradient(135deg, #06142b 0%, #0d2244 60%, #102b54 100%) !important;
+  border-bottom: 1px solid rgba(179, 210, 54, 0.32) !important;
+  box-shadow: 0 4px 18px rgba(6, 20, 43, 0.22);
+}
+
+.ts-header.is-scrolled {
+  background: rgba(6, 20, 43, 0.96) !important;
+  backdrop-filter: blur(10px);
+}
+
+.ts-header .ts-brand-logo {
+  filter: brightness(0) invert(1);
+}
+
+.ts-header .ts-carnage-nav a,
+.ts-header .ts-nav-link,
+.ts-header .ts-menu-toggle {
+  color: #f8fafc !important;
+}
+
+.ts-header .ts-carnage-nav a:hover,
+.ts-header .ts-carnage-nav a.is-active,
+.ts-header .ts-nav-link:hover,
+.ts-header .ts-nav-link.is-active {
+  color: var(--ts-lime, #b3d236) !important;
+}
+
+.ts-header .ts-carnage-nav a.is-active::after,
+.ts-header .ts-nav-link.is-active::after {
+  background: var(--ts-lime, #b3d236) !important;
+}
+
+.ts-header .btn-icon,
+.ts-header .ts-cart-btn {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+.ts-header .btn-icon:hover,
+.ts-header .ts-cart-btn:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+  color: var(--ts-lime, #b3d236) !important;
+}
