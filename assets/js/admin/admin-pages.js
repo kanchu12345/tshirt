@@ -186,6 +186,42 @@ export async function renderAdminPages(container, ctx) {
             )
             .join("")}
         </div>
+
+        <div class="admin-panel" style="margin-top:20px;">
+          <div class="admin-panel__header">
+            <div>
+              <h3 class="admin-panel__title">📊 Homepage Stats Strip (Below Hero)</h3>
+              <p class="text-muted" style="margin:4px 0 0;font-size:0.82rem;">Edit the 4 dark-navy trust/stats counters shown below the Home hero slider.</p>
+            </div>
+            <button type="button" id="ve-save-stats" class="btn btn-primary btn-sm">Save Stats Strip</button>
+          </div>
+          <div class="admin-grid-2" style="margin-top:12px;">
+            ${(
+              Array.isArray(homeSections.statsStrip) && homeSections.statsStrip.length > 0
+                ? homeSections.statsStrip
+                : [
+                    { value: "10,000+", label: "T-Shirts Printed" },
+                    { value: "100%", label: "Island-Wide Delivery" },
+                    { value: "5–7 Days", label: "Fast Turnaround" },
+                    { value: "Direct", label: "Homagama Factory" }
+                  ]
+            )
+              .map(
+                (st, idx) => `
+                <div class="admin-item-card" data-stat-idx="${idx}" style="margin:0;">
+                  <div class="ts-field" style="margin-bottom:8px;">
+                    <label class="ts-label">Stat #${idx + 1} Number / Highlight</label>
+                    <input class="ts-input" data-stat-f="value" value="${escapeHtml(st.value || "")}" />
+                  </div>
+                  <div class="ts-field" style="margin:0;">
+                    <label class="ts-label">Stat #${idx + 1} Label</label>
+                    <input class="ts-input" data-stat-f="label" value="${escapeHtml(st.label || "")}" />
+                  </div>
+                </div>`
+              )
+              .join("")}
+          </div>
+        </div>
       `;
     }
 
@@ -194,15 +230,15 @@ export async function renderAdminPages(container, ctx) {
         <div class="admin-panel" style="margin-top:20px;">
           <div class="admin-panel__header">
             <div>
-              <h3 class="admin-panel__title">🛍️ Shop Top Banner Image</h3>
+              <h3 class="admin-panel__title">🛍️ Shop Top Banner &amp; Collection Headings</h3>
               <p class="text-muted" style="margin:4px 0 0;font-size:0.82rem;">
-                Replaces the top collage strip on Shop, Sublimation T-Shirts, and Corporate T-Shirts pages.<br/>
+                Upload a custom top banner for Shop, Sublimation, and Corporate pages.<br/>
                 <strong>Recommended Size: 1600 × 260 px</strong> (Wide landscape banner — JPG, PNG, or WebP).
               </p>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button type="button" id="ve-clear-shop-banner" class="btn btn-subtle btn-sm">Use Default Strip</button>
-              <button type="button" id="ve-save-shop-banner" class="btn btn-primary btn-sm">Save Shop Banner</button>
+              <button type="button" id="ve-save-shop-banner" class="btn btn-primary btn-sm">Save Shop Settings</button>
             </div>
           </div>
           <div style="margin-top:12px;">
@@ -212,6 +248,24 @@ export async function renderAdminPages(container, ctx) {
               value: pages.shop.bannerImageUrl || "",
               placeholder: "Upload or choose a 1600 × 260 px wide banner image"
             })}
+          </div>
+          <div class="admin-grid-2" style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border-subtle);">
+            <div class="ts-field">
+              <label class="ts-label" for="shop-sub-title">Sublimation T-Shirts Heading</label>
+              <input class="ts-input" id="shop-sub-title" value="${escapeHtml(pages.shop.sublimationTitle || "High Quality Sublimation T-Shirts")}" />
+            </div>
+            <div class="ts-field">
+              <label class="ts-label" for="shop-corp-title">Corporate T-Shirts Heading</label>
+              <input class="ts-input" id="shop-corp-title" value="${escapeHtml(pages.shop.corporateTitle || "Best Corporate T-Shirts")}" />
+            </div>
+            <div class="ts-field">
+              <label class="ts-label" for="shop-sub-desc">Sublimation T-Shirts Description</label>
+              <textarea class="ts-textarea" id="shop-sub-desc" rows="4">${escapeHtml(pages.shop.sublimationDesc || "Elevate your team's style with Thread & Stitch. Our sublimation printed T-shirts are perfect for sports clubs, schools, and cricket teams. With vibrant designs and superior quality, these T-shirts make a statement both on and off the field. Each T-shirt is meticulously crafted at our Homagama workshop using cutting-edge sublimation printing techniques, ensuring long-lasting color, comfort, and island-wide delivery.")}</textarea>
+            </div>
+            <div class="ts-field">
+              <label class="ts-label" for="shop-corp-desc">Corporate T-Shirts Description</label>
+              <textarea class="ts-textarea" id="shop-corp-desc" rows="4">${escapeHtml(pages.shop.corporateDesc || "Transform your brand image with Thread & Stitch's corporate tees. Customized for schools and businesses from our Homagama workshop, our innovative and reliable T-shirt printing service in Sri Lanka ensures top quality. Stand out with custom logo decorating methods, trust us for uniform T-shirts that make brand evangelists, and enjoy island-wide delivery.")}</textarea>
+            </div>
           </div>
         </div>
       `;
@@ -454,15 +508,30 @@ export async function renderAdminPages(container, ctx) {
 
     container.querySelector("#ve-reload-frame")?.addEventListener("click", reloadPreviewFrame);
 
-    // Shop top banner events
+    // Shop top banner & collection headings events
     container.querySelector("#ve-save-shop-banner")?.addEventListener("click", async () => {
       pages.shop.bannerImageUrl = container.querySelector("#shop-top-banner-img")?.value?.trim() || "";
-      await savePagesData("Shop top banner saved & updated live!");
+      pages.shop.sublimationTitle = container.querySelector("#shop-sub-title")?.value?.trim() || "";
+      pages.shop.sublimationDesc = container.querySelector("#shop-sub-desc")?.value?.trim() || "";
+      pages.shop.corporateTitle = container.querySelector("#shop-corp-title")?.value?.trim() || "";
+      pages.shop.corporateDesc = container.querySelector("#shop-corp-desc")?.value?.trim() || "";
+      await savePagesData("Shop banner & collection headings saved live!");
     });
     container.querySelector("#ve-clear-shop-banner")?.addEventListener("click", async () => {
       pages.shop.bannerImageUrl = "";
       await savePagesData("Switched back to default 7-tile strip!");
       render();
+    });
+
+    // Home stats strip save
+    container.querySelector("#ve-save-stats")?.addEventListener("click", async () => {
+      syncListSectionFromDom();
+      const rows = Array.from(container.querySelectorAll("[data-stat-idx]")).map((card) => ({
+        value: card.querySelector("[data-stat-f='value']")?.value?.trim() || "",
+        label: card.querySelector("[data-stat-f='label']")?.value?.trim() || ""
+      }));
+      homeSections.statsStrip = rows;
+      await saveHomeSlides("Homepage stats strip saved & updated live!");
     });
 
     // Home slider events

@@ -52,10 +52,12 @@ async function initShopPage() {
 
   // Top-Level Collection Groups (Sublimation T-shirts, Corporate T-shirts, Caps & Gifts, Men, Women)
   const uniqueSubs = (arr) => Array.from(new Set(arr.filter(Boolean)));
+  const shopCms = cms.pages?.shop || {};
   const COLLECTION_GROUPS = {
     "sublimation-t-shirts": {
-      name: "High Quality Sublimation T-Shirts",
+      name: shopCms.sublimationTitle || "High Quality Sublimation T-Shirts",
       description:
+        shopCms.sublimationDesc ||
         "Elevate your team's style with Thread & Stitch. Our sublimation printed T-shirts are perfect for sports clubs, schools, and cricket teams. With vibrant designs and superior quality, these T-shirts make a statement both on and off the field. Each T-shirt is meticulously crafted at our Homagama workshop using cutting-edge sublimation printing techniques, ensuring long-lasting color, comfort, and island-wide delivery.",
       slugs: ["sublimation-t-shirts", "sportswear", "t-shirts"],
       subcategories: uniqueSubs([
@@ -64,8 +66,9 @@ async function initShopPage() {
       ])
     },
     "corporate-t-shirts": {
-      name: "Best Corporate T-Shirts",
+      name: shopCms.corporateTitle || "Best Corporate T-Shirts",
       description:
+        shopCms.corporateDesc ||
         "Transform your brand image with Thread & Stitch's corporate tees. Customized for schools and businesses from our Homagama workshop, our innovative and reliable T-shirt printing service in Sri Lanka ensures top quality. Stand out with custom logo decorating methods, trust us for uniform T-shirts that make brand evangelists, and enjoy island-wide delivery.",
       slugs: [
         "corporate-t-shirts",

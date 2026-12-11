@@ -227,26 +227,28 @@ async function initHomePage() {
       </div>
     </section>
 
-    <!-- 1C. Animated Stats / Trust Counter Strip -->
+    <!-- 1C. Animated Stats / Trust Counter Strip (CMS-Driven) -->
     <section class="ts-stats-strip dark-surface" aria-label="Production Highlights">
       <div class="container-page">
         <div class="ts-stats-grid">
-          <div class="ts-stat-item">
-            <strong class="ts-stat-num">10,000+</strong>
-            <span class="ts-stat-label">T-Shirts Printed</span>
-          </div>
-          <div class="ts-stat-item">
-            <strong class="ts-stat-num">100%</strong>
-            <span class="ts-stat-label">Island-Wide Delivery</span>
-          </div>
-          <div class="ts-stat-item">
-            <strong class="ts-stat-num">5–7 Days</strong>
-            <span class="ts-stat-label">Fast Turnaround</span>
-          </div>
-          <div class="ts-stat-item">
-            <strong class="ts-stat-num">Direct</strong>
-            <span class="ts-stat-label">Homagama Factory</span>
-          </div>
+          ${(
+            Array.isArray(hs.statsStrip) && hs.statsStrip.length > 0
+              ? hs.statsStrip
+              : [
+                  { value: "10,000+", label: "T-Shirts Printed" },
+                  { value: "100%", label: "Island-Wide Delivery" },
+                  { value: "5–7 Days", label: "Fast Turnaround" },
+                  { value: "Direct", label: "Homagama Factory" }
+                ]
+          )
+            .map(
+              (st, idx) => `
+              <div class="ts-stat-item">
+                <strong class="ts-stat-num" data-cms-path="homeSections.statsStrip.${idx}.value" data-cms-label="Stat ${idx + 1} Number">${escapeHtml(st.value || "")}</strong>
+                <span class="ts-stat-label" data-cms-path="homeSections.statsStrip.${idx}.label" data-cms-label="Stat ${idx + 1} Label">${escapeHtml(st.label || "")}</span>
+              </div>`
+            )
+            .join("")}
         </div>
       </div>
     </section>
