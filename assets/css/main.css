@@ -3838,49 +3838,30 @@ body.ts-ve-active .ts-welcome-side__img {
 }
 
 /* ==========================================================================
-   Footer Theme: Match Hero Lime Green (#B3D236) With Crisp Dark Navy Text
+   Footer Bottom Bar Only: Hero Lime Green (#B3D236) With Dark Navy Text
    ========================================================================== */
-.ts-footer {
+.ts-footer-bottom {
   background: var(--ts-lime, #b3d236) !important;
   color: #06142b !important;
-  border-top: 2px solid rgba(6, 20, 43, 0.14);
+  border-top: 0 !important;
+  padding: 14px 20px !important;
+  border-radius: 8px;
+  margin-top: 24px;
 }
 
-.ts-footer h2,
-.ts-footer h3,
-.ts-footer h4,
-.ts-footer p,
-.ts-footer span,
-.ts-footer li,
-.ts-footer a,
-.ts-footer .ts-utility-link,
-.ts-footer .infinite-credit-badge {
+.ts-footer-bottom p,
+.ts-footer-bottom a,
+.ts-footer-bottom .ts-utility-link,
+.ts-footer-bottom .infinite-credit-badge {
   color: #06142b !important;
+  font-weight: 700;
 }
 
-.ts-footer a:hover,
-.ts-footer .ts-utility-link:hover,
-.ts-footer .infinite-credit-badge:hover {
+.ts-footer-bottom a:hover,
+.ts-footer-bottom .ts-utility-link:hover,
+.ts-footer-bottom .infinite-credit-badge:hover {
   color: #000000 !important;
   opacity: 0.78;
-}
-
-.ts-footer .ts-brand-logo {
-  filter: none !important;
-}
-
-.ts-footer-bottom {
-  border-top-color: rgba(6, 20, 43, 0.2) !important;
-}
-
-.ts-footer .btn-whatsapp {
-  background: #06142b !important;
-  color: #ffffff !important;
-}
-
-.ts-footer .btn-ghost-light {
-  color: #06142b !important;
-  border-color: rgba(6, 20, 43, 0.45) !important;
 }
 
 /* ==========================================================================
