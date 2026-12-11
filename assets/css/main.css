@@ -3799,3 +3799,49 @@ body:not(.admin-body),
     color: #ffffff;
   }
 }
+
+/* ==========================================================================
+   Welcome Section: Smooth 3D Showcase Rotation for Left & Right T-Shirts
+   ========================================================================== */
+.ts-welcome-side {
+  perspective: 900px;
+}
+
+.ts-welcome-side__img {
+  transform-style: preserve-3d;
+  animation: tsTshirtSpin3D 8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.ts-welcome-side--right .ts-welcome-side__img {
+  animation-delay: -4s;
+}
+
+.ts-welcome-side__img:hover,
+body.ts-ve-active .ts-welcome-side__img {
+  animation-play-state: paused;
+}
+
+@keyframes tsTshirtSpin3D {
+  0% {
+    transform: rotateY(0deg) translateY(0px);
+  }
+  25% {
+    transform: rotateY(18deg) translateY(-6px);
+  }
+  50% {
+    transform: rotateY(0deg) translateY(0px);
+  }
+  75% {
+    transform: rotateY(-18deg) translateY(-6px);
+  }
+  100% {
+    transform: rotateY(0deg) translateY(0px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ts-welcome-side__img {
+    animation: none;
+  }
+}
