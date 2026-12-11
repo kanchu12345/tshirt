@@ -244,7 +244,7 @@ async function initShopPage() {
 
     document.title = activeCat?.seoTitle || `${heading} | ${cms.siteSettings?.brandName || "Thread & Stitch"}`;
 
-    const customShopBanner = cms.pages?.shop?.bannerImageUrl || "";
+    const customShopBanner = cms.pages?.shop?.bannerImageUrl || "/images/banners/shop-top-banner.jpg";
     const collageImages = categories
       .map((c) => ({ url: c.imageUrl, alt: c.imageAlt || c.name }))
       .filter((c) => c.url)
