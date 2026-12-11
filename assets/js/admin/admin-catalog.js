@@ -107,9 +107,13 @@ export async function renderAdminCatalog(container, ctx) {
           </div>
 
           <div class="ts-field">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap;">
               <label class="ts-label" for="pe-cat" style="margin:0;">Category (Top Menu)</label>
-              <button type="button" id="pe-quick-add-cat" style="border:0;background:none;color:var(--bb-cobalt);font-size:0.78rem;font-weight:800;cursor:pointer;">+ New Category</button>
+              <div style="display:flex;gap:10px;align-items:center;">
+                <button type="button" id="pe-quick-add-cat" style="border:0;background:none;color:var(--bb-cobalt);font-size:0.78rem;font-weight:800;cursor:pointer;">+ New</button>
+                <button type="button" id="pe-quick-edit-cat" style="border:0;background:none;color:var(--text-secondary);font-size:0.78rem;font-weight:700;cursor:pointer;">Edit</button>
+                <button type="button" id="pe-quick-del-cat" style="border:0;background:none;color:#DC2626;font-size:0.78rem;font-weight:700;cursor:pointer;">Delete</button>
+              </div>
             </div>
             <select class="ts-select" id="pe-cat">
               ${categories
@@ -122,9 +126,13 @@ export async function renderAdminCatalog(container, ctx) {
           </div>
 
           <div class="ts-field">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap;">
               <label class="ts-label" for="pe-subcat" style="margin:0;">Style / Subcategory Filter (Optional)</label>
-              <button type="button" id="pe-quick-add-sub" style="border:0;background:none;color:var(--bb-cobalt);font-size:0.78rem;font-weight:800;cursor:pointer;">+ New Style Filter</button>
+              <div style="display:flex;gap:10px;align-items:center;">
+                <button type="button" id="pe-quick-add-sub" style="border:0;background:none;color:var(--bb-cobalt);font-size:0.78rem;font-weight:800;cursor:pointer;">+ New</button>
+                <button type="button" id="pe-quick-edit-sub" style="border:0;background:none;color:var(--text-secondary);font-size:0.78rem;font-weight:700;cursor:pointer;">Edit</button>
+                <button type="button" id="pe-quick-del-sub" style="border:0;background:none;color:#DC2626;font-size:0.78rem;font-weight:700;cursor:pointer;">Delete</button>
+              </div>
             </div>
             <select class="ts-select" id="pe-subcat">
               <option value="">— None / Show in All —</option>
@@ -429,6 +437,85 @@ export async function renderAdminCatalog(container, ctx) {
         await saveCatalog(`Dropdown item "${cleanSub}" added to ${catObj.name}!`, { syncNav: true });
       }
       draft.subcategory = cleanSub;
+      renderProductEditor(draft);
+    });
+
+    // Quick "Edit Category" inline prompt right from product editor
+    container.querySelector("#pe-quick-edit-cat")?.addEventListener("click", async () => {
+      const draft = collectProductFields();
+      const catObj = categories.find((c) => c.slug === draft.categorySlug);
+      if (!catObj) return;
+      const nextName = window.prompt(`Rename category "${catObj.name}":`, catObj.name);
+      if (!nextName || !nextName.trim() || nextName.trim() === catObj.name) return;
+      const cleanName = nextName.trim();
+      const oldSlug = catObj.slug;
+      const newSlug = slugify(cleanName);
+      catObj.name = cleanName;
+      catObj.slug = newSlug;
+      if (oldSlug !== newSlug) {
+        products = products.map((p) => (p.categorySlug === oldSlug ? { ...p, categorySlug: newSlug } : p));
+      }
+      await saveCatalog(`Category renamed to "${cleanName}"!`, { syncNav: true });
+      draft.categorySlug = newSlug;
+      renderProductEditor(draft);
+    });
+
+    // Quick "Delete Category" inline right from product editor
+    container.querySelector("#pe-quick-del-cat")?.addEventListener("click", async () => {
+      const draft = collectProductFields();
+      const catObj = categories.find((c) => c.slug === draft.categorySlug);
+      if (!catObj) return;
+      if (categories.length <= 1) {
+        window.alert("At least one category must remain.");
+        return;
+      }
+      if (!window.confirm(`Delete category "${catObj.name}"?`)) return;
+      categories = categories.filter((c) => c.slug !== catObj.slug);
+      const fallbackSlug = categories[0]?.slug || "t-shirts";
+      products = products.map((p) => (p.categorySlug === catObj.slug ? { ...p, categorySlug: fallbackSlug } : p));
+      await saveCatalog(`Category "${catObj.name}" deleted!`, { syncNav: true });
+      draft.categorySlug = fallbackSlug;
+      draft.subcategory = "";
+      renderProductEditor(draft);
+    });
+
+    // Quick "Edit Style / Subcategory" inline right from product editor
+    container.querySelector("#pe-quick-edit-sub")?.addEventListener("click", async () => {
+      const draft = collectProductFields();
+      const catObj = categories.find((c) => c.slug === draft.categorySlug);
+      const currentSub = draft.subcategory;
+      if (!catObj || !currentSub) {
+        window.alert("Select a Style / Subcategory Filter first to edit it.");
+        return;
+      }
+      const nextSub = window.prompt(`Rename style filter "${currentSub}":`, currentSub);
+      if (!nextSub || !nextSub.trim() || nextSub.trim() === currentSub) return;
+      const cleanSub = nextSub.trim();
+      catObj.subcategories = (catObj.subcategories || []).map((s) => (s === currentSub ? cleanSub : s));
+      products = products.map((p) =>
+        p.categorySlug === catObj.slug && p.subcategory === currentSub ? { ...p, subcategory: cleanSub } : p
+      );
+      await saveCatalog(`Style filter renamed to "${cleanSub}"!`, { syncNav: true });
+      draft.subcategory = cleanSub;
+      renderProductEditor(draft);
+    });
+
+    // Quick "Delete Style / Subcategory" inline right from product editor
+    container.querySelector("#pe-quick-del-sub")?.addEventListener("click", async () => {
+      const draft = collectProductFields();
+      const catObj = categories.find((c) => c.slug === draft.categorySlug);
+      const currentSub = draft.subcategory;
+      if (!catObj || !currentSub) {
+        window.alert("Select a Style / Subcategory Filter first to delete it.");
+        return;
+      }
+      if (!window.confirm(`Delete style filter "${currentSub}" from "${catObj.name}"?`)) return;
+      catObj.subcategories = (catObj.subcategories || []).filter((s) => s !== currentSub);
+      products = products.map((p) =>
+        p.categorySlug === catObj.slug && p.subcategory === currentSub ? { ...p, subcategory: "" } : p
+      );
+      await saveCatalog(`Style filter "${currentSub}" deleted!`, { syncNav: true });
+      draft.subcategory = "";
       renderProductEditor(draft);
     });
 
