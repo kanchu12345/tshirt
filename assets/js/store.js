@@ -266,9 +266,9 @@ export function renderProductCard(product, cms, { showCategoryName = true } = {}
           <button type="button" class="btn btn-subtle btn-sm" data-action="quick-view" data-slug="${escapeHtml(product.slug)}">
             Quick View
           </button>
-          <button type="button" class="btn btn-primary btn-sm" data-action="quick-add" data-slug="${escapeHtml(product.slug)}">
-            Add to Bag
-          </button>
+          <a href="${escapeHtml(productUrl)}" class="btn btn-primary btn-sm">
+            View Details
+          </a>
         </div>
       </div>
     </article>
@@ -513,18 +513,9 @@ export function openQuickView(product, cms, initialColorIdx = 0) {
             </div>
           </div>
 
-          <div style="display:flex;align-items:center;gap:12px;margin-top:4px;">
-            <div class="ts-qty-stepper">
-              <button type="button" id="qv-dec" aria-label="Decrease quantity">−</button>
-              <input type="number" id="qv-qty" min="1" value="${qty}" aria-label="Quantity" />
-              <button type="button" id="qv-inc" aria-label="Increase quantity">+</button>
-            </div>
-            <button type="button" id="qv-add" class="btn btn-primary" style="flex:1;">Add to Bag</button>
-          </div>
-
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
             <a href="${escapeHtml(resolveRouteHref(`/products/${product.slug}`))}" class="btn btn-outline-navy btn-sm">Full Details</a>
-            <a href="${escapeHtml(resolveRouteHref(`/get-a-quote?product=${encodeURIComponent(product.slug)}`))}" class="btn btn-subtle btn-sm">Request Bulk Quote</a>
+            <a href="${escapeHtml(resolveRouteHref(`/get-a-quote?product=${encodeURIComponent(product.slug)}`))}" class="btn btn-primary btn-sm">Request Bulk Quote</a>
           </div>
         </div>
       </div>

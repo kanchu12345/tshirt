@@ -254,12 +254,6 @@ function renderHeader(cms) {
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           </button>
 
-          <button type="button" class="ts-cart-btn" id="ts-open-cart" aria-label="Open shopping bag">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--bb-cobalt)" stroke-width="2.2" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-            <span class="ts-cart-badge tabular-nums" id="ts-header-cart-count">${count}</span>
-            <span class="ts-cart-subtotal tabular-nums" id="ts-header-cart-subtotal" style="${subtotalLkr > 0 ? "" : "display:none;"}">${escapeHtml(formatLkr(subtotalLkr, symbol))}</span>
-          </button>
-
           ${
             ctaLabel
               ? `<a href="${escapeHtml(ctaHref)}" class="btn btn-primary ts-header-cta" data-cms-path="siteSettings.headerCtaText" data-cms-label="Top Right Header Button Text">${escapeHtml(ctaLabel)}</a>`

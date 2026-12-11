@@ -201,14 +201,14 @@ async function initProductPage() {
                 </div>
               </div>
 
-              <!-- Quantity + Add to Bag -->
+              <!-- Quantity Selector -->
               <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;align-items:center;">
+                <span style="font-family:var(--font-display);font-size:0.875rem;font-weight:700;">Quantity:</span>
                 <div class="ts-qty-stepper">
                   <button type="button" id="pdp-dec" aria-label="Decrease quantity">−</button>
                   <input type="number" id="pdp-qty" min="1" value="${quantity}" aria-label="Quantity" />
                   <button type="button" id="pdp-inc" aria-label="Increase quantity">+</button>
                 </div>
-                <button type="button" id="pdp-add-btn" class="btn btn-primary btn-lg" style="flex:1;min-width:180px;">Add to Bag</button>
               </div>
 
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;">
