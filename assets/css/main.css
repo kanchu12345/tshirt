@@ -3882,3 +3882,23 @@ body.ts-ve-active .ts-welcome-side__img {
   color: #06142b !important;
   border-color: rgba(6, 20, 43, 0.45) !important;
 }
+
+/* ==========================================================================
+   Homepage Smooth Text Reveal Animations
+   ========================================================================== */
+.ts-welcome-center.ts-reveal-item,
+.section-header.ts-reveal-item,
+.ts-need-copy.ts-reveal-item,
+.ts-quote-banner__content.ts-reveal-item {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 620ms ease-out, transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ts-welcome-center.is-revealed,
+.section-header.is-revealed,
+.ts-need-copy.is-revealed,
+.ts-quote-banner__content.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
