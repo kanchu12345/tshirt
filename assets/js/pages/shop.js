@@ -244,7 +244,10 @@ async function initShopPage() {
 
     document.title = activeCat?.seoTitle || `${heading} | ${cms.siteSettings?.brandName || "Thread & Stitch"}`;
 
-    const customShopBanner = cms.pages?.shop?.bannerImageUrl || "/images/banners/shop-top-banner.jpg";
+    const isCorporateView = ["corporate-t-shirts", "corporate-uniforms", "polo-shirts"].includes(state.category);
+    const customShopBanner = isCorporateView
+      ? cms.pages?.shop?.corporateBannerImageUrl || "/images/banners/corporate-top-banner.jpg"
+      : cms.pages?.shop?.bannerImageUrl || "/images/banners/shop-top-banner.jpg";
     const collageImages = categories
       .map((c) => ({ url: c.imageUrl, alt: c.imageAlt || c.name }))
       .filter((c) => c.url)
